@@ -9,6 +9,7 @@ from functools import lru_cache
 from typing import Any
 
 from fastapi import Depends, HTTPException, status
+from postgrest.exceptions import APIError
 from supabase import Client
 
 from eventdesk.api.auth import AuthUser, require_user
@@ -55,12 +56,24 @@ def resolve_profile(db: Client, org_id: str, user: AuthUser) -> Profile:
     if existing:  # same email already linked to a different login: do not merge silently
         raise HTTPException(status.HTTP_409_CONFLICT, "This email is linked to another account")
     name = email.split("@")[0].replace(".", " ").title()
-    created = (
-        db.table("profiles")
-        .insert({"organization_id": org_id, "auth_user_id": user.auth_user_id,
-                 "email": email, "full_name": name, "role": "member"})
-        .execute().data
-    )
+    try:
+        created = (
+            db.table("profiles")
+            .insert({"organization_id": org_id, "auth_user_id": user.auth_user_id,
+                     "email": email, "full_name": name, "role": "member"})
+            .execute().data
+        )
+    except APIError as exc:
+        # Two first requests from a new login raced; the other one created the profile.
+        if exc.code != "23505":
+            raise
+        rows = (
+            db.table("profiles").select(_PROFILE_COLS).eq("auth_user_id", user.auth_user_id)
+            .limit(1).execute().data
+        )
+        if not rows:
+            raise HTTPException(status.HTTP_409_CONFLICT, "This email is linked to another account")
+        return rows[0]
     return {k: created[0][k] for k in _PROFILE_COLS.split(", ")}
 
 

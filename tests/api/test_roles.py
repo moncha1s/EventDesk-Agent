@@ -31,3 +31,15 @@ def test_unknown_email_creates_member(live_db, org_id, make_auth_user):
         assert prof["role"] == "member" and prof["email"] == user.email
     finally:
         live_db.table("profiles").delete().eq("email", user.email).execute()
+
+
+def test_concurrent_first_requests_create_one_profile(live_db, org_id, make_auth_user):
+    from concurrent.futures import ThreadPoolExecutor
+
+    user = make_auth_user()
+    try:
+        with ThreadPoolExecutor(6) as pool:
+            ids = set(pool.map(lambda _: resolve_profile(live_db, org_id, user)["id"], range(6)))
+        assert len(ids) == 1
+    finally:
+        live_db.table("profiles").delete().eq("email", user.email).execute()
