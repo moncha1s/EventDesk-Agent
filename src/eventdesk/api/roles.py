@@ -50,10 +50,13 @@ def resolve_profile(db: Client, org_id: str, user: AuthUser) -> Profile:
     if claimed:
         return {k: claimed[0][k] for k in _PROFILE_COLS.split(", ")}
     existing = (
-        db.table("profiles").select("id").eq("organization_id", org_id).eq("email", email)
-        .limit(1).execute().data
+        db.table("profiles").select(_PROFILE_COLS).eq("organization_id", org_id)
+        .eq("email", email).limit(1).execute().data
     )
-    if existing:  # same email already linked to a different login: do not merge silently
+    if existing:
+        if existing[0]["auth_user_id"] == user.auth_user_id:  # a concurrent request linked it
+            return existing[0]
+        # Same email already linked to a different login: do not merge silently.
         raise HTTPException(status.HTTP_409_CONFLICT, "This email is linked to another account")
     name = email.split("@")[0].replace(".", " ").title()
     try:
