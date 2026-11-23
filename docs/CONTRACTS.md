@@ -19,15 +19,38 @@ These are the shared interfaces every workstream codes against. If you need to c
 
 | Path | Owner |
 |---|---|
-| `src/eventdesk/api/app.py`, `auth.py`, `deps.py`, `config.py` | WS0 (shared; edit only to register routers) |
-| `src/eventdesk/api/routes/{events,checkin,members,calendar,proposals}.py`, `domain/`, `repositories/`, `approvals/` | WS1 |
-| `src/eventdesk/api/routes/agent.py`, `agent/`, `observability/` | WS2 |
-| `src/eventdesk/integrations/` | WS3 |
+| **Shared, frozen (WS0)**: `api/app.py` (all routers pre-registered), `api/auth.py`, `api/deps.py`, `api/roles.py`, `config.py`, `toolkit.py`, `approvals/hashing.py`, `integrations/base.py`, `integrations/fakes.py`, `agent/types.py`, `tests/conftest.py`, `pyproject.toml`, `requirements.lock`, `supabase/` | WS0. **Do not edit.** If a change is needed, say so in your report |
+| `api/schemas.py`, `api/routes/{events,checkin,members,calendar,proposals,dashboard}.py`, `domain/`, `repositories/`, `approvals/` (except `hashing.py`), `tests/api/test_<yours>.py` | WS1 |
+| `api/routes/agent.py`, `agent/` (except `types.py`), `observability/`, `tests/agent/` | WS2 |
+| `integrations/` (except `base.py`, `fakes.py`), `tests/integrations/` | WS3 |
 | `web/` | WS4 |
-| `evals/`, `src/eventdesk/baseline.py` | WS5 |
+| `evals/` (except `evals/features/`), `src/eventdesk/baseline.py`, `tests/evals/` | WS5 |
 | `evals/features/` | WS6 |
 
-The existing `tools.reconcile_attendance` and `state.py` stay as they are; WS1 may wrap them from `domain/`.
+The existing `tools.reconcile_attendance` and `state.py` stay as they are; `toolkit.get_attendance_report` reuses them.
+
+### Shared building blocks (already implemented and tested)
+
+- **`toolkit.py`:** `ToolDeps(db, org_id, now, slack_channel_id, calendar, run_id)` and one function per agent tool (`TOOL_FUNCTIONS`, `READ_ONLY_TOOLS`). Each raises `ToolError(msg, retryable=)`. The agent and the baseline both call these functions, so both systems get the same information.
+- **`api/roles.py`:** `current_profile`, `require_officer`, `get_org_id`, `resolve_profile`. Use these as FastAPI dependencies.
+- **`approvals/hashing.py`:** `payload_sha256(kind, channel_id, body)`.
+- **`integrations/fakes.py`:** `FakeCalendarClient(events, fault)`, `FakeSlackClient(fault)`.
+- **`agent/types.py`:** `AgentRunResult` and `ToolCallRecord`. **Every system returns `AgentRunResult`.**
+- **`tests/conftest.py`:** `live_db`, `org_id`, `live_deps`, `make_auth_user`, `seed_id(kind, n)`, `EVAL_NOW`.
+  - DB tests skip when local Supabase is down.
+  - **Never run `supabase db reset` and never permanently modify seeded rows.** Other workstreams share the database, so create your own rows and delete them afterwards.
+
+### Entry points used by the eval runner
+
+```python
+# WS2: src/eventdesk/agent/runner.py
+def run_task(task: str, deps: ToolDeps, config: AgentConfig | None = None,
+             client: anthropic.Anthropic | None = None) -> AgentRunResult
+# AgentConfig lives in agent/config.py (flags and limits listed below).
+
+# WS5: src/eventdesk/baseline.py
+def run_baseline(task: str, deps: ToolDeps) -> AgentRunResult  # system="baseline"
+```
 
 ## Integration interfaces (WS3 implements, WS1 and WS2 consume)
 
@@ -53,6 +76,17 @@ class SlackClient(Protocol):
 ```
 
 Each interface has a fake (`FakeCalendarClient`, `FakeSlackClient`) for tests and evals. Fakes can inject faults.
+
+WS3 also provides two factories. Each returns `None` when the integration isn't configured, and consumers treat `None` as "unavailable":
+
+```python
+# integrations/google_calendar.py
+def calendar_client_from_settings(settings: Settings) -> CalendarClient | None
+# integrations/slack.py
+def slack_client_from_settings(settings: Settings) -> SlackClient | None
+```
+
+WS1 and WS2 import these factories **lazily, inside a function**, so that their code still imports before WS3 lands.
 
 ## REST API (WS1, except `/api/agent/*` which is WS2)
 
