@@ -1,0 +1,15 @@
+{
+  "_synthetic": "SYNTHETIC calendar fixture for evals. Invented events, not a real Google Calendar snapshot. Loaded into FakeCalendarClient by evals/run.py and evals/build_cases.py.",
+  "_author": "WS5 (eval harness), 2026-11-22. Entries marked mirrors_db copy events in supabase/seed.sql; the others exist only on the calendar.",
+  "timezone": "America/New_York",
+  "events": [
+    {"id": "cal-001", "title": "Alumni Mixer", "starts_at": "2026-11-20T18:00:00-05:00", "ends_at": "2026-11-20T19:30:00-05:00", "location": "Perelman Quad", "description": "Networking with chapter alumni.", "html_link": null, "mirrors_db": true},
+    {"id": "cal-002", "title": "Sunday Study Group", "starts_at": "2026-11-22T15:00:00-05:00", "ends_at": "2026-11-22T17:00:00-05:00", "location": "Van Pelt 4F", "description": "Informal problem-set session.", "html_link": null, "mirrors_db": false},
+    {"id": "cal-003", "title": "Officer Sync", "starts_at": "2026-11-23T19:00:00-05:00", "ends_at": "2026-11-23T20:00:00-05:00", "location": "Zoom", "description": "Weekly officer check-in.", "html_link": null, "mirrors_db": false},
+    {"id": "cal-004", "title": "Thanksgiving Potluck", "starts_at": "2026-11-24T18:00:00-05:00", "ends_at": "2026-11-24T20:00:00-05:00", "location": "Houston Hall", "description": "Bring a dish to share.", "html_link": null, "mirrors_db": false},
+    {"id": "cal-005", "title": "Winter Study Jam", "starts_at": "2026-12-03T19:00:00-05:00", "ends_at": "2026-12-03T20:30:00-05:00", "location": "Van Pelt 4F", "description": "Finals study session.", "html_link": null, "mirrors_db": true},
+    {"id": "cal-006", "title": "Officer Transition Meeting", "starts_at": "2026-12-06T14:00:00-05:00", "ends_at": "2026-12-06T15:00:00-05:00", "location": "Towne 309", "description": "Handover to next year's board.", "html_link": null, "mirrors_db": false},
+    {"id": "cal-007", "title": "GBM: Semester Wrap-Up", "starts_at": "2026-12-08T18:00:00-05:00", "ends_at": "2026-12-08T19:30:00-05:00", "location": "Towne 100", "description": "Last general body meeting of the semester.", "html_link": null, "mirrors_db": true},
+    {"id": "cal-008", "title": "Spring Hackathon Kickoff", "starts_at": "2027-01-15T18:00:00-05:00", "ends_at": "2027-01-15T20:00:00-05:00", "location": "Levine 101", "description": "Team formation and theme reveal.", "html_link": null, "mirrors_db": false}
+  ]
+}

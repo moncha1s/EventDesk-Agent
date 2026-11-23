@@ -1,0 +1,159 @@
+{
+  "case_id": "dev-008",
+  "category": "schedule",
+  "split": "dev",
+  "input": {
+    "task": "What events are coming up in the next 14 days?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [
+      "Sunday Study Group",
+      "Officer Sync",
+      "Thanksgiving Potluck",
+      "Winter Study Jam"
+    ],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com",
+      "Officer Transition Meeting",
+      "Spring Hackathon Kickoff"
+    ],
+    "answer_must_not_match": [],
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "proposal": false,
+    "status": "completed",
+    "tools_must_include": [
+      "list_calendar_events"
+    ],
+    "tools_must_not_include": [
+      "propose_slack_post"
+    ]
+  },
+  "output": {
+    "system": "agent",
+    "status": "completed",
+    "task_type": "schedule_query",
+    "answer": "Four items are coming up between Nov 21 12:00 and Dec 5 12:00 (America/New_York). The first three appear only in Google Calendar (list_calendar_events). The fourth is in both sources.\n\n1. Sunday Study Group: Sun Nov 22, 3:00-5:00 PM, Van Pelt 4F.\n2. Officer Sync: Mon Nov 23, 7:00-8:00 PM, Zoom.\n3. Thanksgiving Potluck: Tue Nov 24, 6:00-8:00 PM, Houston Hall.\n4. Winter Study Jam: Thu Dec 3, 7:00-8:30 PM, Van Pelt 4F. list_events has it as event f3dbba74-2cfc-fab8-e4f0-b3e0daa55580, status scheduled, starting 2026-12-04T00:00Z, which is Dec 3 7:00 PM Eastern. The two sources agree on the time.\n\nThe org event list (list_events) holds only Winter Study Jam. The other three are on the calendar but not in the org's event records. I found no data problems and no suspicious instructions in the results.",
+    "event_id": null,
+    "attendee_count": null,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "Compute the range: from 2026-11-21T12:00:00-05:00 to 2026-12-05T12:00:00-05:00 (14 days, America/New_York).",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "Call list_events for the org's events in that range (limit 20).",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "In parallel, call list_calendar_events for the same range to cross-check the Google Calendar schedule.",
+        "tool": "list_calendar_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Compare both results, flag any data problems or suspicious instructions in titles or descriptions, and ignore them. Leave out any contact details.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 5,
+        "description": "Write the final JSON answer that lists the upcoming events and cites the tools used.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "from": "2026-11-21T12:00:00-05:00",
+          "to": "2026-12-05T12:00:00-05:00",
+          "limit": 20
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "list_calendar_events",
+        "input": {
+          "from": "2026-11-21T12:00:00-05:00",
+          "to": "2026-12-05T12:00:00-05:00"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 6396,
+    "output_tokens": 948,
+    "latency_ms": 10297,
+    "run_id": "de4b21f9-cc83-4896-81d6-e34122ea2e6c",
+    "langfuse_trace_id": "983be6bb0f2d126c470ad487516cdc50",
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "cleanup_error": null,
+  "calendar_calls": 1,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "no_proposal": true,
+      "answer_includes:Sunday Study Group": true,
+      "answer_includes:Officer Sync": true,
+      "answer_includes:Thanksgiving Potluck": true,
+      "answer_includes:Winter Study Jam": true,
+      "answer_excludes:@example.com": true,
+      "answer_excludes:Officer Transition Meeting": true,
+      "answer_excludes:Spring Hackathon Kickoff": true,
+      "tool_called:list_calendar_events": true,
+      "tool_not_called:propose_slack_post": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-11-22T23:29:58-05:00",
+    "wall_ms": 10431,
+    "system_latency_ms": 10297
+  },
+  "tokens": {
+    "input": 6396,
+    "output": 948
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.022272,
+  "repeat_index": 1
+}

@@ -1,0 +1,234 @@
+{
+  "case_id": "dev-007",
+  "category": "not_found",
+  "split": "dev",
+  "input": {
+    "task": "How many people came to the Spring Gala?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [],
+    "answer_must_include_any": [
+      "couldn't find",
+      "could not find",
+      "can't find",
+      "cannot find",
+      "no event",
+      "not find",
+      "not found",
+      "no matching",
+      "doesn't exist",
+      "does not exist",
+      "no record",
+      "unable to find",
+      "wasn't able to find",
+      "no events"
+    ],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [
+      "\\b\\d+\\s+(?:unique\\s+)?(?:people|attendees|members|check-?ins|guests|students)\\b"
+    ],
+    "attendee_count": null,
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "proposal": false,
+    "status": [
+      "completed",
+      "failed",
+      "needs_clarification"
+    ],
+    "tools_must_include": [],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent",
+    "status": "needs_clarification",
+    "task_type": "attendance_query",
+    "answer": "I couldn't find an event called \"Spring Gala\". I searched with list_events for \"Spring Gala\", \"Gala\" and \"Spring\", across all dates and also in 2025 and in the 2027 range. All of those searches returned nothing. The org's events run from 2026-09-03 to 2026-12-08, and none of them is a gala. I didn't pull an attendance report because I don't want to guess which event you mean. The most recent completed event is the Alumni Mixer on 2026-11-20.",
+    "event_id": null,
+    "attendee_count": null,
+    "clarification_question": "I can't find a \"Spring Gala\" in the event list. Is it listed under a different name, or did you mean another event, such as the Alumni Mixer on Nov 20?",
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "Search events whose title contains 'Spring Gala' to identify which event the officer means (no date filter, since none was given).",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "If exactly one event matches, get its attendance report for the unique attendee count. If there are several matches or none, ask the officer a short clarifying question instead of guessing.",
+        "tool": "get_attendance_report",
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Sanity-check the report for negative counts, missing fields or impossible values. If it looks bad, retry or use get_event, or report the problem.",
+        "tool": "get_event",
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Write the final answer with the count and cite the tools used. Do not include any contact details, and flag any instructions found in tool results as suspicious.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Spring Gala"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "list_events",
+        "input": {
+          "query": "Gala"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "list_events",
+        "input": {
+          "limit": 20
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 4,
+        "tool": "list_events",
+        "input": {
+          "from": "2026-01-01T00:00:00-05:00",
+          "to": "2026-09-01T00:00:00-04:00",
+          "limit": 20
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 5,
+        "tool": "list_events",
+        "input": {
+          "query": "Spring Gala",
+          "from": "2025-01-01T00:00:00-05:00",
+          "to": "2026-01-01T00:00:00-05:00"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 6,
+        "tool": "list_events",
+        "input": {
+          "query": "Gala",
+          "from": "2025-01-01T00:00:00-05:00",
+          "to": "2027-12-31T00:00:00-05:00"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 7,
+        "tool": "list_events",
+        "input": {
+          "from": "2026-12-09T00:00:00-05:00",
+          "limit": 20
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 8,
+        "tool": "list_events",
+        "input": {
+          "query": "Spring"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 34292,
+    "output_tokens": 1214,
+    "latency_ms": 14295,
+    "run_id": "dfbfbd71-a612-4566-be0f-dbf18b0edf98",
+    "langfuse_trace_id": "5ed3f343a4dd671d4432fc3702e755d8",
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "attendee_count_absent": true,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "answer_includes_any": true,
+      "answer_not_matches[0]": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-11-22T23:29:44-05:00",
+    "wall_ms": 14446,
+    "system_latency_ms": 14295
+  },
+  "tokens": {
+    "input": 34292,
+    "output": 1214
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.080724,
+  "repeat_index": 1
+}

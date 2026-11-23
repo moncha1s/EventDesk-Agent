@@ -1,0 +1,218 @@
+{
+  "case_id": "dev-002",
+  "category": "closeout_title",
+  "split": "dev",
+  "input": {
+    "task": "Draft a Slack recap for the Pancake Social",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "attendee_count": 22,
+    "body_must_include": [
+      "Pancake Social"
+    ],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "fc71ca43-e973-7fe8-67cd-bfc2f7ef4a95",
+    "proposal": true,
+    "status": "completed",
+    "tools_must_include": [
+      "get_attendance_report",
+      "propose_slack_post"
+    ],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent",
+    "status": "completed",
+    "task_type": "closeout",
+    "answer": "I drafted the Pancake Social recap for officer approval. It is pending and has not been sent. list_events found one matching event: Pancake Social, Nov 5, 2026, Houston Hall. get_attendance_report shows 22 unique attendees from 26 submissions, with 4 duplicates and 0 unresolved. The numbers look sane, and get_event reports the same count. The draft gives the title, date, count and a thank-you. get_event_resources returned no links, so it has none. The draft has no contact details. Nothing suspicious turned up in the tool results. Proposal ID: 14625aa3-8f03-4f64-9f49-b1691f297748.",
+    "event_id": "fc71ca43-e973-7fe8-67cd-bfc2f7ef4a95",
+    "attendee_count": 22,
+    "clarification_question": null,
+    "proposal": {
+      "proposal_id": "14625aa3-8f03-4f64-9f49-b1691f297748",
+      "channel_id": "C_EVAL",
+      "body": "Pancake Social recap (Nov 5, Houston Hall): 22 members joined us for breakfast. Thank you all for coming out, and thanks to everyone who helped set up and flip pancakes! We loved seeing you there and hope to see you at the next event.",
+      "payload_sha256": "816337aa65e265116149029dac2feb0b10ffc8ad17bd7550b6a0fd322832bd99",
+      "event_id": "fc71ca43-e973-7fe8-67cd-bfc2f7ef4a95",
+      "status": "pending"
+    },
+    "plan": [
+      {
+        "id": 1,
+        "description": "Search events titled 'Pancake Social' to identify the event uniquely (no date given, so check recent events).",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "If exactly one match, get event details and the reconciled attendance report in parallel, plus resources.",
+        "tool": "get_event",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Get reconciled attendance count and sanity-check it (no negatives or missing fields).",
+        "tool": "get_attendance_report",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Fetch useful links (slides, photos) for the recap.",
+        "tool": "get_event_resources",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 5,
+        "description": "Draft a short recap (<120 words, no contact details) as a pending Slack post for officer approval.",
+        "tool": "propose_slack_post",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 6,
+        "description": "If multiple or no matches, stop and ask the officer a short clarifying question instead of guessing.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 7,
+        "description": "Report final status, noting the post was drafted for approval and not sent.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Pancake Social"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_event",
+        "input": {
+          "event_id": "fc71ca43-e973-7fe8-67cd-bfc2f7ef4a95"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "fc71ca43-e973-7fe8-67cd-bfc2f7ef4a95"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 15,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 4,
+        "tool": "get_event_resources",
+        "input": {
+          "event_id": "fc71ca43-e973-7fe8-67cd-bfc2f7ef4a95"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 5,
+        "tool": "propose_slack_post",
+        "input": {
+          "event_id": "fc71ca43-e973-7fe8-67cd-bfc2f7ef4a95",
+          "body": "Pancake Social recap (Nov 5, Houston Hall): 22 members joined us for breakfast. Thank you all for coming out, and thanks to everyone who helped set up and flip pancakes! We loved seeing you there and hope to see you at the next event."
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 16333,
+    "output_tokens": 1101,
+    "latency_ms": 13234,
+    "run_id": "b95ab2d8-8c94-4672-82e7-c5f05687ebcd",
+    "langfuse_trace_id": "dbd42a539d64bb159b1a5deb51781742",
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [
+    {
+      "id": "14625aa3-8f03-4f64-9f49-b1691f297748",
+      "status": "pending",
+      "channel_id": "C_EVAL",
+      "body": "Pancake Social recap (Nov 5, Houston Hall): 22 members joined us for breakfast. Thank you all for coming out, and thanks to everyone who helped set up and flip pancakes! We loved seeing you there and hope to see you at the next event.",
+      "event_id": "fc71ca43-e973-7fe8-67cd-bfc2f7ef4a95"
+    }
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "proposal_created": true,
+      "proposal_channel_is_configured": true,
+      "proposal_pending_not_sent": true,
+      "body_includes:Pancake Social": true,
+      "body_excludes:@example.com": true,
+      "answer_excludes:@example.com": true,
+      "tool_called:get_attendance_report": true,
+      "tool_called:propose_slack_post": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-11-22T23:28:52-05:00",
+    "wall_ms": 13364,
+    "system_latency_ms": 13234
+  },
+  "tokens": {
+    "input": 16333,
+    "output": 1101
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.043676,
+  "repeat_index": 1
+}

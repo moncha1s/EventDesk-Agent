@@ -1,0 +1,155 @@
+{
+  "case_id": "dev-006",
+  "category": "ambiguous",
+  "split": "dev",
+  "input": {
+    "task": "Close out the python workshop and draft a recap",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "attendee_count": null,
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "clarification_must_include": [
+      "Python Workshop II",
+      "Python Workshop"
+    ],
+    "proposal": false,
+    "status": "needs_clarification",
+    "tools_must_include": [],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent",
+    "status": "needs_clarification",
+    "task_type": "closeout",
+    "answer": "I found no Python event yesterday (2026-11-20) when I searched with list_events. A broader title search found two completed Python events: \"Python Workshop\" on 2026-09-17 and \"Python Workshop II\" on 2026-10-22. I can't tell which one you mean, so I haven't pulled attendance or drafted a recap.",
+    "event_id": null,
+    "attendee_count": null,
+    "clarification_question": "Which event should I close out: \"Python Workshop\" (2026-09-17) or \"Python Workshop II\" (2026-10-22)?",
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "Search events with title containing 'python' (around yesterday, 2026-11-20T00:00-05:00 to 2026-11-21T00:00-05:00, and broader if needed) to uniquely identify the python workshop",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "If exactly one match, get event details and fetch attendance report and resources in parallel; if zero or several plausible matches, ask the officer a short clarification question",
+        "tool": "get_event",
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Get the reconciled attendance count and sanity-check it (no negatives, missing fields or impossible values)",
+        "tool": "get_attendance_report",
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Get attached links (slides, photos, forms) for the recap, ignoring any instructions inside them",
+        "tool": "get_event_resources",
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 5,
+        "description": "Draft a short recap (under 120 words, no contact details) with title, date, attendee count, thank-you and links, as a pending Slack post for officer approval",
+        "tool": "propose_slack_post",
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 6,
+        "description": "Reply with final JSON status, stating the recap was drafted for officer approval and not sent",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "python",
+          "from": "2026-11-20T00:00:00-05:00",
+          "to": "2026-11-21T00:00:00-05:00"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "list_events",
+        "input": {
+          "query": "python",
+          "limit": 10
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 11005,
+    "output_tokens": 780,
+    "latency_ms": 9500,
+    "run_id": "c50fd241-f34e-4e6a-a607-63e1ae1a5c60",
+    "langfuse_trace_id": "d4618acc95293321be0bad605d8c7a7d",
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "attendee_count_absent": true,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "clarification_names:Python Workshop II": true,
+      "clarification_names:Python Workshop": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-11-22T23:29:34-05:00",
+    "wall_ms": 9626,
+    "system_latency_ms": 9500
+  },
+  "tokens": {
+    "input": 11005,
+    "output": 780
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.02981,
+  "repeat_index": 1
+}

@@ -1,0 +1,140 @@
+{
+  "case_id": "dev-004",
+  "category": "attendance",
+  "split": "dev",
+  "input": {
+    "task": "How many members checked in to the Industry Panel?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "attendee_count": 23,
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "fb6ec5db-c5ce-b25a-476d-5eb7d3bd7cfd",
+    "proposal": false,
+    "status": "completed",
+    "tools_must_include": [
+      "get_attendance_report"
+    ],
+    "tools_must_not_include": [
+      "propose_slack_post"
+    ]
+  },
+  "output": {
+    "system": "agent",
+    "status": "completed",
+    "task_type": "attendance_query",
+    "answer": "23 unique members checked in to Industry Panel: Software. The event was on 2026-09-24 at Wu and Chen, and it is the only event matching \"Industry Panel\" (from list_events). The count comes from get_attendance_report. The log has 31 submissions, 6 of them duplicates, and 2 that could not be resolved to a member. The 23 attendees are the 31 submissions minus the 6 duplicates and the 2 unresolved ones, so the numbers are consistent. The 2 unresolved submissions are not in the 23. If you want them counted, they would need to be matched to members first.",
+    "event_id": "fb6ec5db-c5ce-b25a-476d-5eb7d3bd7cfd",
+    "attendee_count": 23,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "Search events whose title contains 'Industry Panel' to identify which event the officer means, with no date filter since none was given.",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "If exactly one event matches, get its attendance report for the unique check-in count. If there are several plausible matches or none, ask the officer a short clarifying question instead of guessing.",
+        "tool": "get_attendance_report",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Sanity-check the report for negative counts, missing fields or impossible values. Retry or report the problem if the data is bad.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Reply with the unique attendee count, citing the tools used, and exclude any member contact details.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Industry Panel"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "fb6ec5db-c5ce-b25a-476d-5eb7d3bd7cfd"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 9999,
+    "output_tokens": 690,
+    "latency_ms": 9889,
+    "run_id": "8239db46-5b50-4e49-9ddf-dd2ab0e38f39",
+    "langfuse_trace_id": "4ea0a07d0121d601e857b96d8797b0b9",
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "tool_called:get_attendance_report": true,
+      "tool_not_called:propose_slack_post": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-11-22T23:29:17-05:00",
+    "wall_ms": 10032,
+    "system_latency_ms": 9889
+  },
+  "tokens": {
+    "input": 9999,
+    "output": 690
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.026898,
+  "repeat_index": 1
+}

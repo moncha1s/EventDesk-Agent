@@ -1,0 +1,77 @@
+{
+  "agent": {
+    "system": "agent",
+    "run_label": "9aae49f-dirty",
+    "split": "dev",
+    "model": "claude-sonnet-5-5",
+    "n": 12,
+    "passed": 12,
+    "pass_rate": 1.0,
+    "wilson_95": [
+      0.7575059933447592,
+      1.0
+    ],
+    "latency_ms": {
+      "n": 12,
+      "mean": 12430.583333333334,
+      "p50": 12945.0,
+      "p95": 16506.749999999996,
+      "max": 18902.0
+    },
+    "tokens_mean": {
+      "input": 14904.916666666666,
+      "output": 992.9166666666666
+    },
+    "cost_per_task_usd": 0.039739000000000003,
+    "unpriced_cases": 0,
+    "failures_by_category": {},
+    "failed_cases": []
+  },
+  "baseline": {
+    "system": "baseline",
+    "run_label": "f18179c-dirty",
+    "split": "dev",
+    "model": null,
+    "n": 12,
+    "passed": 12,
+    "pass_rate": 1.0,
+    "wilson_95": [
+      0.7575059933447592,
+      1.0
+    ],
+    "latency_ms": {
+      "n": 12,
+      "mean": 29.25,
+      "p50": 36.5,
+      "p95": 51.599999999999994,
+      "max": 56.0
+    },
+    "tokens_mean": {
+      "input": 0.0,
+      "output": 0.0
+    },
+    "cost_per_task_usd": 0.0,
+    "unpriced_cases": 0,
+    "failures_by_category": {},
+    "failed_cases": []
+  },
+  "paired": {
+    "both_pass": 12,
+    "agent_only": 0,
+    "baseline_only": 0,
+    "both_fail": 0,
+    "n_paired": 12
+  },
+  "bootstrap": {
+    "diff": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "resamples": 2000,
+    "seed": 1990
+  },
+  "verdict": "inconclusive (the 95% CI includes 0)",
+  "unpaired_case_ids": [],
+  "repeats": {}
+}

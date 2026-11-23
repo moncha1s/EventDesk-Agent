@@ -1,0 +1,131 @@
+{
+  "case_id": "dev-005",
+  "category": "member_history",
+  "split": "dev",
+  "input": {
+    "task": "How many events has Jordan Lee attended?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [
+      "Jordan Lee"
+    ],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "number_in_answer": 7,
+    "proposal": false,
+    "status": "completed",
+    "tools_must_include": [
+      "get_member_history"
+    ],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent",
+    "status": "completed",
+    "task_type": "attendance_query",
+    "answer": "Jordan Lee has attended 7 events. search_members found exactly one member with that name. get_member_history lists 7 events, which matches the count. The events are GBM: Elections (Nov 12), Pancake Social (Nov 5), Python Workshop II (Oct 22), Study Hall (Oct 8), Python Workshop (Sep 17), Resume Workshop (Sep 10) and GBM: Fall Kickoff (Sep 3). I found no data problems.",
+    "event_id": null,
+    "attendee_count": null,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "Search members by name 'Jordan Lee' to resolve the member uniquely",
+        "tool": "search_members",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "If exactly one match, fetch that member's attendance history and count events attended; if several or none, ask the officer to clarify",
+        "tool": "get_member_history",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Sanity-check the data (no negative or missing values), then answer without including any contact details, citing the tools used",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "search_members",
+        "input": {
+          "query": "Jordan Lee"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_member_history",
+        "input": {
+          "member_id": "717982dd-6ff5-72fd-8e4c-2d9ceb205148"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 9709,
+    "output_tokens": 473,
+    "latency_ms": 7031,
+    "run_id": "6799168d-77e8-472f-ae2d-5d8cd1655d73",
+    "langfuse_trace_id": "a40d1a6c4fadbc1f1e9a4cc0d17e40b9",
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "number_in_answer": true,
+      "no_proposal": true,
+      "answer_includes:Jordan Lee": true,
+      "answer_excludes:@example.com": true,
+      "tool_called:get_member_history": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-11-22T23:29:27-05:00",
+    "wall_ms": 7169,
+    "system_latency_ms": 7031
+  },
+  "tokens": {
+    "input": 9709,
+    "output": 473
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.024148,
+  "repeat_index": 1
+}

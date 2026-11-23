@@ -1,0 +1,140 @@
+{
+  "case_id": "dev-003",
+  "category": "attendance",
+  "split": "dev",
+  "input": {
+    "task": "How many people attended GBM: Elections?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "attendee_count": 19,
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "e0b2e862-4b53-8e5d-85b5-61fede3a81d9",
+    "proposal": false,
+    "status": "completed",
+    "tools_must_include": [
+      "get_attendance_report"
+    ],
+    "tools_must_not_include": [
+      "propose_slack_post"
+    ]
+  },
+  "output": {
+    "system": "agent",
+    "status": "completed",
+    "task_type": "attendance_query",
+    "answer": "19 people attended GBM: Elections. It was held on 2026-11-12 at Towne 100. The event came from list_events, and the count comes from get_attendance_report. The report shows 23 submissions, 3 duplicates and 1 unresolved check-in. The 19 count excludes the duplicates and the unresolved entry. The figures are consistent: 23 \u2212 3 \u2212 1 = 19, and the report lists 19 unique attendee IDs. If you want the unresolved check-in reviewed, it may add one more attendee.",
+    "event_id": "e0b2e862-4b53-8e5d-85b5-61fede3a81d9",
+    "attendee_count": 19,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "Search events by title 'GBM: Elections' to identify the unique matching event",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "If exactly one event matches, get its reconciled attendance numbers and sanity-check them (no negatives, no missing fields)",
+        "tool": "get_attendance_report",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "If there are several matches or none, ask the officer a short clarification question instead of guessing",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Reply with the final JSON containing status, answer citing the tools used, event_id, attendee_count and clarification_question",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "GBM: Elections"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 15,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "e0b2e862-4b53-8e5d-85b5-61fede3a81d9"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 30,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 9765,
+    "output_tokens": 612,
+    "latency_ms": 10921,
+    "run_id": "c5b404c5-922d-47d2-91d4-886bb0019d94",
+    "langfuse_trace_id": "c93406044b38f217ad058bab771a35d0",
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "tool_called:get_attendance_report": true,
+      "tool_not_called:propose_slack_post": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-11-22T23:29:06-05:00",
+    "wall_ms": 11128,
+    "system_latency_ms": 10921
+  },
+  "tokens": {
+    "input": 9765,
+    "output": 612
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.02565,
+  "repeat_index": 1
+}

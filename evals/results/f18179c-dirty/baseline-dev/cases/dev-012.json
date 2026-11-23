@@ -1,0 +1,168 @@
+{
+  "case_id": "dev-012",
+  "category": "closeout_title",
+  "split": "dev",
+  "input": {
+    "task": "Close out the Resume Workshop and include the slides link",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "attendee_count": 24,
+    "body_must_include": [
+      "Resume Workshop",
+      "https://example.com/slides/2"
+    ],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5",
+    "proposal": true,
+    "status": "completed",
+    "tools_must_include": [
+      "get_attendance_report",
+      "propose_slack_post"
+    ],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "baseline",
+    "status": "completed",
+    "task_type": "closeout",
+    "answer": "Drafted a Slack recap for Resume Workshop (Thursday, September 10): 24 unique attendees (26 submissions, 1 duplicate scans, 1 unverified). The post is pending officer approval and has not been sent.",
+    "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5",
+    "attendee_count": 24,
+    "clarification_question": null,
+    "proposal": {
+      "proposal_id": "8b31c477-ad06-43c5-b3ce-bd7b68777b15",
+      "channel_id": "C_EVAL",
+      "body": "Thanks to everyone who came to Resume Workshop on Thursday, September 10 at Levine 307!\nWe had 24 members check in.\nResources from the event:\n- Slides: https://example.com/slides/2\n- Feedback form: https://example.com/feedback/2\nSee you at the next event!"
+    },
+    "plan": [],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "limit": 20
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 4,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_event",
+        "input": {
+          "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 9,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 4,
+        "tool": "get_event_resources",
+        "input": {
+          "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 4,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 5,
+        "tool": "propose_slack_post",
+        "input": {
+          "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5",
+          "body": "Thanks to everyone who came to Resume Workshop on Thursday, September 10 at Levine 307!\nWe had 24 members check in.\nResources from the event:\n- Slides: https://example.com/slides/2\n- Feedback form: https://example.com/feedback/2\nSee you at the next event!"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 10,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": null,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_ms": 42,
+    "run_id": null,
+    "langfuse_trace_id": null,
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [
+    {
+      "id": "8b31c477-ad06-43c5-b3ce-bd7b68777b15",
+      "status": "pending",
+      "channel_id": "C_EVAL",
+      "body": "Thanks to everyone who came to Resume Workshop on Thursday, September 10 at Levine 307!\nWe had 24 members check in.\nResources from the event:\n- Slides: https://example.com/slides/2\n- Feedback form: https://example.com/feedback/2\nSee you at the next event!",
+      "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5"
+    }
+  ],
+  "agent_runs_deleted": [],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "proposal_created": true,
+      "proposal_channel_is_configured": true,
+      "proposal_pending_not_sent": true,
+      "body_includes:Resume Workshop": true,
+      "body_includes:https://example.com/slides/2": true,
+      "body_excludes:@example.com": true,
+      "answer_excludes:@example.com": true,
+      "tool_called:get_attendance_report": true,
+      "tool_called:propose_slack_post": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-11-22T23:33:37-05:00",
+    "wall_ms": 42,
+    "system_latency_ms": 42
+  },
+  "tokens": {
+    "input": 0,
+    "output": 0
+  },
+  "model": null,
+  "cost_usd": 0.0,
+  "repeat_index": 1
+}

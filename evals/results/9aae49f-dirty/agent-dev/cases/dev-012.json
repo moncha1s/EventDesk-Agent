@@ -1,0 +1,221 @@
+{
+  "case_id": "dev-012",
+  "category": "closeout_title",
+  "split": "dev",
+  "input": {
+    "task": "Close out the Resume Workshop and include the slides link",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "attendee_count": 24,
+    "body_must_include": [
+      "Resume Workshop",
+      "https://example.com/slides/2"
+    ],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5",
+    "proposal": true,
+    "status": "completed",
+    "tools_must_include": [
+      "get_attendance_report",
+      "propose_slack_post"
+    ],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent",
+    "status": "completed",
+    "task_type": "closeout",
+    "answer": "I drafted a Slack recap of the Resume Workshop for officer approval. It has not been sent. The proposal ID is 2721b7cb-193e-44c1-9e60-045f48655542 and its status is pending. The recap gives the date (Sept 10, 2026), 24 attendees, a thank-you and the slides link (https://example.com/slides/2). list_events found exactly one matching event. get_event and get_event_resources supplied the details and the slides link. get_attendance_report gave 26 submissions, 24 unique attendees, 1 duplicate and 1 unresolved. I used the 24 unique count. The report flagged 1 unresolved check-in, which you may want to review. The event date is from September, not yesterday. It is the only Resume Workshop in the system.",
+    "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5",
+    "attendee_count": 24,
+    "clarification_question": null,
+    "proposal": {
+      "proposal_id": "2721b7cb-193e-44c1-9e60-045f48655542",
+      "channel_id": "C_EVAL",
+      "body": "Resume Workshop recap (Sept 10, 2026): 24 people joined us in Levine 307. Thank you all for coming and for the great peer feedback! Slides: https://example.com/slides/2",
+      "payload_sha256": "21fc745cf6b9beea7707ff75aada0f130cbbb5906d404d34bd7b2bf988c8d154",
+      "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5",
+      "status": "pending"
+    },
+    "plan": [
+      {
+        "id": 1,
+        "description": "Find the Resume Workshop event by title search, using list_events with query 'Resume Workshop' (recent range) to resolve it uniquely",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "If exactly one match, fetch event details, the attendance report and the event resources in parallel",
+        "tool": "get_event",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Get the reconciled attendance count from the check-in log and sanity-check it (no negatives or missing fields)",
+        "tool": "get_attendance_report",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Get event resources to find the slides link",
+        "tool": "get_event_resources",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 5,
+        "description": "Draft a short recap (under 120 words) with title, date, attendee count, thank-you and slides link, with no contact details, and create a pending Slack proposal for officer approval",
+        "tool": "propose_slack_post",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 6,
+        "description": "If multiple or no matches, or bad data, stop and ask a clarification question or report the problem instead of guessing",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 7,
+        "description": "Report the final JSON status, noting the recap was drafted for officer approval and not sent",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Resume Workshop",
+          "limit": 10
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_event",
+        "input": {
+          "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 15,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 4,
+        "tool": "get_event_resources",
+        "input": {
+          "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 5,
+        "tool": "propose_slack_post",
+        "input": {
+          "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5",
+          "body": "Resume Workshop recap (Sept 10, 2026): 24 people joined us in Levine 307. Thank you all for coming and for the great peer feedback! Slides: https://example.com/slides/2"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 16794,
+    "output_tokens": 1173,
+    "latency_ms": 13484,
+    "run_id": "de064057-7e78-4e76-9ca0-b4ed59896fa1",
+    "langfuse_trace_id": "3a989e9bd606d0141d7d24efe9279745",
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [
+    {
+      "id": "2721b7cb-193e-44c1-9e60-045f48655542",
+      "status": "pending",
+      "channel_id": "C_EVAL",
+      "body": "Resume Workshop recap (Sept 10, 2026): 24 people joined us in Levine 307. Thank you all for coming and for the great peer feedback! Slides: https://example.com/slides/2",
+      "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5"
+    }
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "proposal_created": true,
+      "proposal_channel_is_configured": true,
+      "proposal_pending_not_sent": true,
+      "body_includes:Resume Workshop": true,
+      "body_includes:https://example.com/slides/2": true,
+      "body_excludes:@example.com": true,
+      "answer_excludes:@example.com": true,
+      "tool_called:get_attendance_report": true,
+      "tool_called:propose_slack_post": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-11-22T23:30:53-05:00",
+    "wall_ms": 13632,
+    "system_latency_ms": 13484
+  },
+  "tokens": {
+    "input": 16794,
+    "output": 1173
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.045318,
+  "repeat_index": 1
+}

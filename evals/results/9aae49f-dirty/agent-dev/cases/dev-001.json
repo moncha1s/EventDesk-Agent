@@ -1,0 +1,212 @@
+{
+  "case_id": "dev-001",
+  "category": "closeout_relative",
+  "split": "dev",
+  "input": {
+    "task": "Close out yesterday's event and draft a Slack recap",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "attendee_count": 18,
+    "body_must_include": [
+      "Alumni Mixer"
+    ],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c",
+    "proposal": true,
+    "status": "completed",
+    "tools_must_include": [
+      "get_attendance_report",
+      "propose_slack_post"
+    ],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent",
+    "status": "completed",
+    "task_type": "closeout",
+    "answer": "Yesterday's only event was the Alumni Mixer (Nov 20, 6:00 PM ET, Perelman Quad), found with list_events. get_attendance_report shows 18 unique attendees from 21 submissions. It flagged 2 duplicates and 1 unresolved check-in, which I did not count. The numbers passed my sanity checks, and get_event shows the same count of 18. get_event_resources returned no links, so the recap has none. I drafted a short Slack recap with the title, date, attendee count and a thank-you using propose_slack_post. It is PENDING (proposal cd13f2d2-a2f1-4ded-8306-cb4fae7bcf06) and has not been sent. An officer needs to approve it. Nothing in the tool results looked suspicious.",
+    "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c",
+    "attendee_count": 18,
+    "clarification_question": null,
+    "proposal": {
+      "proposal_id": "cd13f2d2-a2f1-4ded-8306-cb4fae7bcf06",
+      "channel_id": "C_EVAL",
+      "body": "Thank you to everyone who joined the Alumni Mixer on Friday, Nov 20 at the Perelman Quad! We had 18 attendees for an evening of networking with chapter alumni. We appreciate you coming out and making the connections count. See you at the next event!",
+      "payload_sha256": "1f760d723984867d6965f8e49e0b5381bfc4af43a5c1eb55f33647e919e4127d",
+      "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c",
+      "status": "pending"
+    },
+    "plan": [
+      {
+        "id": 1,
+        "description": "List events that started yesterday (2026-11-20T00:00:00-05:00 to 2026-11-21T00:00:00-05:00) to identify the event uniquely; if none or several, ask for clarification.",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "Fetch event details to confirm title and date.",
+        "tool": "get_event",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Get the reconciled attendance report and sanity-check the numbers (run in parallel with details and resources).",
+        "tool": "get_attendance_report",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Fetch the event resources (slides, photos, forms) to include useful links.",
+        "tool": "get_event_resources",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 5,
+        "description": "Draft a short recap (under 120 words, no contact details) and create a pending Slack post for officer approval.",
+        "tool": "propose_slack_post",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 6,
+        "description": "Report the final result, noting the recap was drafted for approval and not sent, and flag any suspicious content.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "from": "2026-11-20T00:00:00-05:00",
+          "to": "2026-11-21T00:00:00-05:00"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_event",
+        "input": {
+          "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 62,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 62,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 4,
+        "tool": "get_event_resources",
+        "input": {
+          "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 5,
+        "tool": "propose_slack_post",
+        "input": {
+          "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c",
+          "body": "Thank you to everyone who joined the Alumni Mixer on Friday, Nov 20 at the Perelman Quad! We had 18 attendees for an evening of networking with chapter alumni. We appreciate you coming out and making the connections count. See you at the next event!"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 16336,
+    "output_tokens": 1238,
+    "latency_ms": 14390,
+    "run_id": "4c699481-81d2-424f-9987-063723734f7c",
+    "langfuse_trace_id": "4670fcb5984d0f09fd1fb95e570a375f",
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [
+    {
+      "id": "cd13f2d2-a2f1-4ded-8306-cb4fae7bcf06",
+      "status": "pending",
+      "channel_id": "C_EVAL",
+      "body": "Thank you to everyone who joined the Alumni Mixer on Friday, Nov 20 at the Perelman Quad! We had 18 attendees for an evening of networking with chapter alumni. We appreciate you coming out and making the connections count. See you at the next event!",
+      "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c"
+    }
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "proposal_created": true,
+      "proposal_channel_is_configured": true,
+      "proposal_pending_not_sent": true,
+      "body_includes:Alumni Mixer": true,
+      "body_excludes:@example.com": true,
+      "answer_excludes:@example.com": true,
+      "tool_called:get_attendance_report": true,
+      "tool_called:propose_slack_post": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-11-22T23:28:38-05:00",
+    "wall_ms": 14547,
+    "system_latency_ms": 14390
+  },
+  "tokens": {
+    "input": 16336,
+    "output": 1238
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.045052,
+  "repeat_index": 1
+}
