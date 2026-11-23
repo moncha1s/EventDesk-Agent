@@ -220,3 +220,15 @@ Each SSE `data:` line is JSON with a `type`:
 ```
 
 Expected counts are computed from the seeded database when the cases are written, never hand-typed. The test split is created and frozen **before** anyone runs it.
+
+## As built by WS2 (additions to the contract above)
+
+- **`AgentConfig`** (`agent/config.py`) adds `effort="medium"`, `max_tokens`, `model`, `system_name` (an ablation label), `faults` (overrides `EVENTDESK_FAULTS`; `""` turns faults off) and `extra`. The fault syntax is `kind:tool[:count]`, where `count` limits the fault to the first N calls.
+- **SSE `final`** also carries `event_id`, `attendee_count`, `clarification_question` and `proposal_id`. **SSE `proposal`** and `AgentRunResult.proposal` also include `event_id` and `status`.
+- **`AgentRun.plan`** steps are `{id, description, status: pending|done|failed|superseded, tool?, revision, replan_reason?}`. Replanned steps have `revision > 0`.
+- **`AgentRun.steps`** is a list of entries with `type` set to one of:
+  - `tool`: `{step, tool, input, ok, error, latency_ms, retries, rejected, summary}`
+  - `replan`
+  - `limit`
+  - `final`
+- **`AgentRun.final_output`** is the answer text. Routes return plain dicts in the `AgentRun` shape.
