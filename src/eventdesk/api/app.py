@@ -5,6 +5,15 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from eventdesk import __version__
 from eventdesk.api.auth import AuthUser, require_user
+from eventdesk.api.routes import (
+    agent,
+    calendar,
+    checkin,
+    dashboard,
+    events,
+    members,
+    proposals,
+)
 from eventdesk.config import get_settings
 
 
@@ -27,8 +36,9 @@ def create_app() -> FastAPI:
     def whoami(user: AuthUser = Depends(require_user)) -> dict[str, str | None]:
         return {"auth_user_id": user.auth_user_id, "email": user.email}
 
-    # WS1/WS2 register their routers here, e.g.:
-    # from eventdesk.api.routes import events; app.include_router(events.router)
+    # All routers are pre-registered; workstreams fill in their modules without editing this file.
+    for module in (events, checkin, members, calendar, proposals, dashboard, agent):
+        app.include_router(module.router)
     return app
 
 

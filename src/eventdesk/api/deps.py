@@ -2,8 +2,9 @@
 
 from functools import lru_cache
 
-from eventdesk.config import get_settings
 from supabase import Client, create_client
+
+from eventdesk.config import get_settings
 
 
 @lru_cache

@@ -24,6 +24,7 @@ dependencies = [
     "google-auth==2.63.1",
     "slack_sdk==3.48.0",
     "qrcode[pil]==8.2",
+    "tzdata==2026.6",  # IANA zones on Windows
 ]
 
 [project.optional-dependencies]
@@ -42,6 +43,10 @@ extend-exclude = ["web", "supabase"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I"]
+
+[tool.ruff.lint.isort]
+# The repo has a supabase/ folder (migrations); the import is the third-party client.
+known-third-party = ["supabase"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
