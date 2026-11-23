@@ -56,7 +56,7 @@ export function DashboardPage() {
       )}
 
       <div className="grid gap-4 lg:grid-cols-3">
-        <Section title="Attendance trend" description="Unique attendees per month, last 6 months" className="lg:col-span-2">
+        <Section title="Attendance trend" description="Check-ins per month, last 6 months" className="lg:col-span-2">
           {loading ? (
             <Skeleton className="h-56 w-full" />
           ) : d && d.attendance_by_month.some((m) => m.attendees > 0) ? (

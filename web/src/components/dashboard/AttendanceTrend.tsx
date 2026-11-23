@@ -21,9 +21,9 @@ function TrendTooltip({ active, payload }: { active?: boolean; payload?: { paylo
 export function AttendanceTrend({ data }: { data: Point[] }) {
   const summary = data.map((d) => `${formatMonth(d.month)} ${d.attendees}`).join(', ')
   return (
-    <div className="h-56 w-full" role="img" aria-label={`Unique attendees per month: ${summary}`}>
+    <div className="h-56 w-full" role="img" aria-label={`Check-ins per month: ${summary}`}>
       <ResponsiveContainer width="100%" height="100%">
-        <LineChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -16 }}>
+        <LineChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -4 }}>
           <CartesianGrid vertical={false} stroke="var(--border)" />
           <XAxis
             dataKey="month"

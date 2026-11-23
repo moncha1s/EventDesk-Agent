@@ -253,6 +253,15 @@ otp_expiry = 3600
 # sender_name = "Admin"
 
 # Uncomment to customize email template
+[auth.email.template.magic_link]
+subject = "Your EventDesk sign-in code"
+content_path = "./supabase/templates/magic_link.html"
+
+# First sign-in of a new address uses the confirmation template.
+[auth.email.template.confirmation]
+subject = "Your EventDesk sign-in code"
+content_path = "./supabase/templates/confirmation.html"
+
 # [auth.email.template.invite]
 # subject = "You have been invited"
 # content_path = "./supabase/templates/invite.html"
