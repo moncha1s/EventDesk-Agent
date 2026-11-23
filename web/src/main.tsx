@@ -2,12 +2,10 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
+import { initTheme } from './lib/theme'
 
-// Follow the OS theme (shadcn's dark styles key off the .dark class).
-const dark = window.matchMedia('(prefers-color-scheme: dark)')
-const applyTheme = () => document.documentElement.classList.toggle('dark', dark.matches)
-applyTheme()
-dark.addEventListener('change', applyTheme)
+// Light/dark via the .dark class. Follows the OS until the user picks one in the user menu.
+initTheme()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
