@@ -4,14 +4,30 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "eventdesk-agent"
-version = "0.1.0"
-description = "Python foundation for an agent-assisted club management hub"
+version = "0.2.0"
+description = "Agent-assisted club management hub: check-ins, attendance, and approved follow-ups"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = ["python-dotenv>=1.0,<2"]
+# Direct dependencies are pinned exactly. requirements.lock pins the full tree.
+dependencies = [
+    "anthropic==2.12.0",
+    "fastapi==0.165.0",
+    "uvicorn[standard]==0.54.0",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.3",
+    "python-dotenv==1.2.4",
+    "PyJWT[crypto]==2.15.1",
+    "httpx==0.28.1",
+    "supabase==2.34.1",
+    "langfuse==5.2.0",
+    "google-api-python-client==2.202.0",
+    "google-auth==2.63.1",
+    "slack_sdk==3.48.0",
+    "qrcode[pil]==8.2",
+]
 
 [project.optional-dependencies]
-dev = ["ruff>=0.9,<1"]
+dev = ["ruff==0.17.3", "pytest==9.2.0"]
 
 [project.scripts]
 eventdesk = "eventdesk.__main__:main"
@@ -22,6 +38,11 @@ where = ["src"]
 [tool.ruff]
 target-version = "py311"
 line-length = 100
+extend-exclude = ["web", "supabase"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

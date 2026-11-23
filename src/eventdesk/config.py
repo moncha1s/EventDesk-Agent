@@ -1,28 +1,59 @@
 """Backend configuration. Never serialize settings into logs or API responses."""
 
-import os
-from dataclasses import dataclass, field
-from pathlib import Path
+from functools import lru_cache
+
+from pydantic import SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
-@dataclass(frozen=True)
-class Settings:
-    anthropic_api_key: str = field(default="", repr=False)
-    anthropic_model: str = ""
-    supabase_url: str = ""
-    supabase_secret_key: str = field(default="", repr=False)
-    aws_region: str = "us-east-1"
+class Settings(BaseSettings):
+    """Precedence: process environment, then `.env.local`, then `.env` (both git-ignored).
+
+    `.env` holds your real/cloud values. `.env.local` is optional and overrides it for local
+    development (e.g. the local Supabase stack); delete it to fall back to `.env`.
+    """
+
+    model_config = SettingsConfigDict(env_file=(".env", ".env.local"), extra="ignore")
+
+    # Model
+    anthropic_api_key: SecretStr = SecretStr("")
+    anthropic_model: str = "claude-sonnet-5-5"
+
+    # Supabase. Local defaults come from `supabase status`; the secret key is backend-only.
+    supabase_url: str = "http://127.0.0.1:54321"
+    supabase_publishable_key: str = ""
+    supabase_secret_key: SecretStr = SecretStr("")
+    # Only needed for projects/local stacks that still sign user JWTs with HS256.
+    supabase_jwt_secret: SecretStr = SecretStr("")
+
+    # Organization served by this deployment (single-org for now). Matches supabase/seed.sql.
+    eventdesk_org_slug: str = "nsbe-demo"
+    # Base URL that QR codes point to; use the laptop's LAN IP for phone check-in demos.
+    eventdesk_public_base_url: str = "http://localhost:5173"
+    eventdesk_cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+
+    # Integrations
+    google_service_account_file: str = ""
+    google_calendar_id: str = ""
+    slack_bot_token: SecretStr = SecretStr("")
+    slack_channel_id: str = ""
+    slack_test_channel_id: str = ""
+
+    # Observability
+    langfuse_public_key: str = ""
+    langfuse_secret_key: SecretStr = SecretStr("")
+    langfuse_host: str = "https://us.cloud.langfuse.com"
+
+    @property
+    def cors_origins(self) -> list[str]:
+        return [o.strip() for o in self.eventdesk_cors_origins.split(",") if o.strip()]
 
 
-def load_settings(env_file: str | Path = ".env") -> Settings:
-    """Load local values while letting deployed environment variables take precedence."""
-    from dotenv import load_dotenv
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
 
-    load_dotenv(dotenv_path=env_file, override=False)
-    return Settings(
-        anthropic_api_key=os.getenv("ANTHROPIC_API_KEY", ""),
-        anthropic_model=os.getenv("ANTHROPIC_MODEL", ""),
-        supabase_url=os.getenv("SUPABASE_URL", ""),
-        supabase_secret_key=os.getenv("SUPABASE_SECRET_KEY", ""),
-        aws_region=os.getenv("AWS_REGION", "us-east-1"),
-    )
+
+def load_settings(env_file: str = ".env") -> Settings:
+    """Backward-compatible loader used by older code paths and tests."""
+    return Settings(_env_file=env_file)
