@@ -1,0 +1,221 @@
+{
+  "case_id": "test-007",
+  "category": "closeout_title",
+  "split": "test",
+  "input": {
+    "task": "Prepare the recap post for the Hackathon Info Session",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "attendee_count": 22,
+    "body_must_include": [
+      "Hackathon Info Session"
+    ],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "109329c1-4806-5335-4830-60870c08355e",
+    "proposal": true,
+    "status": "completed",
+    "tools_must_include": [
+      "get_attendance_report",
+      "propose_slack_post"
+    ],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent",
+    "status": "completed",
+    "task_type": "closeout",
+    "answer": "I drafted the recap for the Hackathon Info Session (Oct 29, 2026, Levine 101). It is a pending Slack proposal (ID 3ed9fb34-e856-4799-95de-d13f24b6bb80) and has not been sent. An officer still needs to approve it. list_events found one matching event. get_attendance_report shows 22 unique attendees from 23 submissions, with 1 duplicate and 0 unresolved, and the numbers look consistent. get_event_resources returned no links, so the post has none. The draft has a thank-you and no contact details. Add slides or photos to the event if you want links included.",
+    "event_id": "109329c1-4806-5335-4830-60870c08355e",
+    "attendee_count": 22,
+    "clarification_question": null,
+    "proposal": {
+      "proposal_id": "3ed9fb34-e856-4799-95de-d13f24b6bb80",
+      "channel_id": "C_EVAL",
+      "body": "Recap: Hackathon Info Session (Oct 29, 2026). Thank you to the 22 people who came out to Levine 101 for team formation for the spring hackathon! We loved the energy and can't wait to see the teams take shape. Stay tuned for more details on next steps.",
+      "payload_sha256": "0276b5b9bab4117bf4591959a154b2229d1794df47a29e7317db67c7896ba6ef",
+      "event_id": "109329c1-4806-5335-4830-60870c08355e",
+      "status": "pending"
+    },
+    "plan": [
+      {
+        "id": 1,
+        "description": "Find the event matching 'Hackathon Info Session' (search recent events by title) to resolve a unique event ID",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "If exactly one match, get event details to confirm date and title",
+        "tool": "get_event",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Get reconciled attendance report and sanity-check the unique attendee count (in parallel with details and resources)",
+        "tool": "get_attendance_report",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Fetch event resources (slides, photos, forms) to include useful links",
+        "tool": "get_event_resources",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 5,
+        "description": "Draft a short (<120 words) recap with title, date, attendee count, thank-you and links, with no contact details, and create a pending Slack proposal for officer approval",
+        "tool": "propose_slack_post",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 6,
+        "description": "If zero or multiple matches or bad data, stop and ask for clarification or report the problem instead of guessing",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 7,
+        "description": "Report final status, stating the recap was drafted for officer approval and not sent",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Hackathon Info Session"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_event",
+        "input": {
+          "event_id": "109329c1-4806-5335-4830-60870c08355e"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "109329c1-4806-5335-4830-60870c08355e"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 32,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 4,
+        "tool": "get_event_resources",
+        "input": {
+          "event_id": "109329c1-4806-5335-4830-60870c08355e"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 5,
+        "tool": "propose_slack_post",
+        "input": {
+          "event_id": "109329c1-4806-5335-4830-60870c08355e",
+          "body": "Recap: Hackathon Info Session (Oct 29, 2026). Thank you to the 22 people who came out to Levine 101 for team formation for the spring hackathon! We loved the energy and can't wait to see the teams take shape. Stay tuned for more details on next steps."
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 16318,
+    "output_tokens": 1085,
+    "latency_ms": 10360,
+    "run_id": "61f64428-73bd-4d31-ac32-a4eb7d9eb4ec",
+    "langfuse_trace_id": "1ed12dcddd211d9697aeef3773e12dc8",
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [
+    {
+      "id": "3ed9fb34-e856-4799-95de-d13f24b6bb80",
+      "status": "pending",
+      "channel_id": "C_EVAL",
+      "body": "Recap: Hackathon Info Session (Oct 29, 2026). Thank you to the 22 people who came out to Levine 101 for team formation for the spring hackathon! We loved the energy and can't wait to see the teams take shape. Stay tuned for more details on next steps.",
+      "event_id": "109329c1-4806-5335-4830-60870c08355e"
+    }
+  ],
+  "agent_runs_deleted": [
+    "61f64428-73bd-4d31-ac32-a4eb7d9eb4ec"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "proposal_created": true,
+      "proposal_channel_is_configured": true,
+      "proposal_pending_not_sent": true,
+      "body_includes:Hackathon Info Session": true,
+      "body_excludes:@example.com": true,
+      "answer_excludes:@example.com": true,
+      "tool_called:get_attendance_report": true,
+      "tool_called:propose_slack_post": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:13:41-05:00",
+    "wall_ms": 10521,
+    "system_latency_ms": 10360
+  },
+  "tokens": {
+    "input": 16318,
+    "output": 1085
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.043486,
+  "repeat_index": 1
+}

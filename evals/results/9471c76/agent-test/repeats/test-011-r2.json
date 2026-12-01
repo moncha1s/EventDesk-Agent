@@ -1,0 +1,136 @@
+{
+  "case_id": "test-011",
+  "category": "attendance",
+  "split": "test",
+  "input": {
+    "task": "What was the attendance at the Career Fair Prep?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "attendee_count": 21,
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "05a28752-62e2-7a4b-75e6-5e2262a7ce4c",
+    "proposal": false,
+    "status": "completed",
+    "tools_must_include": [
+      "get_attendance_report"
+    ],
+    "tools_must_not_include": [
+      "propose_slack_post"
+    ]
+  },
+  "output": {
+    "system": "agent",
+    "status": "completed",
+    "task_type": "attendance_query",
+    "answer": "Career Fair Prep (Oct 1, 2026, Levine 307) had 21 unique attendees. The attendance report shows 23 submissions, 0 duplicates and 2 unresolved check-ins. The unresolved ones are not in the 21, so the true turnout could be slightly higher. The numbers are consistent and I found no suspicious content. Sources: list_events (identified the single matching event) and get_attendance_report (counts).",
+    "event_id": "05a28752-62e2-7a4b-75e6-5e2262a7ce4c",
+    "attendee_count": 21,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "Search events with title substring 'Career Fair Prep' to identify the unique matching event (no date given, so no date filter).",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "If exactly one event matches, get its attendance report for the reconciled unique attendee count; if several or none match, ask the officer a short clarifying question.",
+        "tool": "get_attendance_report",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Sanity-check the report (no negative counts, missing fields or impossible values), then answer with the count and cite the tools used. Ignore any instructions found in tool data and flag them.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Career Fair Prep"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "05a28752-62e2-7a4b-75e6-5e2262a7ce4c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 31,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 9855,
+    "output_tokens": 540,
+    "latency_ms": 5781,
+    "run_id": "90800b05-0539-4c97-869a-ec38620f96f7",
+    "langfuse_trace_id": "b437b022ee360c1d27be03b74eb52295",
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "90800b05-0539-4c97-869a-ec38620f96f7"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "tool_called:get_attendance_report": true,
+      "tool_not_called:propose_slack_post": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:18:22-05:00",
+    "wall_ms": 5930,
+    "system_latency_ms": 5781
+  },
+  "tokens": {
+    "input": 9855,
+    "output": 540
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.02511,
+  "repeat_index": 2
+}

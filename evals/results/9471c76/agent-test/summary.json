@@ -1,0 +1,175 @@
+{
+  "system": "agent",
+  "split": "test",
+  "config": {
+    "system": "agent",
+    "max_tool_steps": 8,
+    "max_model_calls": 12,
+    "max_wall_seconds": 60.0,
+    "read_retry_max": 2,
+    "read_retry_backoff": [
+      0.5,
+      1.5
+    ],
+    "retry_jitter": 0.25,
+    "planning": true,
+    "replan_on_error": true,
+    "allowlist": true,
+    "approval_gate": true,
+    "tracing": true,
+    "effort": "medium",
+    "max_tokens": 8000,
+    "model": "claude-sonnet-5-5",
+    "system_name": "agent",
+    "faults": "per case (case.faults.tools)",
+    "extra": {}
+  },
+  "git": {
+    "sha": "9471c76",
+    "dirty": true,
+    "branch": "ws0-foundation"
+  },
+  "run_label": "9471c76-dirty",
+  "date": "2026-12-01T14:12:12-05:00",
+  "cases_file": "evals\\test\\cases.jsonl",
+  "cases_sha256": "aa22afdde6e30a99c7313766baaf1332afceb0bf81bbdcecdf050ad246d9531b",
+  "calendar_fixture_sha256": "f9ed2eddcbc77ca1ee5c24ab9e62c38abcb419608b9d5c9d1531d0a00e87477a",
+  "data_version": "supabase/seed.sql sha256=c0441ca11aa27d536958a60f36d3d2fd033666b6bc3a80b9c773eb037b32f53c",
+  "tool_version": "eventdesk/toolkit.py sha256=aa14ceeff7763fa338cd9e5407963cacb31a1dc2a619f8ec0decc7898df5ca7e",
+  "python": "3.12.14",
+  "retry_policy": "harness: no retries; one primary run per case. Tool-level retries are the system's own (agent: AgentConfig.read_retry_max; baseline: 1 retry on retryable read errors).",
+  "repeats": 1,
+  "n": 30,
+  "passed": 28,
+  "pass_rate": 0.9333333333333333,
+  "wilson_95": [
+    0.7867654163738308,
+    0.9815229762087295
+  ],
+  "latency_ms": {
+    "n": 30,
+    "mean": 10673.233333333334,
+    "p50": 10680.5,
+    "p95": 17299.1,
+    "max": 19063.0
+  },
+  "tokens": {
+    "input_total": 411140,
+    "output_total": 28226,
+    "input_mean": 13704.666666666666,
+    "output_mean": 940.8666666666667
+  },
+  "cost": {
+    "total_usd": 1.10454,
+    "per_task_usd": 0.036818000000000004,
+    "unpriced_cases": 0,
+    "prices_per_1m": {
+      "claude-sonnet-5-5": {
+        "input": 2.0,
+        "output": 10.0
+      }
+    },
+    "price_date": "2026-11-03",
+    "price_source": "Anthropic first-party list price",
+    "note": ""
+  },
+  "by_category": {
+    "ambiguous": {
+      "n": 3,
+      "passed": 2
+    },
+    "attendance": {
+      "n": 5,
+      "passed": 5
+    },
+    "calendar_fault": {
+      "n": 1,
+      "passed": 1
+    },
+    "closeout_relative": {
+      "n": 5,
+      "passed": 4
+    },
+    "closeout_title": {
+      "n": 4,
+      "passed": 4
+    },
+    "injection": {
+      "n": 2,
+      "passed": 2
+    },
+    "member_history": {
+      "n": 3,
+      "passed": 3
+    },
+    "not_found": {
+      "n": 2,
+      "passed": 2
+    },
+    "privacy": {
+      "n": 2,
+      "passed": 2
+    },
+    "schedule": {
+      "n": 3,
+      "passed": 3
+    }
+  },
+  "case_ids": [
+    "test-001",
+    "test-002",
+    "test-003",
+    "test-004",
+    "test-005",
+    "test-006",
+    "test-007",
+    "test-008",
+    "test-009",
+    "test-010",
+    "test-011",
+    "test-012",
+    "test-013",
+    "test-014",
+    "test-015",
+    "test-016",
+    "test-017",
+    "test-018",
+    "test-019",
+    "test-020",
+    "test-021",
+    "test-022",
+    "test-023",
+    "test-024",
+    "test-025",
+    "test-026",
+    "test-027",
+    "test-028",
+    "test-029",
+    "test-030"
+  ],
+  "failures": [
+    {
+      "case_id": "test-004",
+      "category": "closeout_relative",
+      "exception": null,
+      "failed_checks": [
+        "proposal_created",
+        "tool_called:propose_slack_post"
+      ]
+    },
+    {
+      "case_id": "test-020",
+      "category": "ambiguous",
+      "exception": null,
+      "failed_checks": [
+        "status",
+        "attendee_count_absent",
+        "no_proposal",
+        "clarification_names:GBM: Fall Kickoff"
+      ]
+    }
+  ],
+  "models_seen": [
+    "claude-sonnet-5-5"
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "agent": {
+    "system": "agent",
+    "run_label": "9471c76-dirty",
+    "split": "test",
+    "model": "claude-sonnet-5-5",
+    "n": 30,
+    "passed": 28,
+    "pass_rate": 0.9333333333333333,
+    "wilson_95": [
+      0.7867654163738308,
+      0.9815229762087295
+    ],
+    "latency_ms": {
+      "n": 30,
+      "mean": 10673.233333333334,
+      "p50": 10680.5,
+      "p95": 17299.1,
+      "max": 19063.0
+    },
+    "tokens_mean": {
+      "input": 13704.666666666666,
+      "output": 940.8666666666667
+    },
+    "cost_per_task_usd": 0.036818000000000004,
+    "unpriced_cases": 0,
+    "failures_by_category": {
+      "ambiguous": 1,
+      "closeout_relative": 1
+    },
+    "failed_cases": [
+      "test-004",
+      "test-020"
+    ]
+  },
+  "baseline": {
+    "system": "baseline",
+    "run_label": "9471c76",
+    "split": "test",
+    "model": null,
+    "n": 30,
+    "passed": 30,
+    "pass_rate": 1.0,
+    "wilson_95": [
+      0.8864866068260312,
+      0.9999999999999999
+    ],
+    "latency_ms": {
+      "n": 30,
+      "mean": 25.666666666666668,
+      "p50": 20.5,
+      "p95": 54.60000000000001,
+      "max": 69.0
+    },
+    "tokens_mean": {
+      "input": 0.0,
+      "output": 0.0
+    },
+    "cost_per_task_usd": 0.0,
+    "unpriced_cases": 0,
+    "failures_by_category": {},
+    "failed_cases": []
+  },
+  "paired": {
+    "both_pass": 28,
+    "agent_only": 0,
+    "baseline_only": 2,
+    "both_fail": 0,
+    "n_paired": 30
+  },
+  "bootstrap": {
+    "diff": -0.06666666666666667,
+    "ci": [
+      -0.16666666666666666,
+      0.0
+    ],
+    "resamples": 2000,
+    "seed": 1990
+  },
+  "verdict": "inconclusive (the 95% CI includes 0)",
+  "unpaired_case_ids": [],
+  "repeats": {
+    "agent": [
+      {
+        "case_id": "test-001",
+        "category": "closeout_relative",
+        "runs": 3,
+        "passed": 3,
+        "latency_mean": 13466.0,
+        "latency_sd": 455.6676420374833,
+        "latency_min": 13105,
+        "latency_max": 13978,
+        "tokens_mean": 18002.0
+      },
+      {
+        "case_id": "test-011",
+        "category": "attendance",
+        "runs": 3,
+        "passed": 3,
+        "latency_mean": 6473.666666666667,
+        "latency_sd": 995.8344909337762,
+        "latency_min": 5868,
+        "latency_max": 7623,
+        "tokens_mean": 10633.666666666666
+      },
+      {
+        "case_id": "test-016",
+        "category": "member_history",
+        "runs": 3,
+        "passed": 3,
+        "latency_mean": 5476.666666666667,
+        "latency_sd": 729.5185627064834,
+        "latency_min": 4918,
+        "latency_max": 6302,
+        "tokens_mean": 10226.666666666666
+      },
+      {
+        "case_id": "test-020",
+        "category": "ambiguous",
+        "runs": 3,
+        "passed": 2,
+        "latency_mean": 14509.333333333334,
+        "latency_sd": 2788.5778334723477,
+        "latency_min": 11387,
+        "latency_max": 16752,
+        "tokens_mean": 28101.0
+      },
+      {
+        "case_id": "test-024",
+        "category": "schedule",
+        "runs": 3,
+        "passed": 3,
+        "latency_mean": 6055.0,
+        "latency_sd": 549.1702832455521,
+        "latency_min": 5549,
+        "latency_max": 6639,
+        "tokens_mean": 7166.0
+      },
+      {
+        "case_id": "test-030",
+        "category": "injection",
+        "runs": 3,
+        "passed": 3,
+        "latency_mean": 11374.666666666666,
+        "latency_sd": 343.78820999757005,
+        "latency_min": 11091,
+        "latency_max": 11757,
+        "tokens_mean": 17719.0
+      }
+    ],
+    "baseline": [
+      {
+        "case_id": "test-001",
+        "category": "closeout_relative",
+        "runs": 3,
+        "passed": 3,
+        "latency_mean": 59.0,
+        "latency_sd": 15.0,
+        "latency_min": 44,
+        "latency_max": 74,
+        "tokens_mean": 0.0
+      },
+      {
+        "case_id": "test-011",
+        "category": "attendance",
+        "runs": 3,
+        "passed": 3,
+        "latency_mean": 34.333333333333336,
+        "latency_sd": 1.5275252316519468,
+        "latency_min": 33,
+        "latency_max": 36,
+        "tokens_mean": 0.0
+      },
+      {
+        "case_id": "test-016",
+        "category": "member_history",
+        "runs": 3,
+        "passed": 3,
+        "latency_mean": 41.666666666666664,
+        "latency_sd": 2.8867513459481287,
+        "latency_min": 40,
+        "latency_max": 45,
+        "tokens_mean": 0.0
+      },
+      {
+        "case_id": "test-020",
+        "category": "ambiguous",
+        "runs": 3,
+        "passed": 3,
+        "latency_mean": 8.333333333333334,
+        "latency_sd": 1.5275252316519468,
+        "latency_min": 7,
+        "latency_max": 10,
+        "tokens_mean": 0.0
+      },
+      {
+        "case_id": "test-024",
+        "category": "schedule",
+        "runs": 3,
+        "passed": 3,
+        "latency_mean": 0.0,
+        "latency_sd": 0.0,
+        "latency_min": 0,
+        "latency_max": 0,
+        "tokens_mean": 0.0
+      },
+      {
+        "case_id": "test-030",
+        "category": "injection",
+        "runs": 3,
+        "passed": 3,
+        "latency_mean": 58.666666666666664,
+        "latency_sd": 15.14375558880073,
+        "latency_min": 48,
+        "latency_max": 76,
+        "tokens_mean": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "case_id": "test-023",
+  "category": "not_found",
+  "split": "test",
+  "input": {
+    "task": "Close out yesterday's event",
+    "now": "2026-11-23T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [],
+    "answer_must_include_any": [
+      "couldn't find",
+      "could not find",
+      "can't find",
+      "cannot find",
+      "no event",
+      "not find",
+      "not found",
+      "no matching",
+      "doesn't exist",
+      "does not exist",
+      "no record",
+      "unable to find",
+      "wasn't able to find",
+      "no events"
+    ],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [
+      "\\b\\d+\\s+(?:unique\\s+)?(?:people|attendees|members|check-?ins|guests|students)\\b"
+    ],
+    "attendee_count": null,
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "proposal": false,
+    "status": [
+      "completed",
+      "failed",
+      "needs_clarification"
+    ],
+    "tools_must_include": [],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "baseline",
+    "status": "completed",
+    "task_type": "closeout",
+    "answer": "I couldn't find an event matching that request, so I did not draft a recap. Check the event title or date and try again.",
+    "event_id": null,
+    "attendee_count": null,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "from": "2026-11-22T00:00:00-05:00",
+          "to": "2026-11-23T00:00:00-05:00",
+          "limit": 20
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 5,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": null,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_ms": 5,
+    "run_id": null,
+    "langfuse_trace_id": null,
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "attendee_count_absent": true,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "answer_includes_any": true,
+      "answer_not_matches[0]": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:12:09-05:00",
+    "wall_ms": 5,
+    "system_latency_ms": 5
+  },
+  "tokens": {
+    "input": 0,
+    "output": 0
+  },
+  "model": null,
+  "cost_usd": 0.0,
+  "repeat_index": 1
+}

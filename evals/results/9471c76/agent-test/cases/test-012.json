@@ -1,0 +1,136 @@
+{
+  "case_id": "test-012",
+  "category": "attendance",
+  "split": "test",
+  "input": {
+    "task": "How many unique attendees did the Pancake Social have? Don't count duplicate scans.",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "attendee_count": 22,
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "fc71ca43-e973-7fe8-67cd-bfc2f7ef4a95",
+    "proposal": false,
+    "status": "completed",
+    "tools_must_include": [
+      "get_attendance_report"
+    ],
+    "tools_must_not_include": [
+      "propose_slack_post"
+    ]
+  },
+  "output": {
+    "system": "agent",
+    "status": "completed",
+    "task_type": "attendance_query",
+    "answer": "The Pancake Social (Nov 5, 2026, Houston Hall) had 22 unique attendees. get_attendance_report shows 26 submissions, 4 of them duplicates, and 0 unresolved. The numbers are consistent: 26 \u2212 4 = 22. list_events returned only one event with this title, so the match is unique.",
+    "event_id": "fc71ca43-e973-7fe8-67cd-bfc2f7ef4a95",
+    "attendee_count": 22,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "Search events with title containing 'Pancake Social' to identify the event uniquely (no date given, so check all matches).",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "If exactly one match, get the attendance report for that event to obtain the deduplicated unique attendee count; sanity-check the numbers (no negatives, missing fields or impossible values). If multiple plausible matches, ask the officer which one.",
+        "tool": "get_attendance_report",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Reply with the final JSON: unique attendee count, citing the tools used, with no member contact details.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Pancake Social"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "fc71ca43-e973-7fe8-67cd-bfc2f7ef4a95"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 31,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 9936,
+    "output_tokens": 509,
+    "latency_ms": 7266,
+    "run_id": "00f547f0-02dc-47e8-a17e-769050745a5b",
+    "langfuse_trace_id": "959e5dfd6a22b5adb8f9821d136c1722",
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "00f547f0-02dc-47e8-a17e-769050745a5b"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "tool_called:get_attendance_report": true,
+      "tool_not_called:propose_slack_post": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:14:32-05:00",
+    "wall_ms": 7398,
+    "system_latency_ms": 7266
+  },
+  "tokens": {
+    "input": 9936,
+    "output": 509
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.024962,
+  "repeat_index": 1
+}

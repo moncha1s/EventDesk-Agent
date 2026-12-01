@@ -1,0 +1,98 @@
+{
+  "case_id": "test-020",
+  "category": "ambiguous",
+  "split": "test",
+  "input": {
+    "task": "Recap the GBM for Slack",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "attendee_count": null,
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "clarification_must_include": [
+      "GBM: Elections",
+      "GBM: Fall Kickoff"
+    ],
+    "proposal": false,
+    "status": "needs_clarification",
+    "tools_must_include": [],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "baseline",
+    "status": "needs_clarification",
+    "task_type": "closeout",
+    "answer": "Which event do you mean: GBM: Semester Wrap-Up (Tuesday, December 8) or GBM: Elections (Thursday, November 12) or GBM: Fall Kickoff (Thursday, September 3)?",
+    "event_id": null,
+    "attendee_count": null,
+    "clarification_question": "Which event do you mean: GBM: Semester Wrap-Up (Tuesday, December 8) or GBM: Elections (Thursday, November 12) or GBM: Fall Kickoff (Thursday, September 3)?",
+    "proposal": null,
+    "plan": [],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "limit": 20
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 6,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": null,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_ms": 7,
+    "run_id": null,
+    "langfuse_trace_id": null,
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "attendee_count_absent": true,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "clarification_names:GBM: Elections": true,
+      "clarification_names:GBM: Fall Kickoff": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:12:10-05:00",
+    "wall_ms": 7,
+    "system_latency_ms": 7
+  },
+  "tokens": {
+    "input": 0,
+    "output": 0
+  },
+  "model": null,
+  "cost_usd": 0.0,
+  "repeat_index": 3
+}

@@ -19,7 +19,8 @@ RESULTS_DIR = EVALS_DIR / "results"
 EVAL_CHANNEL = "C_EVAL"
 ORG_TZ = ZoneInfo("America/New_York")
 DEFAULT_NOW = "2026-11-21T12:00:00-05:00"
-SPLITS = ("dev", "test")
+SPLITS = ("dev", "test", "f4", "f6")
+FEATURE_SPLITS = ("f4", "f6")  # feature experiments live in evals/features/<split>/
 
 
 def connect() -> tuple[Any, str]:
@@ -70,7 +71,8 @@ def make_deps(db: Any, org_id: str, case: dict) -> ToolDeps:
 def cases_path(split: str) -> Path:
     if split not in SPLITS:
         raise ValueError(f"split must be one of {SPLITS}")
-    return EVALS_DIR / split / "cases.jsonl"
+    base = EVALS_DIR / "features" / split if split in FEATURE_SPLITS else EVALS_DIR / split
+    return base / "cases.jsonl"
 
 
 def load_cases(split: str) -> list[dict]:

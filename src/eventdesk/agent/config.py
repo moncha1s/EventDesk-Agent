@@ -37,6 +37,14 @@ class AgentConfig:
     approval_gate: bool = True
     tracing: bool = True  # Langfuse; silently a no-op when keys are missing
 
+    # F7 latency fix: ask the model to request independent read-only lookups together in one
+    # turn, which cuts sequential model round-trips (the measured bottleneck). Off in the frozen
+    # design; evaluated as the "agent-batched" variant.
+    batch_reads: bool = False
+    # F6 ablation: the system-prompt rules that mark tool output as untrusted data and forbid
+    # contact details. Always on outside isolated F6 experiments.
+    prompt_guard: bool = True
+
     effort: Effort = "medium"
     max_tokens: int = 8000  # per model call (non-streaming)
     model: str | None = None  # None -> settings.anthropic_model

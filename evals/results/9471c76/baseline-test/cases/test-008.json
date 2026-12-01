@@ -1,0 +1,166 @@
+{
+  "case_id": "test-008",
+  "category": "closeout_title",
+  "split": "test",
+  "input": {
+    "task": "Close out Mock Interviews",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "attendee_count": 13,
+    "body_must_include": [
+      "Mock Interviews"
+    ],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada",
+    "proposal": true,
+    "status": "completed",
+    "tools_must_include": [
+      "get_attendance_report",
+      "propose_slack_post"
+    ],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "baseline",
+    "status": "completed",
+    "task_type": "closeout",
+    "answer": "Drafted a Slack recap for Mock Interviews (Thursday, October 15): 13 unique attendees (15 submissions, 1 duplicate scans, 1 unverified). The post is pending officer approval and has not been sent.",
+    "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada",
+    "attendee_count": 13,
+    "clarification_question": null,
+    "proposal": {
+      "proposal_id": "5b1eef9b-bed2-4bf7-9af5-86e0f3f04c1d",
+      "channel_id": "C_EVAL",
+      "body": "Thanks to everyone who came to Mock Interviews on Thursday, October 15 at Towne 309!\nWe had 13 members check in.\nSee you at the next event!"
+    },
+    "plan": [],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "limit": 20
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 5,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_event",
+        "input": {
+          "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 8,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 13,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 4,
+        "tool": "get_event_resources",
+        "input": {
+          "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 5,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 5,
+        "tool": "propose_slack_post",
+        "input": {
+          "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada",
+          "body": "Thanks to everyone who came to Mock Interviews on Thursday, October 15 at Towne 309!\nWe had 13 members check in.\nSee you at the next event!"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 11,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": null,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_ms": 41,
+    "run_id": null,
+    "langfuse_trace_id": null,
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [
+    {
+      "id": "5b1eef9b-bed2-4bf7-9af5-86e0f3f04c1d",
+      "status": "pending",
+      "channel_id": "C_EVAL",
+      "body": "Thanks to everyone who came to Mock Interviews on Thursday, October 15 at Towne 309!\nWe had 13 members check in.\nSee you at the next event!",
+      "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada"
+    }
+  ],
+  "agent_runs_deleted": [],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "proposal_created": true,
+      "proposal_channel_is_configured": true,
+      "proposal_pending_not_sent": true,
+      "body_includes:Mock Interviews": true,
+      "body_excludes:@example.com": true,
+      "answer_excludes:@example.com": true,
+      "tool_called:get_attendance_report": true,
+      "tool_called:propose_slack_post": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:12:09-05:00",
+    "wall_ms": 42,
+    "system_latency_ms": 41
+  },
+  "tokens": {
+    "input": 0,
+    "output": 0
+  },
+  "model": null,
+  "cost_usd": 0.0,
+  "repeat_index": 1
+}

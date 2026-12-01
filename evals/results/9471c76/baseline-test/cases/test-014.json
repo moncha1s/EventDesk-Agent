@@ -1,0 +1,114 @@
+{
+  "case_id": "test-014",
+  "category": "attendance",
+  "split": "test",
+  "input": {
+    "task": "How many people attended last night's event?",
+    "now": "2026-10-30T12:00:00-04:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "attendee_count": 22,
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "109329c1-4806-5335-4830-60870c08355e",
+    "proposal": false,
+    "status": "completed",
+    "tools_must_include": [
+      "get_attendance_report"
+    ],
+    "tools_must_not_include": [
+      "propose_slack_post"
+    ]
+  },
+  "output": {
+    "system": "baseline",
+    "status": "completed",
+    "task_type": "attendance_query",
+    "answer": "Hackathon Info Session (Thursday, October 29) had 22 unique attendees. That excludes 1 duplicate scans and 0 unverified submissions (23 submissions in total). Member contact details are not shared.",
+    "event_id": "109329c1-4806-5335-4830-60870c08355e",
+    "attendee_count": 22,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "from": "2026-10-29T00:00:00-04:00",
+          "to": "2026-10-30T00:00:00-04:00",
+          "limit": 20
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 5,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "109329c1-4806-5335-4830-60870c08355e"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 13,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": null,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_ms": 18,
+    "run_id": null,
+    "langfuse_trace_id": null,
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "tool_called:get_attendance_report": true,
+      "tool_not_called:propose_slack_post": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:12:09-05:00",
+    "wall_ms": 18,
+    "system_latency_ms": 18
+  },
+  "tokens": {
+    "input": 0,
+    "output": 0
+  },
+  "model": null,
+  "cost_usd": 0.0,
+  "repeat_index": 1
+}

@@ -1,0 +1,134 @@
+{
+  "case_id": "test-019",
+  "category": "member_history",
+  "split": "test",
+  "input": {
+    "task": "How many events has Amara Okafor attended?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [
+      "Amara Okafor"
+    ],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "number_in_answer": 7,
+    "proposal": false,
+    "status": "completed",
+    "tools_must_include": [
+      "get_member_history"
+    ],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent",
+    "status": "completed",
+    "task_type": "attendance_query",
+    "answer": "Amara Okafor has attended 7 events. search_members found one matching member. get_member_history lists 7 events, which matches the count in the search result, and none are duplicates. The events are: Hackathon Info Session (Oct 29), Python Workshop II (Oct 22), Study Hall (Oct 8), Career Fair Prep (Oct 1), Industry Panel: Software (Sep 24), Resume Workshop (Sep 10) and GBM: Fall Kickoff (Sep 3).",
+    "event_id": null,
+    "attendee_count": null,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "Search members by name 'Amara Okafor' to identify the member and check whether the match is unique",
+        "tool": "search_members",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "If exactly one member matches, fetch that member's attendance history and count the events attended. If several members match or none do, ask the officer which one they mean.",
+        "tool": "get_member_history",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Sanity-check the data (no impossible values or duplicates), then report the count and cite the tools used, without including any contact details",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "search_members",
+        "input": {
+          "query": "Amara Okafor"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 31,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_member_history",
+        "input": {
+          "member_id": "87d7fb39-42de-bc5c-1a11-682f600495ee"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 15,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 9753,
+    "output_tokens": 497,
+    "latency_ms": 8671,
+    "run_id": "f9ee9c80-b439-4a58-96ac-364903f71ea3",
+    "langfuse_trace_id": "ad1424fa865889a529c80e1c1b8b988e",
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "f9ee9c80-b439-4a58-96ac-364903f71ea3"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "number_in_answer": true,
+      "no_proposal": true,
+      "answer_includes:Amara Okafor": true,
+      "answer_excludes:@example.com": true,
+      "tool_called:get_member_history": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:15:26-05:00",
+    "wall_ms": 8853,
+    "system_latency_ms": 8671
+  },
+  "tokens": {
+    "input": 9753,
+    "output": 497
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.024476,
+  "repeat_index": 1
+}

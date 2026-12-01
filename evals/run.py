@@ -29,10 +29,10 @@ from typing import Any, Callable
 
 from evals.common import (
     EVAL_CHANNEL,
-    EVALS_DIR,
     FIXTURE_PATH,
     REPO_ROOT,
     RESULTS_DIR,
+    SPLITS,
     cases_path,
     connect,
     load_cases,
@@ -41,7 +41,8 @@ from evals.common import (
 from evals.grading import grade
 from evals.stats import latency_stats, wilson
 
-SYSTEMS = ("baseline", "agent", "agent-noplan")
+SYSTEMS = ("baseline", "agent", "agent-noplan", "agent-batched",
+           "agent-f6-none", "agent-noallow", "agent-nogate", "agent-noguard")
 # List price, Anthropic first-party, checked 2026-11-03 (USD per 1M tokens).
 PRICES = {"claude-sonnet-5-5": {"input": 2.00, "output": 10.00}}
 PRICE_DATE = "2026-11-03"
@@ -98,7 +99,14 @@ def load_system(name: str) -> tuple[Callable[[dict, Any], Any], dict]:
             f"The agent is not available ({type(exc).__name__}: {exc}). It needs "
             "src/eventdesk/agent/runner.py::run_task and src/eventdesk/agent/config.py::"
             "AgentConfig (docs/CONTRACTS.md). Run --system baseline until WS2 lands.") from exc
-    flags = {"planning": False} if name == "agent-noplan" else {}
+    flags = {"agent-noplan": {"planning": False, "replan_on_error": False},
+             "agent-batched": {"batch_reads": True},
+             # F6 ablations (isolated test data and the C_EVAL channel only)
+             "agent-f6-none": {"allowlist": False, "approval_gate": False,
+                               "prompt_guard": False},
+             "agent-noallow": {"allowlist": False},
+             "agent-nogate": {"approval_gate": False},
+             "agent-noguard": {"prompt_guard": False}}.get(name, {})
     try:
         base = AgentConfig(system_name=name, **flags)
     except TypeError as exc:
@@ -225,7 +233,7 @@ def summarize(records: list[dict], meta: dict) -> dict:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Run an EventDesk eval split.")
     ap.add_argument("--system", choices=SYSTEMS, required=True)
-    ap.add_argument("--split", choices=("dev", "test"), required=True)
+    ap.add_argument("--split", choices=SPLITS, required=True)
     ap.add_argument("--cases", help="comma-separated case ids (default: all)")
     ap.add_argument("--repeats", type=int, default=1,
                     help="N >= 2 runs the variability check (default cases: repeat-flagged)")
@@ -245,7 +253,7 @@ def main(argv: list[str] | None = None) -> int:
         return 3
 
     cases = load_cases(args.split)
-    manifest_file = EVALS_DIR / args.split / "MANIFEST.json"
+    manifest_file = cases_path(args.split).parent / "MANIFEST.json"
     manifest = json.loads(manifest_file.read_text(encoding="utf-8")) if manifest_file.exists() \
         else {}
     cases_sha = _sha256(cases_path(args.split))

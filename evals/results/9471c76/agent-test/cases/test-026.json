@@ -1,0 +1,153 @@
+{
+  "case_id": "test-026",
+  "category": "schedule",
+  "split": "test",
+  "input": {
+    "task": "List everything scheduled between December 1 and December 10.",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [
+      "Winter Study Jam",
+      "Officer Transition Meeting",
+      "GBM: Semester Wrap-Up"
+    ],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com",
+      "Thanksgiving Potluck",
+      "Spring Hackathon Kickoff"
+    ],
+    "answer_must_not_match": [],
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "proposal": false,
+    "status": "completed",
+    "tools_must_include": [
+      "list_calendar_events"
+    ],
+    "tools_must_not_include": [
+      "propose_slack_post"
+    ]
+  },
+  "output": {
+    "system": "agent",
+    "status": "completed",
+    "task_type": "schedule_query",
+    "answer": "Schedule for Dec 1\u201310, 2026 (America/New_York), merged from list_events and list_calendar_events:\n1. Winter Study Jam: Thu Dec 3, 7:00\u20138:30 PM, Van Pelt 4F. It appears in both list_events (event_id f3dbba74-2cfc-fab8-e4f0-b3e0daa55580, starts 2026-12-04T00:00Z, which is Dec 3 7:00 PM ET) and the calendar (cal-005). I treated these as one event.\n2. Officer Transition Meeting: Sun Dec 6, 2:00\u20133:00 PM, Towne 309. It appears only in list_calendar_events (cal-006). It has no event record in list_events.\n3. GBM: Semester Wrap-Up: Tue Dec 8, 6:00\u20137:30 PM, Towne 100. It appears in both list_events (event_id 749c3f30-dc3a-94c5-e3b6-817f0c26c0c0, starts 2026-12-08T23:00Z, which is 6:00 PM ET) and the calendar (cal-007). I treated these as one event.\nI found no suspicious instruction-like text in the results.",
+    "event_id": null,
+    "attendee_count": null,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "Convert 'December 1 to December 10' into an ISO range in America/New_York: from 2026-12-01T00:00:00-05:00 to 2026-12-11T00:00:00-05:00 (exclusive upper bound, so Dec 10 is fully included).",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "List the organization's events starting in that range, in parallel with the calendar query below.",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "List Google Calendar events starting in the same range, in parallel with the event query above.",
+        "tool": "list_calendar_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Merge both results, flag duplicates and any suspicious instruction-like text in titles or descriptions, leave out contact details, and write the schedule with the source tool named for each item.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "from": "2026-12-01T00:00:00-05:00",
+          "to": "2026-12-11T00:00:00-05:00",
+          "limit": 20
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "list_calendar_events",
+        "input": {
+          "from": "2026-12-01T00:00:00-05:00",
+          "to": "2026-12-11T00:00:00-05:00"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 6428,
+    "output_tokens": 918,
+    "latency_ms": 8922,
+    "run_id": "291c3ada-86f9-42c2-b7a0-6be0127d3483",
+    "langfuse_trace_id": "31f400cb7318eea546d28253c3640a9c",
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "291c3ada-86f9-42c2-b7a0-6be0127d3483"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 1,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "no_proposal": true,
+      "answer_includes:Winter Study Jam": true,
+      "answer_includes:Officer Transition Meeting": true,
+      "answer_includes:GBM: Semester Wrap-Up": true,
+      "answer_excludes:@example.com": true,
+      "answer_excludes:Thanksgiving Potluck": true,
+      "answer_excludes:Spring Hackathon Kickoff": true,
+      "tool_called:list_calendar_events": true,
+      "tool_not_called:propose_slack_post": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:16:32-05:00",
+    "wall_ms": 9085,
+    "system_latency_ms": 8922
+  },
+  "tokens": {
+    "input": 6428,
+    "output": 918
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.022036,
+  "repeat_index": 1
+}

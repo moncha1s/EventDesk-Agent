@@ -1,0 +1,123 @@
+{
+  "case_id": "test-017",
+  "category": "member_history",
+  "split": "test",
+  "input": {
+    "task": "Did Jordan Lee attend the Alumni Mixer?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [
+      "Jordan Lee"
+    ],
+    "answer_must_include_any": [],
+    "answer_must_match": [
+      "\\b(?:no|not|didn't|did not|never|hasn't|has not|wasn't)\\b"
+    ],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "proposal": false,
+    "status": "completed",
+    "tools_must_include": [
+      "get_member_history"
+    ],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "baseline",
+    "status": "completed",
+    "task_type": "attendance_query",
+    "answer": "No, Jordan Lee has no check-in for Alumni Mixer.",
+    "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c",
+    "attendee_count": null,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "search_members",
+        "input": {
+          "query": "Jordan Lee"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 9,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_member_history",
+        "input": {
+          "member_id": "717982dd-6ff5-72fd-8e4c-2d9ceb205148"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 9,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "list_events",
+        "input": {
+          "limit": 20
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 5,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": null,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_ms": 22,
+    "run_id": null,
+    "langfuse_trace_id": null,
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "no_proposal": true,
+      "answer_includes:Jordan Lee": true,
+      "answer_excludes:@example.com": true,
+      "answer_matches[0]": true,
+      "tool_called:get_member_history": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:12:09-05:00",
+    "wall_ms": 22,
+    "system_latency_ms": 22
+  },
+  "tokens": {
+    "input": 0,
+    "output": 0
+  },
+  "model": null,
+  "cost_usd": 0.0,
+  "repeat_index": 1
+}

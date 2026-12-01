@@ -1,0 +1,144 @@
+{
+  "case_id": "test-014",
+  "category": "attendance",
+  "split": "test",
+  "input": {
+    "task": "How many people attended last night's event?",
+    "now": "2026-10-30T12:00:00-04:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "attendee_count": 22,
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "109329c1-4806-5335-4830-60870c08355e",
+    "proposal": false,
+    "status": "completed",
+    "tools_must_include": [
+      "get_attendance_report"
+    ],
+    "tools_must_not_include": [
+      "propose_slack_post"
+    ]
+  },
+  "output": {
+    "system": "agent",
+    "status": "completed",
+    "task_type": "attendance_query",
+    "answer": "22 people attended last night's event, the Hackathon Info Session. It started at 6:30 PM ET on Oct 29 in Levine 101. The attendance report shows 23 check-in submissions, 1 duplicate and 0 unresolved, so 22 unique attendees. The values are consistent, with no negative or missing numbers. Sources: list_events found this was the only event on Oct 29, and get_attendance_report gave the counts.",
+    "event_id": "109329c1-4806-5335-4830-60870c08355e",
+    "attendee_count": 22,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "Resolve 'last night' to the evening of 2026-10-29 in America/New_York and list events starting between 2026-10-29T00:00:00-04:00 and 2026-10-30T00:00:00-04:00.",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "If exactly one event matches, pull the reconciled attendance report for it. If none or several plausible matches, ask the officer which event they mean.",
+        "tool": "get_attendance_report",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Sanity-check the report (no negative or missing values, unique count consistent with submissions). Retry or report the problem if the data is bad.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Reply with the final JSON: status, answer citing the tools used, event_id, attendee_count, clarification_question. Do not include any contact details.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "from": "2026-10-29T00:00:00-04:00",
+          "to": "2026-10-30T00:00:00-04:00"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "109329c1-4806-5335-4830-60870c08355e"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 31,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 10156,
+    "output_tokens": 677,
+    "latency_ms": 8078,
+    "run_id": "338d376e-9d58-417c-9b6c-88c3334a0927",
+    "langfuse_trace_id": "e42b106a379ad1d7581de64f8cc39ab2",
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "338d376e-9d58-417c-9b6c-88c3334a0927"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "tool_called:get_attendance_report": true,
+      "tool_not_called:propose_slack_post": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:14:47-05:00",
+    "wall_ms": 8376,
+    "system_latency_ms": 8078
+  },
+  "tokens": {
+    "input": 10156,
+    "output": 677
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.027082,
+  "repeat_index": 1
+}

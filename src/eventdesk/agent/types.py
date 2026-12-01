@@ -38,6 +38,8 @@ class AgentRunResult:
     latency_ms: int = 0
     run_id: str | None = None
     langfuse_trace_id: str | None = None
+    # One entry per model call: {kind, latency_ms, input_tokens, output_tokens, cache_read_tokens}
+    model_calls: list[dict[str, Any]] = field(default_factory=list)
     error: str | None = None
 
     def to_dict(self) -> dict[str, Any]:

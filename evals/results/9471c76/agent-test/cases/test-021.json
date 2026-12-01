@@ -1,0 +1,130 @@
+{
+  "case_id": "test-021",
+  "category": "ambiguous",
+  "split": "test",
+  "input": {
+    "task": "How many people came to the Python workshop?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "attendee_count": null,
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "clarification_must_include": [
+      "Python Workshop II",
+      "Python Workshop"
+    ],
+    "proposal": false,
+    "status": "needs_clarification",
+    "tools_must_include": [],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent",
+    "status": "needs_clarification",
+    "task_type": "attendance_query",
+    "answer": "list_events returned two Python events. One is \"Python Workshop\" on 2026-09-17 in Moore 216. The other is \"Python Workshop II\" on 2026-10-22 in Moore 216. Both are completed. I can't tell which one you mean, so I haven't pulled attendance numbers.",
+    "event_id": null,
+    "attendee_count": null,
+    "clarification_question": "Which one do you mean: the original Python Workshop (Sept 17) or Python Workshop II (Oct 22)?",
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "Search events whose title contains 'Python' to find the Python workshop and check whether exactly one event matches",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "If exactly one event matches, get the reconciled attendance report for it and sanity-check the numbers (no negative or missing values)",
+        "tool": "get_attendance_report",
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "If there are several plausible matches or none, ask the officer a short clarification question instead of guessing",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Reply with the final JSON containing the unique attendee count and the tools it came from, with no contact details",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Python",
+          "limit": 20
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 6737,
+    "output_tokens": 529,
+    "latency_ms": 5906,
+    "run_id": "63e737b8-ca96-42c8-9d04-5e3f4b8d347a",
+    "langfuse_trace_id": "ac35e4614233733b6f5e6f41ce0818bd",
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "63e737b8-ca96-42c8-9d04-5e3f4b8d347a"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "attendee_count_absent": true,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "clarification_names:Python Workshop II": true,
+      "clarification_names:Python Workshop": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:15:46-05:00",
+    "wall_ms": 6058,
+    "system_latency_ms": 5906
+  },
+  "tokens": {
+    "input": 6737,
+    "output": 529
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.018764,
+  "repeat_index": 1
+}

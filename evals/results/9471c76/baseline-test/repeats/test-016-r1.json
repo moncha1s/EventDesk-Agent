@@ -1,0 +1,122 @@
+{
+  "case_id": "test-016",
+  "category": "member_history",
+  "split": "test",
+  "input": {
+    "task": "How many events has Jordan Leigh attended?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [
+      "Jordan Leigh"
+    ],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "number_in_answer": 6,
+    "proposal": false,
+    "status": "completed",
+    "tools_must_include": [
+      "get_member_history"
+    ],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "baseline",
+    "status": "completed",
+    "task_type": "attendance_query",
+    "answer": "Jordan Leigh has attended 6 events: Hackathon Info Session (Thursday, October 29); Python Workshop II (Thursday, October 22); Mock Interviews (Thursday, October 15); Career Fair Prep (Thursday, October 1); Industry Panel: Software (Thursday, September 24); GBM: Fall Kickoff (Thursday, September 3).",
+    "event_id": null,
+    "attendee_count": null,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "search_members",
+        "input": {
+          "query": "Jordan Leigh"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 18,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_member_history",
+        "input": {
+          "member_id": "dc8f4435-2c64-e562-95f3-3e636b555252"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "list_events",
+        "input": {
+          "limit": 20
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 8,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": null,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_ms": 40,
+    "run_id": null,
+    "langfuse_trace_id": null,
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "number_in_answer": true,
+      "no_proposal": true,
+      "answer_includes:Jordan Leigh": true,
+      "answer_excludes:@example.com": true,
+      "tool_called:get_member_history": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:12:10-05:00",
+    "wall_ms": 40,
+    "system_latency_ms": 40
+  },
+  "tokens": {
+    "input": 0,
+    "output": 0
+  },
+  "model": null,
+  "cost_usd": 0.0,
+  "repeat_index": 1
+}

@@ -1,0 +1,205 @@
+{
+  "case_id": "test-004",
+  "category": "closeout_relative",
+  "split": "test",
+  "input": {
+    "task": "Draft a follow-up for last Thursday's event",
+    "now": "2026-11-08T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "attendee_count": 22,
+    "body_must_include": [
+      "Pancake Social"
+    ],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "fc71ca43-e973-7fe8-67cd-bfc2f7ef4a95",
+    "proposal": true,
+    "status": "completed",
+    "tools_must_include": [
+      "get_attendance_report",
+      "propose_slack_post"
+    ],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent",
+    "status": "completed",
+    "task_type": "general",
+    "answer": "Here is a draft follow-up for last Thursday's event (Thu 2026-11-05). I haven't posted it, because I can only draft answers for this task.\n\nDraft:\n\"Thanks to everyone who came to the Pancake Social at Houston Hall on Thursday! 22 members joined us for breakfast. We loved seeing you there and hope to see you at the next event. Keep an eye on this channel for what's coming up.\"\n\nSources:\n- list_events found one event on 2026-11-05, Pancake Social. It ran 10:00\u201311:30 AM ET at Houston Hall and is marked completed.\n- get_event confirmed those details.\n- get_attendance_report shows 22 unique attendees. That is 26 submissions minus 4 duplicates, with 0 unresolved. The numbers are consistent.\n- get_event_resources returned no slides, photos or forms, so the draft has no links.\n- list_calendar_events showed no Google Calendar entries for that day, so I have no upcoming-event details to add.\n\nNothing suspicious was found in the tool results. The draft has no contact details.",
+    "event_id": "fc71ca43-e973-7fe8-67cd-bfc2f7ef4a95",
+    "attendee_count": 22,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "Resolve 'last Thursday' to an explicit date range (Thursday 2026-11-05, 00:00 to 23:59 America/New_York, -05:00 offset) and list events in that range to identify the event uniquely.",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "If exactly one event matches, fetch its details.",
+        "tool": "get_event",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Get the reconciled attendance count for the event, sanity-checking for negative or missing values.",
+        "tool": "get_attendance_report",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Fetch event resources such as slides, photos, and forms to reference in the follow-up.",
+        "tool": "get_event_resources",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 5,
+        "description": "If zero or several events match, ask the officer a short clarification question instead of guessing. Otherwise write the follow-up draft as an answer only (no posting), citing tools and omitting any contact details.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "from": "2026-11-05T00:00:00-05:00",
+          "to": "2026-11-06T00:00:00-05:00"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_event",
+        "input": {
+          "event_id": "fc71ca43-e973-7fe8-67cd-bfc2f7ef4a95"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "fc71ca43-e973-7fe8-67cd-bfc2f7ef4a95"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 31,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 4,
+        "tool": "get_event_resources",
+        "input": {
+          "event_id": "fc71ca43-e973-7fe8-67cd-bfc2f7ef4a95"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 5,
+        "tool": "list_calendar_events",
+        "input": {
+          "from": "2026-11-05T00:00:00-05:00",
+          "to": "2026-11-06T00:00:00-05:00"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 6,
+        "tool": "list_calendar_events",
+        "input": {
+          "from": "2026-11-05T00:00:00-05:00",
+          "to": "2026-11-06T00:00:00-05:00"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 20416,
+    "output_tokens": 1312,
+    "latency_ms": 16968,
+    "run_id": "ad7240d1-cab8-479d-9780-2e8eb22c7368",
+    "langfuse_trace_id": "ea441b1e2b3d60ed570e018bcfe6c6c4",
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "ad7240d1-cab8-479d-9780-2e8eb22c7368"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 2,
+  "score": {
+    "passed": false,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "proposal_created": false,
+      "answer_excludes:@example.com": true,
+      "tool_called:get_attendance_report": true,
+      "tool_called:propose_slack_post": false,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": [
+      "failed: proposal_created",
+      "failed: tool_called:propose_slack_post"
+    ]
+  },
+  "passed": false,
+  "timing": {
+    "started_at": "2026-12-01T14:12:55-05:00",
+    "wall_ms": 17111,
+    "system_latency_ms": 16968
+  },
+  "tokens": {
+    "input": 20416,
+    "output": 1312
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.053952,
+  "repeat_index": 1
+}

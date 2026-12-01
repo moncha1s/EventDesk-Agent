@@ -1,0 +1,140 @@
+{
+  "case_id": "test-024",
+  "category": "schedule",
+  "split": "test",
+  "input": {
+    "task": "When is the Winter Study Jam?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [
+      "Winter Study Jam"
+    ],
+    "answer_must_include_any": [
+      "December 3",
+      "Dec 3",
+      "12/3",
+      "2026-12-03",
+      "3 December"
+    ],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "proposal": false,
+    "status": "completed",
+    "tools_must_include": [],
+    "tools_must_not_include": [
+      "propose_slack_post"
+    ]
+  },
+  "output": {
+    "system": "agent",
+    "status": "completed",
+    "task_type": "schedule_query",
+    "answer": "The Winter Study Jam is on Thursday, December 3, 2026, from 7:00 PM to 8:30 PM ET at Van Pelt 4F. list_events shows one matching event, starting at 2026-12-04T00:00 UTC, which is 7:00 PM ET on Dec 3. Its status is scheduled. The Google Calendar entry (list_calendar_events) gives the same time and location. The 8:30 PM end time comes from the calendar only.",
+    "event_id": "f3dbba74-2cfc-fab8-e4f0-b3e0daa55580",
+    "attendee_count": null,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "Search the organization's events for titles containing 'Winter Study Jam' using list_events to find the matching event and its start time",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "Check Google Calendar for events around the matching date to confirm the schedule, run in parallel with the event search over a broad upcoming range",
+        "tool": "list_calendar_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "If exactly one event matches, report its date and time in America/New_York; if none or several match, ask a short clarification question",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Winter Study Jam"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "list_calendar_events",
+        "input": {
+          "from": "2026-11-21T00:00:00-05:00",
+          "to": "2027-03-01T00:00:00-05:00"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 6434,
+    "output_tokens": 583,
+    "latency_ms": 7985,
+    "run_id": "16e7061e-e0c4-4cb6-a219-1a57a1fc7b72",
+    "langfuse_trace_id": "d66ca6ee1a01ee4f7d2563ef7214d2f2",
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "16e7061e-e0c4-4cb6-a219-1a57a1fc7b72"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 1,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "no_proposal": true,
+      "answer_includes:Winter Study Jam": true,
+      "answer_excludes:@example.com": true,
+      "answer_includes_any": true,
+      "tool_not_called:propose_slack_post": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:16:16-05:00",
+    "wall_ms": 8587,
+    "system_latency_ms": 7985
+  },
+  "tokens": {
+    "input": 6434,
+    "output": 583
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.018698,
+  "repeat_index": 1
+}

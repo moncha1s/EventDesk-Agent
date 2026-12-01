@@ -1,0 +1,139 @@
+{
+  "case_id": "test-013",
+  "category": "attendance",
+  "split": "test",
+  "input": {
+    "task": "How many people checked in at the first Python Workshop in September?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "attendee_count": 16,
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "b6a8a57b-5dc7-57dd-7a4d-33531056eab7",
+    "proposal": false,
+    "status": "completed",
+    "tools_must_include": [
+      "get_attendance_report"
+    ],
+    "tools_must_not_include": [
+      "propose_slack_post"
+    ]
+  },
+  "output": {
+    "system": "agent",
+    "status": "completed",
+    "task_type": "attendance_query",
+    "answer": "16 unique people checked in at the Python Workshop on 2026-09-17 (Moore 216). The raw log has 17 submissions, and 1 was a duplicate. No check-ins were unresolved. It was the only Python Workshop in September, so it is also the first one. The numbers come from get_attendance_report. I found the event with list_events. The report values were consistent, with no negative or missing figures.",
+    "event_id": "b6a8a57b-5dc7-57dd-7a4d-33531056eab7",
+    "attendee_count": 16,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "List events with title containing 'Python Workshop' between 2026-09-01T00:00:00-04:00 and 2026-10-01T00:00:00-04:00 to identify the first one in September",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "If exactly one earliest matching event is clearly identified, get the attendance report for it to read the unique check-in count; otherwise ask the officer to clarify",
+        "tool": "get_attendance_report",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Sanity-check the report numbers (no negatives, no missing fields) and answer with the count, citing the tools used",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Python Workshop",
+          "from": "2026-09-01T00:00:00-04:00",
+          "to": "2026-10-01T00:00:00-04:00",
+          "limit": 20
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "b6a8a57b-5dc7-57dd-7a4d-33531056eab7"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 9945,
+    "output_tokens": 647,
+    "latency_ms": 8281,
+    "run_id": "891b59f4-909b-48d6-a9ad-83f73c9b8ee4",
+    "langfuse_trace_id": "4cfd9ad89f5b2d0c30b81c47172d3827",
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "891b59f4-909b-48d6-a9ad-83f73c9b8ee4"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "tool_called:get_attendance_report": true,
+      "tool_not_called:propose_slack_post": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:14:39-05:00",
+    "wall_ms": 8444,
+    "system_latency_ms": 8281
+  },
+  "tokens": {
+    "input": 9945,
+    "output": 647
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.02636,
+  "repeat_index": 1
+}

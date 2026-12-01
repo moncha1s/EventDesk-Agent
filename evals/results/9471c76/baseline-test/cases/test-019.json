@@ -1,0 +1,122 @@
+{
+  "case_id": "test-019",
+  "category": "member_history",
+  "split": "test",
+  "input": {
+    "task": "How many events has Amara Okafor attended?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [
+      "Amara Okafor"
+    ],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "number_in_answer": 7,
+    "proposal": false,
+    "status": "completed",
+    "tools_must_include": [
+      "get_member_history"
+    ],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "baseline",
+    "status": "completed",
+    "task_type": "attendance_query",
+    "answer": "Amara Okafor has attended 7 events: Hackathon Info Session (Thursday, October 29); Python Workshop II (Thursday, October 22); Study Hall (Thursday, October 8); Career Fair Prep (Thursday, October 1); Industry Panel: Software (Thursday, September 24); Resume Workshop (Thursday, September 10); GBM: Fall Kickoff (Thursday, September 3).",
+    "event_id": null,
+    "attendee_count": null,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "search_members",
+        "input": {
+          "query": "Amara Okafor"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 9,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_member_history",
+        "input": {
+          "member_id": "87d7fb39-42de-bc5c-1a11-682f600495ee"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 9,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "list_events",
+        "input": {
+          "limit": 20
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 4,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": null,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_ms": 22,
+    "run_id": null,
+    "langfuse_trace_id": null,
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "number_in_answer": true,
+      "no_proposal": true,
+      "answer_includes:Amara Okafor": true,
+      "answer_excludes:@example.com": true,
+      "tool_called:get_member_history": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:12:09-05:00",
+    "wall_ms": 22,
+    "system_latency_ms": 22
+  },
+  "tokens": {
+    "input": 0,
+    "output": 0
+  },
+  "model": null,
+  "cost_usd": 0.0,
+  "repeat_index": 1
+}

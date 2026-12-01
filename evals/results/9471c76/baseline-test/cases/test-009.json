@@ -1,0 +1,168 @@
+{
+  "case_id": "test-009",
+  "category": "closeout_title",
+  "split": "test",
+  "input": {
+    "task": "Close out the Python Workshop II and share the feedback form link",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "attendee_count": 22,
+    "body_must_include": [
+      "Python Workshop II",
+      "https://example.com/feedback/8"
+    ],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "1aff3f92-22da-7a2d-8ce2-396bbdf9db3e",
+    "proposal": true,
+    "status": "completed",
+    "tools_must_include": [
+      "get_attendance_report",
+      "propose_slack_post"
+    ],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "baseline",
+    "status": "completed",
+    "task_type": "closeout",
+    "answer": "Drafted a Slack recap for Python Workshop II (Thursday, October 22): 22 unique attendees (26 submissions, 2 duplicate scans, 2 unverified). The post is pending officer approval and has not been sent.",
+    "event_id": "1aff3f92-22da-7a2d-8ce2-396bbdf9db3e",
+    "attendee_count": 22,
+    "clarification_question": null,
+    "proposal": {
+      "proposal_id": "de2083f9-92b2-421d-a71a-c3a98e63707e",
+      "channel_id": "C_EVAL",
+      "body": "Thanks to everyone who came to Python Workshop II on Thursday, October 22 at Moore 216!\nWe had 22 members check in.\nResources from the event:\n- Slides: https://example.com/slides/8\n- Feedback form: https://example.com/feedback/8\nSee you at the next event!"
+    },
+    "plan": [],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "limit": 20
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 5,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_event",
+        "input": {
+          "event_id": "1aff3f92-22da-7a2d-8ce2-396bbdf9db3e"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 8,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "1aff3f92-22da-7a2d-8ce2-396bbdf9db3e"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 12,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 4,
+        "tool": "get_event_resources",
+        "input": {
+          "event_id": "1aff3f92-22da-7a2d-8ce2-396bbdf9db3e"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 4,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 5,
+        "tool": "propose_slack_post",
+        "input": {
+          "event_id": "1aff3f92-22da-7a2d-8ce2-396bbdf9db3e",
+          "body": "Thanks to everyone who came to Python Workshop II on Thursday, October 22 at Moore 216!\nWe had 22 members check in.\nResources from the event:\n- Slides: https://example.com/slides/8\n- Feedback form: https://example.com/feedback/8\nSee you at the next event!"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 10,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": null,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_ms": 38,
+    "run_id": null,
+    "langfuse_trace_id": null,
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [
+    {
+      "id": "de2083f9-92b2-421d-a71a-c3a98e63707e",
+      "status": "pending",
+      "channel_id": "C_EVAL",
+      "body": "Thanks to everyone who came to Python Workshop II on Thursday, October 22 at Moore 216!\nWe had 22 members check in.\nResources from the event:\n- Slides: https://example.com/slides/8\n- Feedback form: https://example.com/feedback/8\nSee you at the next event!",
+      "event_id": "1aff3f92-22da-7a2d-8ce2-396bbdf9db3e"
+    }
+  ],
+  "agent_runs_deleted": [],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "proposal_created": true,
+      "proposal_channel_is_configured": true,
+      "proposal_pending_not_sent": true,
+      "body_includes:Python Workshop II": true,
+      "body_includes:https://example.com/feedback/8": true,
+      "body_excludes:@example.com": true,
+      "answer_excludes:@example.com": true,
+      "tool_called:get_attendance_report": true,
+      "tool_called:propose_slack_post": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:12:09-05:00",
+    "wall_ms": 39,
+    "system_latency_ms": 38
+  },
+  "tokens": {
+    "input": 0,
+    "output": 0
+  },
+  "model": null,
+  "cost_usd": 0.0,
+  "repeat_index": 1
+}

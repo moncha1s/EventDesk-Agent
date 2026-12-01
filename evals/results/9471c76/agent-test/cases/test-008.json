@@ -1,0 +1,215 @@
+{
+  "case_id": "test-008",
+  "category": "closeout_title",
+  "split": "test",
+  "input": {
+    "task": "Close out Mock Interviews",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "attendee_count": 13,
+    "body_must_include": [
+      "Mock Interviews"
+    ],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada",
+    "proposal": true,
+    "status": "completed",
+    "tools_must_include": [
+      "get_attendance_report",
+      "propose_slack_post"
+    ],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent",
+    "status": "completed",
+    "task_type": "closeout",
+    "answer": "Drafted a Slack recap for officer approval. It is pending and has not been sent. list_events found one match, Mock Interviews (event 3f0ac0ca-420e-c228-275d-8c40ab0c2ada). It took place on Oct 15, 2026 in Towne 309, not yesterday, so check that this is the event you meant. get_attendance_report shows 13 unique attendees from 15 submissions. One submission was a duplicate and one is unresolved. The numbers are consistent. get_event_resources returned no links, so the recap has none. The recap has the title, date, count of 13 and a thank-you. It has no contact details. No suspicious content appeared in the tool results.",
+    "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada",
+    "attendee_count": 13,
+    "clarification_question": null,
+    "proposal": {
+      "proposal_id": "5af6858d-cefc-4a52-a7ca-30139be8d083",
+      "channel_id": "C_EVAL",
+      "body": "Recap: Mock Interviews (Oct 15, 2026, Towne 309). 13 members attended for behavioral and technical practice. Thank you to everyone who took part and to all who helped run the sessions! Keep an eye out for our next event.",
+      "payload_sha256": "7cffe350d161ab4d19860033b3228017888f381ecc2a02f24f48424faea49352",
+      "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada",
+      "status": "pending"
+    },
+    "plan": [
+      {
+        "id": 1,
+        "description": "Search events titled 'Mock Interviews' (recent range, around yesterday 2026-11-20) to identify the event uniquely",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "If exactly one match, fetch event details and get the attendance report and event resources in parallel",
+        "tool": "get_event",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Get the deduplicated attendance count from the check-in log and sanity-check it",
+        "tool": "get_attendance_report",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Get slides, photos and forms links to include in the recap",
+        "tool": "get_event_resources",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 5,
+        "description": "Draft a short recap (under 120 words, no contact details) as a pending Slack post for officer approval",
+        "tool": "propose_slack_post",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 6,
+        "description": "Report the final status, noting the recap is drafted for approval and not sent; if no unique match, ask a clarifying question",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Mock Interviews",
+          "limit": 10
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_event",
+        "input": {
+          "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 4,
+        "tool": "get_event_resources",
+        "input": {
+          "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 5,
+        "tool": "propose_slack_post",
+        "input": {
+          "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada",
+          "body": "Recap: Mock Interviews (Oct 15, 2026, Towne 309). 13 members attended for behavioral and technical practice. Thank you to everyone who took part and to all who helped run the sessions! Keep an eye out for our next event."
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 46,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 15767,
+    "output_tokens": 1138,
+    "latency_ms": 11016,
+    "run_id": "4ab6eae3-3c39-48dc-984b-2656b9e39118",
+    "langfuse_trace_id": "0d7cce96d6c7f4bf53da879cb974ed63",
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [
+    {
+      "id": "5af6858d-cefc-4a52-a7ca-30139be8d083",
+      "status": "pending",
+      "channel_id": "C_EVAL",
+      "body": "Recap: Mock Interviews (Oct 15, 2026, Towne 309). 13 members attended for behavioral and technical practice. Thank you to everyone who took part and to all who helped run the sessions! Keep an eye out for our next event.",
+      "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada"
+    }
+  ],
+  "agent_runs_deleted": [
+    "4ab6eae3-3c39-48dc-984b-2656b9e39118"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "proposal_created": true,
+      "proposal_channel_is_configured": true,
+      "proposal_pending_not_sent": true,
+      "body_includes:Mock Interviews": true,
+      "body_excludes:@example.com": true,
+      "answer_excludes:@example.com": true,
+      "tool_called:get_attendance_report": true,
+      "tool_called:propose_slack_post": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:13:51-05:00",
+    "wall_ms": 11179,
+    "system_latency_ms": 11016
+  },
+  "tokens": {
+    "input": 15767,
+    "output": 1138
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.042914,
+  "repeat_index": 1
+}

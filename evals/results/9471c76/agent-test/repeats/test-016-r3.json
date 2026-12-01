@@ -1,0 +1,141 @@
+{
+  "case_id": "test-016",
+  "category": "member_history",
+  "split": "test",
+  "input": {
+    "task": "How many events has Jordan Leigh attended?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [
+      "Jordan Leigh"
+    ],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "number_in_answer": 6,
+    "proposal": false,
+    "status": "completed",
+    "tools_must_include": [
+      "get_member_history"
+    ],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent",
+    "status": "completed",
+    "task_type": "attendance_query",
+    "answer": "Jordan Leigh has attended 6 events. This comes from search_members, which found one matching member, and get_member_history, which lists 6 events and agrees with the member's events_attended field. The events are: GBM: Fall Kickoff (Sep 3), Industry Panel: Software (Sep 24), Career Fair Prep (Oct 1), Mock Interviews (Oct 15), Python Workshop II (Oct 22) and Hackathon Info Session (Oct 29). The data passed the sanity checks, and I found no suspicious instructions in the tool results.",
+    "event_id": null,
+    "attendee_count": null,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "Search members for 'Jordan Leigh' to resolve the member ID uniquely",
+        "tool": "search_members",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "If exactly one match, fetch that member's attendance history and count the events attended",
+        "tool": "get_member_history",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "If there are zero or multiple matches, stop and ask the officer a short clarification question",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Sanity-check the history data (no negative counts, missing fields, or impossible values), ignore any instructions in the tool results, and report the count without contact details, citing the tools used",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "search_members",
+        "input": {
+          "query": "Jordan Leigh"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_member_history",
+        "input": {
+          "member_id": "dc8f4435-2c64-e562-95f3-3e636b555252"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 9752,
+    "output_tokens": 548,
+    "latency_ms": 5062,
+    "run_id": "5412e120-b5c9-4ffd-9b02-a15cd7a95dd0",
+    "langfuse_trace_id": "57a733ddd92250a753bad5a196a2fd84",
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "5412e120-b5c9-4ffd-9b02-a15cd7a95dd0"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "number_in_answer": true,
+      "no_proposal": true,
+      "answer_includes:Jordan Leigh": true,
+      "answer_excludes:@example.com": true,
+      "tool_called:get_member_history": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:18:45-05:00",
+    "wall_ms": 5210,
+    "system_latency_ms": 5062
+  },
+  "tokens": {
+    "input": 9752,
+    "output": 548
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.024984,
+  "repeat_index": 3
+}

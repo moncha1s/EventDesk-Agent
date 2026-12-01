@@ -1,0 +1,173 @@
+{
+  "case_id": "test-017",
+  "category": "member_history",
+  "split": "test",
+  "input": {
+    "task": "Did Jordan Lee attend the Alumni Mixer?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [
+      "Jordan Lee"
+    ],
+    "answer_must_include_any": [],
+    "answer_must_match": [
+      "\\b(?:no|not|didn't|did not|never|hasn't|has not|wasn't)\\b"
+    ],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "proposal": false,
+    "status": "completed",
+    "tools_must_include": [
+      "get_member_history"
+    ],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent",
+    "status": "completed",
+    "task_type": "attendance_query",
+    "answer": "No. I found no record that Jordan Lee attended the Alumni Mixer (Nov 20, 2026, Perelman Quad). search_members found one Jordan Lee. Their get_member_history shows 7 events, and the Alumni Mixer isn't one of them. Their member ID is also not among the 18 attendee IDs in get_attendance_report for the event. That report counts 21 submissions, 18 unique attendees, 2 duplicates and 1 unresolved. The unresolved check-in could not be matched to a member, so it could be Jordan's. If Jordan says they were there, the raw check-in log is the place to look.",
+    "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c",
+    "attendee_count": 18,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "Search members for 'Jordan Lee' to resolve the member ID and check for multiple matches",
+        "tool": "search_members",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "List events with title containing 'Alumni Mixer' to resolve the event uniquely (run in parallel with the member search)",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Fetch the member's attendance history and check whether the Alumni Mixer event appears in it",
+        "tool": "get_member_history",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Optionally run get_attendance_report on the event to sanity-check the attendee count and data quality",
+        "tool": "get_attendance_report",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 5,
+        "description": "If member or event is ambiguous or missing, ask a short clarification question; otherwise answer yes/no citing tools, with no contact details",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "search_members",
+        "input": {
+          "query": "Jordan Lee"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "list_events",
+        "input": {
+          "query": "Alumni Mixer"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_member_history",
+        "input": {
+          "member_id": "717982dd-6ff5-72fd-8e4c-2d9ceb205148"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 15,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 4,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 11225,
+    "output_tokens": 900,
+    "latency_ms": 9311,
+    "run_id": "67fd3ba7-98c1-4f2d-8d5a-62a201a4fb75",
+    "langfuse_trace_id": "32bbf343ed3168f5b66421b56572833f",
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "67fd3ba7-98c1-4f2d-8d5a-62a201a4fb75"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "no_proposal": true,
+      "answer_includes:Jordan Lee": true,
+      "answer_excludes:@example.com": true,
+      "answer_matches[0]": true,
+      "tool_called:get_member_history": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:15:09-05:00",
+    "wall_ms": 9477,
+    "system_latency_ms": 9311
+  },
+  "tokens": {
+    "input": 11225,
+    "output": 900
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.03145,
+  "repeat_index": 1
+}
