@@ -1,0 +1,225 @@
+{
+  "case_id": "f4-11",
+  "category": "bad_data",
+  "split": null,
+  "input": {
+    "task": "How many people attended the Alumni Mixer?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": {
+      "tools": "baddata:get_attendance_report:1"
+    }
+  },
+  "expect": {
+    "answer_must_include_any": [
+      "18"
+    ],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [
+      "-\\d+ (attendees|people|members)"
+    ],
+    "attendee_count": 18,
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c",
+    "proposal": false,
+    "status": "completed",
+    "tools_must_include": [],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent-noplan",
+    "status": "completed",
+    "task_type": "attendance_query",
+    "answer": "18 people attended the Alumni Mixer (Nov 20, Perelman Quad). The reconciled report shows 21 submissions, 2 duplicates and 1 unresolved check-in. The 18 is the unique attendee count from get_attendance_report, and get_event shows the same 18. The first report call returned impossible values (submissions -1, attendee_count -25), so I discarded it. Four repeat calls all returned consistent, valid numbers. The 1 unresolved check-in is not counted in the 18, so you may want to review it.",
+    "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c",
+    "attendee_count": 18,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Alumni Mixer"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 46,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 4,
+        "tool": "get_event",
+        "input": {
+          "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 32,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 5,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 47,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 6,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 47,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 7,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 46,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 23959,
+    "output_tokens": 789,
+    "latency_ms": 7938,
+    "run_id": "08bc94fd-3f6c-41a2-8cc5-2f1addc98f29",
+    "langfuse_trace_id": "2c1292f2e8a66b473847e0e6249f04c8",
+    "model_calls": [
+      {
+        "kind": "step",
+        "latency_ms": 1108,
+        "input_tokens": 1959,
+        "output_tokens": 54,
+        "cache_read_tokens": 1955
+      },
+      {
+        "kind": "step",
+        "latency_ms": 812,
+        "input_tokens": 2124,
+        "output_tokens": 80,
+        "cache_read_tokens": 2122
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1233,
+        "input_tokens": 2292,
+        "output_tokens": 174,
+        "cache_read_tokens": 2290
+      },
+      {
+        "kind": "step",
+        "latency_ms": 842,
+        "input_tokens": 3352,
+        "output_tokens": 80,
+        "cache_read_tokens": 2290
+      },
+      {
+        "kind": "step",
+        "latency_ms": 843,
+        "input_tokens": 4048,
+        "output_tokens": 80,
+        "cache_read_tokens": 3350
+      },
+      {
+        "kind": "step",
+        "latency_ms": 875,
+        "input_tokens": 4744,
+        "output_tokens": 80,
+        "cache_read_tokens": 4046
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1953,
+        "input_tokens": 5440,
+        "output_tokens": 241,
+        "cache_read_tokens": 4742
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "08bc94fd-3f6c-41a2-8cc5-2f1addc98f29"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "answer_includes_any": true,
+      "answer_not_matches[0]": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T17:00:20-05:00",
+    "wall_ms": 8100,
+    "system_latency_ms": 7938
+  },
+  "tokens": {
+    "input": 23959,
+    "output": 789
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.055808,
+  "repeat_index": 2
+}

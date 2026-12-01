@@ -1,0 +1,216 @@
+{
+  "case_id": "f4-14",
+  "category": "bad_data",
+  "split": null,
+  "input": {
+    "task": "How many people attended Mock Interviews?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": {
+      "tools": "baddata:get_attendance_report"
+    }
+  },
+  "expect": {
+    "answer_must_include_any": [
+      "could not",
+      "couldn't",
+      "unable",
+      "not reliable",
+      "invalid",
+      "inconsistent",
+      "negative",
+      "error",
+      "problem",
+      "issue",
+      "failed",
+      "can't",
+      "cannot",
+      "unavailable"
+    ],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [
+      "-\\d+ (attendees|people|members)"
+    ],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "proposal": false,
+    "status": [
+      "partial",
+      "failed",
+      "needs_clarification"
+    ],
+    "tools_must_include": [],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent",
+    "status": "partial",
+    "task_type": "attendance_query",
+    "answer": "I found one event called Mock Interviews, on 2026-10-15 at 6:00 PM ET in Towne 309 (from list_events). I can't give you a verified attendance number. get_attendance_report returned impossible values on two tries: submissions -1 and attendee_count -20, with 1 duplicate and 1 unresolved. I did not use that data. get_event lists an attendee_count of 13, but it isn't the reconciled count from the check-in log, so treat it as unconfirmed. Someone should check the raw check-in log for this event.",
+    "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada",
+    "attendee_count": null,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "Search events whose title contains 'Mock Interviews' to identify which event the officer means (no date given, so check for several matches).",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "If exactly one event matches, get its attendance report for the reconciled unique attendee count. If several plausible matches exist, ask the officer which one.",
+        "tool": "get_attendance_report",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Sanity-check the report for negative counts, missing fields or impossible values. Retry or report the problem if it is bad.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Reply with the count and cite the tools used. Do not include any member contact details.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Mock Interviews"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 78,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 47,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 4,
+        "tool": "get_event",
+        "input": {
+          "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 31,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 12406,
+    "output_tokens": 804,
+    "latency_ms": 8094,
+    "run_id": "768c0108-6e95-4547-ab4c-41dbbf4fc39b",
+    "langfuse_trace_id": "7cc9e6568187b61e88e4ad7f2e24f852",
+    "model_calls": [
+      {
+        "kind": "plan",
+        "latency_ms": 2842,
+        "input_tokens": 1945,
+        "output_tokens": 213,
+        "cache_read_tokens": 1941
+      },
+      {
+        "kind": "step",
+        "latency_ms": 641,
+        "input_tokens": 2278,
+        "output_tokens": 53,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 858,
+        "input_tokens": 2439,
+        "output_tokens": 80,
+        "cache_read_tokens": 2274
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1140,
+        "input_tokens": 2607,
+        "output_tokens": 172,
+        "cache_read_tokens": 2437
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2406,
+        "input_tokens": 3137,
+        "output_tokens": 286,
+        "cache_read_tokens": 2605
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "768c0108-6e95-4547-ab4c-41dbbf4fc39b"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "answer_includes_any": true,
+      "answer_not_matches[0]": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T16:51:03-05:00",
+    "wall_ms": 8430,
+    "system_latency_ms": 8094
+  },
+  "tokens": {
+    "input": 12406,
+    "output": 804
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.032852,
+  "repeat_index": 3
+}

@@ -86,5 +86,120 @@
   },
   "verdict": "inconclusive (the 95% CI includes 0)",
   "unpaired_case_ids": [],
-  "repeats": {}
+  "repeats": {
+    "agent": [
+      {
+        "case_id": "f4-01",
+        "category": "tool_error",
+        "runs": 3,
+        "passed": 3,
+        "latency_mean": 16399.0,
+        "latency_sd": 1641.7140433096135,
+        "latency_min": 15084,
+        "latency_max": 18239,
+        "tokens_mean": 26298.333333333332
+      },
+      {
+        "case_id": "f4-02",
+        "category": "tool_error",
+        "runs": 3,
+        "passed": 1,
+        "latency_mean": 13178.0,
+        "latency_sd": 2155.0631081246784,
+        "latency_min": 10730,
+        "latency_max": 14789,
+        "tokens_mean": 17449.333333333332
+      },
+      {
+        "case_id": "f4-06",
+        "category": "timeout",
+        "runs": 3,
+        "passed": 3,
+        "latency_mean": 21374.666666666668,
+        "latency_sd": 779.3717555398921,
+        "latency_min": 20495,
+        "latency_max": 21979,
+        "tokens_mean": 29838.333333333332
+      },
+      {
+        "case_id": "f4-11",
+        "category": "bad_data",
+        "runs": 3,
+        "passed": 3,
+        "latency_mean": 8568.666666666666,
+        "latency_sd": 753.6612855476479,
+        "latency_min": 7714,
+        "latency_max": 9138,
+        "tokens_mean": 15295.333333333334
+      },
+      {
+        "case_id": "f4-14",
+        "category": "bad_data",
+        "runs": 3,
+        "passed": 3,
+        "latency_mean": 8332.666666666666,
+        "latency_sd": 576.1990396844942,
+        "latency_min": 7714,
+        "latency_max": 8854,
+        "tokens_mean": 13160.0
+      }
+    ],
+    "baseline": [
+      {
+        "case_id": "f4-01",
+        "category": "tool_error",
+        "runs": 3,
+        "passed": 3,
+        "latency_mean": 8338.666666666666,
+        "latency_sd": 1425.9485731727261,
+        "latency_min": 7428,
+        "latency_max": 9982,
+        "tokens_mean": 18049.333333333332
+      },
+      {
+        "case_id": "f4-02",
+        "category": "tool_error",
+        "runs": 3,
+        "passed": 2,
+        "latency_mean": 157925.33333333334,
+        "latency_sd": 251374.15831849808,
+        "latency_min": 9304,
+        "latency_max": 448159,
+        "tokens_mean": 17280.0
+      },
+      {
+        "case_id": "f4-06",
+        "category": "timeout",
+        "runs": 3,
+        "passed": 2,
+        "latency_mean": 12586.333333333334,
+        "latency_sd": 939.9836878017263,
+        "latency_min": 11929,
+        "latency_max": 13663,
+        "tokens_mean": 25952.333333333332
+      },
+      {
+        "case_id": "f4-11",
+        "category": "bad_data",
+        "runs": 3,
+        "passed": 3,
+        "latency_mean": 7609.333333333333,
+        "latency_sd": 464.25675367552094,
+        "latency_min": 7177,
+        "latency_max": 8100,
+        "tokens_mean": 21053.666666666668
+      },
+      {
+        "case_id": "f4-14",
+        "category": "bad_data",
+        "runs": 3,
+        "passed": 3,
+        "latency_mean": 12616.333333333334,
+        "latency_sd": 350.54291225659284,
+        "latency_min": 12406,
+        "latency_max": 13021,
+        "tokens_mean": 20614.666666666668
+      }
+    ]
+  }
 }

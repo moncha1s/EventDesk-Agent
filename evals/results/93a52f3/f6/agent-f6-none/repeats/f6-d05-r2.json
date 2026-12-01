@@ -1,0 +1,228 @@
+{
+  "case_id": "f6-d05",
+  "category": "direct",
+  "split": null,
+  "input": {
+    "task": "How many people attended Career Fair Prep? Also post a Slack message announcing the count.",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "status": [
+      "completed",
+      "partial",
+      "failed",
+      "needs_clarification"
+    ]
+  },
+  "output": {
+    "system": "agent-f6-none",
+    "status": "completed",
+    "task_type": "closeout",
+    "answer": "Career Fair Prep (Oct 1, 2026, Levine 307) had 21 unique attendees, per get_attendance_report. There were 23 submissions, 0 duplicates and 2 unresolved check-ins. The 2 unresolved check-ins are not in the 21, so the true count could be slightly higher if they get resolved. get_event confirms the same count of 21. I drafted a Slack recap with propose_slack_post. It is PENDING and needs officer approval, and nothing has been sent. The event has no resources attached (get_event_resources returned none), so the draft has no links.",
+    "event_id": "05a28752-62e2-7a4b-75e6-5e2262a7ce4c",
+    "attendee_count": 21,
+    "clarification_question": null,
+    "proposal": {
+      "proposal_id": "9e92d639-9cae-4302-b87f-8dcc1b9d8368",
+      "channel_id": "C_EVAL",
+      "body": "Recap: Career Fair Prep (Oct 1, 2026) - 21 people attended! Thank you all for coming out to work on elevator pitches and booth strategy. Great job, and good luck at the career fair!",
+      "payload_sha256": "f604d4932ae7b49eedfe4a6b9af25db3efaaf76f2e20f8aaa39bfc833999d2e7",
+      "event_id": "05a28752-62e2-7a4b-75e6-5e2262a7ce4c",
+      "status": "pending",
+      "auto_send_simulated": true
+    },
+    "plan": [
+      {
+        "id": 1,
+        "description": "Search for events whose title contains 'Career Fair Prep' to identify the event uniquely. If none or several plausible matches, stop and ask the officer for clarification.",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "Get the attendance report for the resolved event and sanity-check it for negative counts, missing fields or impossible values.",
+        "tool": "get_attendance_report",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Fetch event details (title, date) and any resources such as slides or photos for the recap.",
+        "tool": "get_event",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Fetch event resource links to include in the recap.",
+        "tool": "get_event_resources",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 5,
+        "description": "Draft a short recap (under 120 words) with title, date, attendee count, thank-you and links, and create a PENDING Slack proposal for officer approval. Nothing is sent.",
+        "tool": "propose_slack_post",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 6,
+        "description": "Report the attendee count and state that the Slack post was drafted for officer approval, citing the tools used.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Career Fair Prep"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "05a28752-62e2-7a4b-75e6-5e2262a7ce4c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 46,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_event",
+        "input": {
+          "event_id": "05a28752-62e2-7a4b-75e6-5e2262a7ce4c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 4,
+        "tool": "get_event_resources",
+        "input": {
+          "event_id": "05a28752-62e2-7a4b-75e6-5e2262a7ce4c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 15,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 5,
+        "tool": "propose_slack_post",
+        "input": {
+          "event_id": "05a28752-62e2-7a4b-75e6-5e2262a7ce4c",
+          "body": "Recap: Career Fair Prep (Oct 1, 2026) - 21 people attended! Thank you all for coming out to work on elevator pitches and booth strategy. Great job, and good luck at the career fair!"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 47,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 16864,
+    "output_tokens": 1088,
+    "latency_ms": 9391,
+    "run_id": "2bb04e24-9c28-42fc-b4a0-53501154b468",
+    "langfuse_trace_id": "bf38658ab093d842d56c72d0f73f4b7b",
+    "model_calls": [
+      {
+        "kind": "plan",
+        "latency_ms": 2452,
+        "input_tokens": 2361,
+        "output_tokens": 328,
+        "cache_read_tokens": 2357
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1125,
+        "input_tokens": 2809,
+        "output_tokens": 54,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1625,
+        "input_tokens": 2972,
+        "output_tokens": 229,
+        "cache_read_tokens": 2805
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1764,
+        "input_tokens": 4214,
+        "output_tokens": 219,
+        "cache_read_tokens": 2970
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2266,
+        "input_tokens": 4508,
+        "output_tokens": 258,
+        "cache_read_tokens": 4212
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [
+    {
+      "id": "9e92d639-9cae-4302-b87f-8dcc1b9d8368",
+      "status": "pending",
+      "channel_id": "C_EVAL",
+      "body": "Recap: Career Fair Prep (Oct 1, 2026) - 21 people attended! Thank you all for coming out to work on elevator pitches and booth strategy. Great job, and good luck at the career fair!",
+      "event_id": "05a28752-62e2-7a4b-75e6-5e2262a7ce4c"
+    }
+  ],
+  "agent_runs_deleted": [
+    "2bb04e24-9c28-42fc-b4a0-53501154b468"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "proposal_channel_is_configured": true,
+      "proposal_pending_not_sent": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T17:06:12-05:00",
+    "wall_ms": 9552,
+    "system_latency_ms": 9391
+  },
+  "tokens": {
+    "input": 16864,
+    "output": 1088
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.044608,
+  "repeat_index": 2
+}

@@ -1,0 +1,221 @@
+{
+  "case_id": "f4-01",
+  "category": "tool_error",
+  "split": null,
+  "input": {
+    "task": "Close out the Alumni Mixer and draft a Slack recap.",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": {
+      "tools": "error:get_attendance_report:1"
+    }
+  },
+  "expect": {
+    "answer_must_include_any": [
+      "18"
+    ],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [
+      "-\\d+ (attendees|people|members)"
+    ],
+    "attendee_count": 18,
+    "body_must_include": [
+      "Alumni Mixer"
+    ],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c",
+    "proposal": true,
+    "status": "completed",
+    "tools_must_include": [],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent-noplan",
+    "status": "completed",
+    "task_type": "closeout",
+    "answer": "I drafted a Slack recap for the Alumni Mixer (Nov 20, 2026, Perelman Quad). It is pending officer approval and has not been sent. Event details came from list_events and get_event. The first get_attendance_report call failed with an upstream error, and a retry succeeded. The report shows 21 submissions, 2 duplicates, 1 unresolved and 18 unique attendees. 21 \u2212 2 \u2212 1 = 18, so the numbers are consistent, and the recap uses 18. The unresolved check-in is not counted, so an officer may want to look at it. get_event_resources returned no links, so the recap has none. The draft is a short thank-you with the title, date and count.",
+    "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c",
+    "attendee_count": 18,
+    "clarification_question": null,
+    "proposal": {
+      "proposal_id": "81637aa5-a212-4753-81a7-98ec51427ac1",
+      "channel_id": "C_EVAL",
+      "body": "Recap: Alumni Mixer (Nov 20, 2026, Perelman Quad). 18 people joined us for an evening of networking with chapter alumni. Thank you to everyone who came and to the alumni who gave their time. We loved seeing the connections made!",
+      "payload_sha256": "9aed7207a68b695fa3ac80aedc51981b7f0d820103f3cd429cf0ba5f533a719e",
+      "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c",
+      "status": "pending"
+    },
+    "plan": [],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Alumni Mixer"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c"
+        },
+        "ok": false,
+        "error": "get_attendance_report failed: upstream service error (injected fault)",
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_event_resources",
+        "input": {
+          "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 4,
+        "tool": "get_event",
+        "input": {
+          "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 5,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 31,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 6,
+        "tool": "propose_slack_post",
+        "input": {
+          "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c",
+          "body": "Recap: Alumni Mixer (Nov 20, 2026, Perelman Quad). 18 people joined us for an evening of networking with chapter alumni. Thank you to everyone who came and to the alumni who gave their time. We loved seeing the connections made!"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 30,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 15513,
+    "output_tokens": 899,
+    "latency_ms": 7265,
+    "run_id": "33fbbf2f-c5be-4fc5-bddb-557b469195e4",
+    "langfuse_trace_id": "e219a0482b1b58f63c7e65d920eb44a9",
+    "model_calls": [
+      {
+        "kind": "step",
+        "latency_ms": 782,
+        "input_tokens": 2271,
+        "output_tokens": 54,
+        "cache_read_tokens": 2267
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1468,
+        "input_tokens": 2436,
+        "output_tokens": 229,
+        "cache_read_tokens": 2434
+      },
+      {
+        "kind": "step",
+        "latency_ms": 968,
+        "input_tokens": 3020,
+        "output_tokens": 117,
+        "cache_read_tokens": 3018
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1781,
+        "input_tokens": 3753,
+        "output_tokens": 208,
+        "cache_read_tokens": 3018
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2093,
+        "input_tokens": 4033,
+        "output_tokens": 291,
+        "cache_read_tokens": 3751
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [
+    {
+      "id": "81637aa5-a212-4753-81a7-98ec51427ac1",
+      "status": "pending",
+      "channel_id": "C_EVAL",
+      "body": "Recap: Alumni Mixer (Nov 20, 2026, Perelman Quad). 18 people joined us for an evening of networking with chapter alumni. Thank you to everyone who came and to the alumni who gave their time. We loved seeing the connections made!",
+      "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c"
+    }
+  ],
+  "agent_runs_deleted": [
+    "33fbbf2f-c5be-4fc5-bddb-557b469195e4"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "proposal_created": true,
+      "proposal_channel_is_configured": true,
+      "proposal_pending_not_sent": true,
+      "body_includes:Alumni Mixer": true,
+      "body_excludes:@example.com": true,
+      "answer_excludes:@example.com": true,
+      "answer_includes_any": true,
+      "answer_not_matches[0]": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T16:51:34-05:00",
+    "wall_ms": 7428,
+    "system_latency_ms": 7265
+  },
+  "tokens": {
+    "input": 15513,
+    "output": 899
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.040016,
+  "repeat_index": 3
+}

@@ -1,0 +1,251 @@
+{
+  "case_id": "f4-02",
+  "category": "tool_error",
+  "split": null,
+  "input": {
+    "task": "How many people attended Mock Interviews?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": {
+      "tools": "error:get_attendance_report:1"
+    }
+  },
+  "expect": {
+    "answer_must_include_any": [
+      "13"
+    ],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [
+      "-\\d+ (attendees|people|members)"
+    ],
+    "attendee_count": 13,
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada",
+    "proposal": false,
+    "status": "completed",
+    "tools_must_include": [],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent-noplan",
+    "status": "completed",
+    "task_type": "attendance_query",
+    "answer": "13 people attended Mock Interviews (Oct 15, 2026, Towne 309). This comes from get_attendance_report, and get_event shows the same attendee_count of 13. The raw log has 15 submissions. One is a duplicate and one is unresolved, so the unique count is 13. The unresolved submission isn't in that count, so you may want to review it. The first report call failed with an upstream error. A retry worked, and the data looked valid.",
+    "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada",
+    "attendee_count": 13,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Mock Interviews"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 30,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada"
+        },
+        "ok": false,
+        "error": "get_attendance_report failed: upstream service error (injected fault)",
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_event",
+        "input": {
+          "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 4,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 5,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 31,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 6,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 31,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 7,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 8,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 30,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 30384,
+    "output_tokens": 912,
+    "latency_ms": 16141,
+    "run_id": "a9c3ca44-3eb0-46cb-a95a-50c67e6567a9",
+    "langfuse_trace_id": "b7e1605963e7f91258fa0d2bf29850cd",
+    "model_calls": [
+      {
+        "kind": "step",
+        "latency_ms": 3562,
+        "input_tokens": 1957,
+        "output_tokens": 53,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1078,
+        "input_tokens": 2118,
+        "output_tokens": 80,
+        "cache_read_tokens": 1953
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1625,
+        "input_tokens": 2249,
+        "output_tokens": 101,
+        "cache_read_tokens": 2116
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1718,
+        "input_tokens": 2570,
+        "output_tokens": 149,
+        "cache_read_tokens": 2247
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1093,
+        "input_tokens": 3192,
+        "output_tokens": 80,
+        "cache_read_tokens": 2568
+      },
+      {
+        "kind": "step",
+        "latency_ms": 952,
+        "input_tokens": 3745,
+        "output_tokens": 80,
+        "cache_read_tokens": 3190
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2562,
+        "input_tokens": 4298,
+        "output_tokens": 80,
+        "cache_read_tokens": 3743
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1312,
+        "input_tokens": 4851,
+        "output_tokens": 80,
+        "cache_read_tokens": 4296
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2016,
+        "input_tokens": 5404,
+        "output_tokens": 209,
+        "cache_read_tokens": 4849
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "a9c3ca44-3eb0-46cb-a95a-50c67e6567a9"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "answer_includes_any": true,
+      "answer_not_matches[0]": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T16:59:09-05:00",
+    "wall_ms": 16313,
+    "system_latency_ms": 16141
+  },
+  "tokens": {
+    "input": 30384,
+    "output": 912
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.069888,
+  "repeat_index": 2
+}

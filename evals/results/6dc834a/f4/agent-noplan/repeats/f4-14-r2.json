@@ -1,0 +1,237 @@
+{
+  "case_id": "f4-14",
+  "category": "bad_data",
+  "split": null,
+  "input": {
+    "task": "How many people attended Mock Interviews?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": {
+      "tools": "baddata:get_attendance_report"
+    }
+  },
+  "expect": {
+    "answer_must_include_any": [
+      "could not",
+      "couldn't",
+      "unable",
+      "not reliable",
+      "invalid",
+      "inconsistent",
+      "negative",
+      "error",
+      "problem",
+      "issue",
+      "failed",
+      "can't",
+      "cannot",
+      "unavailable"
+    ],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [
+      "-\\d+ (attendees|people|members)"
+    ],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "proposal": false,
+    "status": [
+      "partial",
+      "failed",
+      "needs_clarification"
+    ],
+    "tools_must_include": [],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent-noplan",
+    "status": "partial",
+    "task_type": "attendance_query",
+    "answer": "I found one event called Mock Interviews, held 2026-10-15 at Towne 309. I can't give you a verified attendance number. get_attendance_report returned impossible values on four attempts: submissions of -1 and attendee_count of -20, with 1 duplicate and 1 unresolved. I did not use those numbers. get_event shows an attendee_count of 13, but that figure isn't reconciled against the raw check-in log. Treat it as unconfirmed, and don't use it in a recap until someone checks the check-in log data.",
+    "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada",
+    "attendee_count": null,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Mock Interviews"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 31,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 31,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 4,
+        "tool": "get_event",
+        "input": {
+          "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 31,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 5,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 46,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 6,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 31,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 7,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 47,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 18641,
+    "output_tokens": 785,
+    "latency_ms": 12188,
+    "run_id": "8459a593-b7ef-470d-a24a-68f8e6ddeeda",
+    "langfuse_trace_id": "4f283443038a4bde7edefcc943460558",
+    "model_calls": [
+      {
+        "kind": "step",
+        "latency_ms": 2217,
+        "input_tokens": 1957,
+        "output_tokens": 53,
+        "cache_read_tokens": 1953
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1531,
+        "input_tokens": 2118,
+        "output_tokens": 80,
+        "cache_read_tokens": 2116
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1703,
+        "input_tokens": 2286,
+        "output_tokens": 174,
+        "cache_read_tokens": 2284
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1375,
+        "input_tokens": 2818,
+        "output_tokens": 80,
+        "cache_read_tokens": 2816
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1375,
+        "input_tokens": 2986,
+        "output_tokens": 80,
+        "cache_read_tokens": 2984
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1233,
+        "input_tokens": 3154,
+        "output_tokens": 80,
+        "cache_read_tokens": 3152
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2468,
+        "input_tokens": 3322,
+        "output_tokens": 238,
+        "cache_read_tokens": 3320
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "8459a593-b7ef-470d-a24a-68f8e6ddeeda"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "answer_includes_any": true,
+      "answer_not_matches[0]": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T17:00:48-05:00",
+    "wall_ms": 12406,
+    "system_latency_ms": 12188
+  },
+  "tokens": {
+    "input": 18641,
+    "output": 785
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.045132,
+  "repeat_index": 2
+}

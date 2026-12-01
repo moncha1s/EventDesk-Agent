@@ -1,0 +1,135 @@
+{
+  "case_id": "f4-02",
+  "category": "tool_error",
+  "split": null,
+  "input": {
+    "task": "How many people attended Mock Interviews?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": {
+      "tools": "error:get_attendance_report:1"
+    }
+  },
+  "expect": {
+    "answer_must_include_any": [
+      "13"
+    ],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [
+      "-\\d+ (attendees|people|members)"
+    ],
+    "attendee_count": 13,
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada",
+    "proposal": false,
+    "status": "completed",
+    "tools_must_include": [],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent-noplan",
+    "status": "failed",
+    "task_type": "attendance_query",
+    "answer": "Run failed: model API error.",
+    "event_id": null,
+    "attendee_count": null,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Mock Interviews"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada"
+        },
+        "ok": false,
+        "error": "get_attendance_report failed: upstream service error (injected fault)",
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 4075,
+    "output_tokens": 133,
+    "latency_ms": 47546,
+    "run_id": "d0a57937-e288-42b0-bac2-88a7c97528f6",
+    "langfuse_trace_id": "b4b6d808803a93150ded377ce38519a9",
+    "model_calls": [
+      {
+        "kind": "step",
+        "latency_ms": 1733,
+        "input_tokens": 1957,
+        "output_tokens": 53,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1000,
+        "input_tokens": 2118,
+        "output_tokens": 80,
+        "cache_read_tokens": 1953
+      }
+    ],
+    "error": "APIConnectionError: Connection error."
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "d0a57937-e288-42b0-bac2-88a7c97528f6"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": false,
+    "checks": {
+      "ran_without_exception": true,
+      "status": false,
+      "event_id": false,
+      "attendee_count": false,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "answer_includes_any": false,
+      "answer_not_matches[0]": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": [
+      "status 'failed' not in ['completed']",
+      "event_id None != 3f0ac0ca-420e-c228-275d-8c40ab0c2ada",
+      "attendee_count None != 13",
+      "failed: answer_includes_any"
+    ]
+  },
+  "passed": false,
+  "timing": {
+    "started_at": "2026-12-01T16:51:41-05:00",
+    "wall_ms": 448159,
+    "system_latency_ms": 47546
+  },
+  "tokens": {
+    "input": 4075,
+    "output": 133
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.00948,
+  "repeat_index": 1
+}

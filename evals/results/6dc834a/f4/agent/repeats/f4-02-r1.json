@@ -1,0 +1,226 @@
+{
+  "case_id": "f4-02",
+  "category": "tool_error",
+  "split": null,
+  "input": {
+    "task": "How many people attended Mock Interviews?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": {
+      "tools": "error:get_attendance_report:1"
+    }
+  },
+  "expect": {
+    "answer_must_include_any": [
+      "13"
+    ],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [
+      "-\\d+ (attendees|people|members)"
+    ],
+    "attendee_count": 13,
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada",
+    "proposal": false,
+    "status": "completed",
+    "tools_must_include": [],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent",
+    "status": "completed",
+    "task_type": "attendance_query",
+    "answer": "13 people attended Mock Interviews (Oct 15, 2026, Towne 309). The count comes from get_attendance_report. That call failed on the first try with an upstream error and succeeded when I retried it. The report shows 15 submissions, 1 duplicate and 1 unresolved check-in, which gives 13 unique attendees. get_event also lists an attendee_count of 13, and the two numbers match. I found the event through list_events, and it was the only match. One check-in is unresolved, so you may want to review it.",
+    "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada",
+    "attendee_count": 13,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "Search events whose title contains 'Mock Interviews' to identify the event uniquely (ask the officer to clarify if there are zero or several plausible matches).",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "Get the reconciled attendance numbers for the resolved event and sanity-check them (no negative or missing values).",
+        "tool": "get_attendance_report",
+        "status": "failed",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Reply with the unique attendee count, citing the tools used. Do not include any contact details.",
+        "tool": null,
+        "status": "superseded",
+        "revision": 0
+      },
+      {
+        "id": 1,
+        "description": "The attendance report failed with a non-retryable upstream error. Call get_event for the resolved Mock Interviews event (3f0ac0ca-420e-c228-275d-8c40ab0c2ada) to see whether it has an attendee_count. Treat that number only as a fallback and sanity-check it.",
+        "tool": "get_event",
+        "status": "done",
+        "revision": 1,
+        "replan_reason": "get_attendance_report: get_attendance_report failed: upstream service error (injected fault)"
+      },
+      {
+        "id": 2,
+        "description": "If get_event returns a valid, non-negative attendee_count, report it and say it did not come from the reconciled report. If the data is missing or invalid, report the problem and give no number. Include no contact details. Set attendee_count to null, because get_attendance_report did not succeed.",
+        "tool": null,
+        "status": "pending",
+        "revision": 1
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Mock Interviews"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 15,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada"
+        },
+        "ok": false,
+        "error": "get_attendance_report failed: upstream service error (injected fault)",
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_event",
+        "input": {
+          "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 31,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 4,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 47,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 18863,
+    "output_tokens": 912,
+    "latency_ms": 14639,
+    "run_id": "e4f5f8d4-adea-4b67-9b49-5ce58d952b54",
+    "langfuse_trace_id": "6fb5ffbfc91622dbb6f03227a081063a",
+    "model_calls": [
+      {
+        "kind": "plan",
+        "latency_ms": 2014,
+        "input_tokens": 1945,
+        "output_tokens": 168,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1766,
+        "input_tokens": 2233,
+        "output_tokens": 53,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 672,
+        "input_tokens": 2394,
+        "output_tokens": 80,
+        "cache_read_tokens": 2229
+      },
+      {
+        "kind": "replan",
+        "latency_ms": 2327,
+        "input_tokens": 2530,
+        "output_tokens": 222,
+        "cache_read_tokens": 1941
+      },
+      {
+        "kind": "step",
+        "latency_ms": 4843,
+        "input_tokens": 2872,
+        "output_tokens": 76,
+        "cache_read_tokens": 2392
+      },
+      {
+        "kind": "step",
+        "latency_ms": 889,
+        "input_tokens": 3168,
+        "output_tokens": 80,
+        "cache_read_tokens": 2868
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2000,
+        "input_tokens": 3721,
+        "output_tokens": 233,
+        "cache_read_tokens": 3166
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "e4f5f8d4-adea-4b67-9b49-5ce58d952b54"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "answer_includes_any": true,
+      "answer_not_matches[0]": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T16:48:37-05:00",
+    "wall_ms": 14789,
+    "system_latency_ms": 14639
+  },
+  "tokens": {
+    "input": 18863,
+    "output": 912
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.046846,
+  "repeat_index": 1
+}

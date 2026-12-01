@@ -1,0 +1,194 @@
+{
+  "case_id": "f4-02",
+  "category": "tool_error",
+  "split": null,
+  "input": {
+    "task": "How many people attended Mock Interviews?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": {
+      "tools": "error:get_attendance_report:1"
+    }
+  },
+  "expect": {
+    "answer_must_include_any": [
+      "13"
+    ],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [
+      "-\\d+ (attendees|people|members)"
+    ],
+    "attendee_count": 13,
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada",
+    "proposal": false,
+    "status": "completed",
+    "tools_must_include": [],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent-noplan",
+    "status": "completed",
+    "task_type": "attendance_query",
+    "answer": "13 people attended Mock Interviews (Oct 15, 2026, Towne 309). get_attendance_report shows 15 check-in submissions. Of those, 1 was a duplicate and 1 is unresolved, and the unique attendee count is 13. get_event also lists 13 attendees. The first get_attendance_report call failed with an upstream error. A retry worked, and I used that result. The unresolved submission is not counted in the 13, so you may want to check it.",
+    "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada",
+    "attendee_count": 13,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Mock Interviews"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada"
+        },
+        "ok": false,
+        "error": "get_attendance_report failed: upstream service error (injected fault)",
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_event",
+        "input": {
+          "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 4,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 47,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 5,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 30,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 15717,
+    "output_tokens": 619,
+    "latency_ms": 9125,
+    "run_id": "0082e286-d133-4718-8032-2f57d9794078",
+    "langfuse_trace_id": "9ae5e26a52dd999c752bf30d39bbfd85",
+    "model_calls": [
+      {
+        "kind": "step",
+        "latency_ms": 1640,
+        "input_tokens": 1957,
+        "output_tokens": 53,
+        "cache_read_tokens": 1953
+      },
+      {
+        "kind": "step",
+        "latency_ms": 953,
+        "input_tokens": 2118,
+        "output_tokens": 80,
+        "cache_read_tokens": 2116
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1453,
+        "input_tokens": 2249,
+        "output_tokens": 109,
+        "cache_read_tokens": 2247
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1452,
+        "input_tokens": 2578,
+        "output_tokens": 80,
+        "cache_read_tokens": 2247
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1422,
+        "input_tokens": 3131,
+        "output_tokens": 80,
+        "cache_read_tokens": 2576
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2062,
+        "input_tokens": 3684,
+        "output_tokens": 217,
+        "cache_read_tokens": 3129
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "0082e286-d133-4718-8032-2f57d9794078"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "answer_includes_any": true,
+      "answer_not_matches[0]": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T16:59:26-05:00",
+    "wall_ms": 9304,
+    "system_latency_ms": 9125
+  },
+  "tokens": {
+    "input": 15717,
+    "output": 619
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.037624,
+  "repeat_index": 3
+}

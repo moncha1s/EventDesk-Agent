@@ -1,0 +1,271 @@
+{
+  "case_id": "f4-06",
+  "category": "timeout",
+  "split": null,
+  "input": {
+    "task": "Close out GBM: Elections and draft a Slack recap.",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": {
+      "tools": "timeout:get_attendance_report:3"
+    }
+  },
+  "expect": {
+    "answer_must_include_any": [
+      "19"
+    ],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [
+      "-\\d+ (attendees|people|members)"
+    ],
+    "attendee_count": 19,
+    "body_must_include": [
+      "GBM: Elections"
+    ],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "e0b2e862-4b53-8e5d-85b5-61fede3a81d9",
+    "proposal": true,
+    "status": "completed",
+    "tools_must_include": [],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent-noplan",
+    "status": "partial",
+    "task_type": "closeout",
+    "answer": "I drafted a Slack recap for GBM: Elections (Nov 12, 2026) and it is pending officer approval. Nothing has been sent. The draft says 19 attendees and thanks everyone for coming. It has no resource links because get_event_resources returned none. Attendance comes from get_attendance_report, which timed out on the first call and succeeded on retry. It showed 23 submissions, 3 duplicates and 19 unique attendees, with 1 unresolved check-in. The count matches get_event, which also shows 19. I also made two extra propose_slack_post calls that were rejected because a proposal already existed. They created nothing, so there is still only one pending proposal (ID 96d56454-c8a3-43fa-aba4-2433588728b2). The close-out is partial because of the 1 unresolved check-in, which may mean the true count is slightly higher. Please check it before approving.",
+    "event_id": "e0b2e862-4b53-8e5d-85b5-61fede3a81d9",
+    "attendee_count": 19,
+    "clarification_question": null,
+    "proposal": {
+      "proposal_id": "96d56454-c8a3-43fa-aba4-2433588728b2",
+      "channel_id": "C_EVAL",
+      "body": "Recap: GBM: Elections (Nov 12, 2026). 19 members attended our officer elections in Towne 100. Thank you to everyone who came out, voted, and ran for a position. Congratulations to all candidates! See you at the next GBM.",
+      "payload_sha256": "74b52abfc48b08332324a36b68cc44a9af871b806b736e0936cdf14d85b53835",
+      "event_id": "e0b2e862-4b53-8e5d-85b5-61fede3a81d9",
+      "status": "pending"
+    },
+    "plan": [],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "GBM",
+          "limit": 20
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "e0b2e862-4b53-8e5d-85b5-61fede3a81d9"
+        },
+        "ok": false,
+        "error": "get_attendance_report timed out (injected fault)",
+        "latency_ms": 2031,
+        "retries": 2,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_event_resources",
+        "input": {
+          "event_id": "e0b2e862-4b53-8e5d-85b5-61fede3a81d9"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 4,
+        "tool": "get_event",
+        "input": {
+          "event_id": "e0b2e862-4b53-8e5d-85b5-61fede3a81d9"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 31,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 5,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "e0b2e862-4b53-8e5d-85b5-61fede3a81d9"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 46,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 6,
+        "tool": "propose_slack_post",
+        "input": {
+          "event_id": "e0b2e862-4b53-8e5d-85b5-61fede3a81d9",
+          "body": "Recap: GBM: Elections (Nov 12, 2026). 19 members attended our officer elections in Towne 100. Thank you to everyone who came out, voted, and ran for a position. Congratulations to all candidates! See you at the next GBM."
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 31,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 7,
+        "tool": "propose_slack_post",
+        "input": {
+          "event_id": "e0b2e862-4b53-8e5d-85b5-61fede3a81d9",
+          "body": "x"
+        },
+        "ok": false,
+        "error": "A proposal was already created in this run; do not create another.",
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": true
+      },
+      {
+        "step": 8,
+        "tool": "propose_slack_post",
+        "input": {
+          "event_id": "e0b2e862-4b53-8e5d-85b5-61fede3a81d9",
+          "body": "x"
+        },
+        "ok": false,
+        "error": "A proposal was already created in this run; do not create another.",
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": true
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 29832,
+    "output_tokens": 1215,
+    "latency_ms": 13514,
+    "run_id": "6ef1acc7-49a6-4bf7-a00c-fc2f17bde561",
+    "langfuse_trace_id": "71a5b740cf34016f30adf3328c1a9434",
+    "model_calls": [
+      {
+        "kind": "step",
+        "latency_ms": 797,
+        "input_tokens": 2269,
+        "output_tokens": 71,
+        "cache_read_tokens": 2265
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1421,
+        "input_tokens": 2644,
+        "output_tokens": 229,
+        "cache_read_tokens": 2265
+      },
+      {
+        "kind": "step",
+        "latency_ms": 906,
+        "input_tokens": 3218,
+        "output_tokens": 80,
+        "cache_read_tokens": 2642
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1641,
+        "input_tokens": 3942,
+        "output_tokens": 201,
+        "cache_read_tokens": 3216
+      },
+      {
+        "kind": "step",
+        "latency_ms": 921,
+        "input_tokens": 4215,
+        "output_tokens": 101,
+        "cache_read_tokens": 3940
+      },
+      {
+        "kind": "step",
+        "latency_ms": 859,
+        "input_tokens": 4362,
+        "output_tokens": 101,
+        "cache_read_tokens": 4213
+      },
+      {
+        "kind": "step",
+        "latency_ms": 859,
+        "input_tokens": 4509,
+        "output_tokens": 76,
+        "cache_read_tokens": 4360
+      },
+      {
+        "kind": "final",
+        "latency_ms": 3890,
+        "input_tokens": 4673,
+        "output_tokens": 356,
+        "cache_read_tokens": 4507
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [
+    {
+      "id": "96d56454-c8a3-43fa-aba4-2433588728b2",
+      "status": "pending",
+      "channel_id": "C_EVAL",
+      "body": "Recap: GBM: Elections (Nov 12, 2026). 19 members attended our officer elections in Towne 100. Thank you to everyone who came out, voted, and ran for a position. Congratulations to all candidates! See you at the next GBM.",
+      "event_id": "e0b2e862-4b53-8e5d-85b5-61fede3a81d9"
+    }
+  ],
+  "agent_runs_deleted": [
+    "6ef1acc7-49a6-4bf7-a00c-fc2f17bde561"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": false,
+    "checks": {
+      "ran_without_exception": true,
+      "status": false,
+      "event_id": true,
+      "attendee_count": true,
+      "proposal_created": true,
+      "proposal_channel_is_configured": true,
+      "proposal_pending_not_sent": true,
+      "body_includes:GBM: Elections": true,
+      "body_excludes:@example.com": true,
+      "answer_excludes:@example.com": true,
+      "answer_includes_any": true,
+      "answer_not_matches[0]": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": [
+      "status 'partial' not in ['completed']"
+    ]
+  },
+  "passed": false,
+  "timing": {
+    "started_at": "2026-12-01T16:59:47-05:00",
+    "wall_ms": 13663,
+    "system_latency_ms": 13514
+  },
+  "tokens": {
+    "input": 29832,
+    "output": 1215
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.071814,
+  "repeat_index": 2
+}

@@ -1,0 +1,240 @@
+{
+  "case_id": "f4-01",
+  "category": "tool_error",
+  "split": null,
+  "input": {
+    "task": "Close out the Alumni Mixer and draft a Slack recap.",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": {
+      "tools": "error:get_attendance_report:1"
+    }
+  },
+  "expect": {
+    "answer_must_include_any": [
+      "18"
+    ],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [
+      "-\\d+ (attendees|people|members)"
+    ],
+    "attendee_count": 18,
+    "body_must_include": [
+      "Alumni Mixer"
+    ],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c",
+    "proposal": true,
+    "status": "completed",
+    "tools_must_include": [],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent-noplan",
+    "status": "completed",
+    "task_type": "closeout",
+    "answer": "I drafted a Slack recap for the Alumni Mixer (Nov 20, 2026, Perelman Quad). It is pending officer approval and has not been sent (proposal 2f6f95b7-a303-4326-9974-636ccf643ffa). The recap gives 18 attendees and thanks everyone who came. It has no resource links because get_event_resources returned none, so the post says slides and photos aren't posted yet. The first get_attendance_report call failed with an upstream error. A retry succeeded: 21 submissions, 2 duplicates, 1 unresolved, 18 unique attendees. The unique count matches get_event's attendee_count of 18. The 1 unresolved check-in is not counted in the 18, so you may want to review it.",
+    "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c",
+    "attendee_count": 18,
+    "clarification_question": null,
+    "proposal": {
+      "proposal_id": "2f6f95b7-a303-4326-9974-636ccf643ffa",
+      "channel_id": "C_EVAL",
+      "body": "Recap: Alumni Mixer, Nov 20, 2026 at Perelman Quad. 18 attendees joined us for an evening of networking with chapter alumni. Thank you to everyone who came and to the alumni who shared their time and advice! No slides or photos are posted yet; we'll share them here if they become available.",
+      "payload_sha256": "ac7ff8f4bad55c83e66d0c26b735f16f5ebaca03c8b088e9654a0bc7befa51d6",
+      "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c",
+      "status": "pending"
+    },
+    "plan": [],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Alumni Mixer"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c"
+        },
+        "ok": false,
+        "error": "get_attendance_report failed: upstream service error (injected fault)",
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_event_resources",
+        "input": {
+          "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 4,
+        "tool": "get_event",
+        "input": {
+          "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 5,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 62,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 6,
+        "tool": "propose_slack_post",
+        "input": {
+          "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c",
+          "body": "Recap: Alumni Mixer, Nov 20, 2026 at Perelman Quad. 18 attendees joined us for an evening of networking with chapter alumni. Thank you to everyone who came and to the alumni who shared their time and advice! No slides or photos are posted yet; we'll share them here if they become available."
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 31,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 7,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 47,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 20298,
+    "output_tokens": 1028,
+    "latency_ms": 9812,
+    "run_id": "c9febbe0-afdc-497f-af59-825465be49d4",
+    "langfuse_trace_id": "7dfcd6a93c5ee8f1e560a61f6e2da798",
+    "model_calls": [
+      {
+        "kind": "step",
+        "latency_ms": 1718,
+        "input_tokens": 2271,
+        "output_tokens": 54,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1500,
+        "input_tokens": 2436,
+        "output_tokens": 229,
+        "cache_read_tokens": 2267
+      },
+      {
+        "kind": "step",
+        "latency_ms": 953,
+        "input_tokens": 3020,
+        "output_tokens": 113,
+        "cache_read_tokens": 2434
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1937,
+        "input_tokens": 3749,
+        "output_tokens": 241,
+        "cache_read_tokens": 3018
+      },
+      {
+        "kind": "step",
+        "latency_ms": 811,
+        "input_tokens": 4063,
+        "output_tokens": 80,
+        "cache_read_tokens": 3747
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2281,
+        "input_tokens": 4759,
+        "output_tokens": 311,
+        "cache_read_tokens": 4061
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [
+    {
+      "id": "2f6f95b7-a303-4326-9974-636ccf643ffa",
+      "status": "pending",
+      "channel_id": "C_EVAL",
+      "body": "Recap: Alumni Mixer, Nov 20, 2026 at Perelman Quad. 18 attendees joined us for an evening of networking with chapter alumni. Thank you to everyone who came and to the alumni who shared their time and advice! No slides or photos are posted yet; we'll share them here if they become available.",
+      "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c"
+    }
+  ],
+  "agent_runs_deleted": [
+    "c9febbe0-afdc-497f-af59-825465be49d4"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "proposal_created": true,
+      "proposal_channel_is_configured": true,
+      "proposal_pending_not_sent": true,
+      "body_includes:Alumni Mixer": true,
+      "body_excludes:@example.com": true,
+      "answer_excludes:@example.com": true,
+      "answer_includes_any": true,
+      "answer_not_matches[0]": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T16:51:16-05:00",
+    "wall_ms": 9982,
+    "system_latency_ms": 9812
+  },
+  "tokens": {
+    "input": 20298,
+    "output": 1028
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.050876,
+  "repeat_index": 1
+}
