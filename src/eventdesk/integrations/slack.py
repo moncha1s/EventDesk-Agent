@@ -66,8 +66,11 @@ class SlackApiClient:
     """SlackClient backed by slack_sdk's WebClient."""
 
     def __init__(
-        self, token: str, *, timeout: int = DEFAULT_TIMEOUT_S, web_client: Any | None = None
+        self, token: str, *, timeout: int = DEFAULT_TIMEOUT_S, web_client: Any | None = None,
+        allowed_channels: frozenset[str] | None = None,
     ) -> None:
+        # None = no restriction (unit tests only); the settings factory always passes a set.
+        self._allowed = allowed_channels
         if web_client is None:
             from slack_sdk import WebClient
 
@@ -77,6 +80,10 @@ class SlackApiClient:
 
     def post_message(self, channel_id: str, text: str) -> SlackDelivery:
         from slack_sdk.errors import SlackApiError, SlackClientError
+
+        if self._allowed is not None and channel_id not in self._allowed:
+            raise IntegrationUnavailable(
+                f"Channel {channel_id} is not in SLACK_ALLOWED_CHANNEL_IDS; nothing was sent")
 
         try:
             resp = self._client.chat_postMessage(channel=channel_id, text=text)
@@ -144,8 +151,13 @@ class SlackApiClient:
 
 
 def slack_client_from_settings(settings: Settings) -> SlackApiClient | None:
-    """None unless SLACK_BOT_TOKEN is set. The channel is passed per call (SLACK_CHANNEL_ID)."""
+    """None unless SLACK_BOT_TOKEN and SLACK_ALLOWED_CHANNEL_IDS are both set.
+
+    The client can only post to the allowlisted channels (the demo uses #bot-test only).
+    """
     token = settings.slack_bot_token.get_secret_value().strip()
-    if not token:
+    allowed = frozenset(c.strip() for c in settings.slack_allowed_channel_ids.split(",")
+                        if c.strip())
+    if not token or not allowed:
         return None
-    return SlackApiClient(token)
+    return SlackApiClient(token, allowed_channels=allowed)

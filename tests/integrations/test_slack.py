@@ -123,5 +123,31 @@ def test_real_webclient_has_no_retry_handlers_and_sends_once(monkeypatch):
 def test_factory_none_without_token():
     assert slack_client_from_settings(Settings(_env_file=None, slack_bot_token=SecretStr(""))) \
         is None
-    made = slack_client_from_settings(Settings(_env_file=None, slack_bot_token=SecretStr(TOKEN)))
+    made = slack_client_from_settings(Settings(_env_file=None, slack_bot_token=SecretStr(TOKEN),
+                                               slack_allowed_channel_ids="CBOTTEST"))
     assert isinstance(made, SlackApiClient)
+
+
+def test_allowlist_blocks_other_channels_without_calling_slack():
+    from unittest.mock import MagicMock
+
+    import pytest
+
+    from eventdesk.integrations.base import IntegrationUnavailable
+    from eventdesk.integrations.slack import SlackApiClient
+
+    web = MagicMock()
+    client = SlackApiClient("xoxb-test", web_client=web, allowed_channels=frozenset({"CBOTTEST"}))
+    with pytest.raises(IntegrationUnavailable, match="not in SLACK_ALLOWED_CHANNEL_IDS"):
+        client.post_message("CGENERAL", "hi")
+    web.chat_postMessage.assert_not_called()
+
+
+def test_factory_requires_allowlist():
+    from eventdesk.config import Settings
+    from eventdesk.integrations.slack import slack_client_from_settings
+
+    no_list = Settings(_env_file=None, slack_bot_token="xoxb-test")
+    assert slack_client_from_settings(no_list) is None
+    ok = Settings(_env_file=None, slack_bot_token="xoxb-test", slack_allowed_channel_ids="CBOT")
+    assert slack_client_from_settings(ok) is not None

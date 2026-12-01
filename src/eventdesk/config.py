@@ -38,6 +38,9 @@ class Settings(BaseSettings):
     slack_bot_token: SecretStr = SecretStr("")
     slack_channel_id: str = ""
     slack_test_channel_id: str = ""
+    # Hard allowlist (comma-separated channel IDs). The Slack client refuses any other channel,
+    # and is not created at all when this is empty. For the demo: only #bot-test.
+    slack_allowed_channel_ids: str = ""
 
     # Observability
     langfuse_public_key: str = ""
