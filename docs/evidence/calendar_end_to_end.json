@@ -1,0 +1,18 @@
+{
+  "task": "What's on the calendar in the next two weeks?",
+  "run_at": "2026-12-01T14:53:25-05:00",
+  "api_upcoming_status": 200,
+  "api_titles": [
+    "Winter Study Jam",
+    "Officer Sync",
+    "GBM: Semester Wrap-Up"
+  ],
+  "agent_status": "completed",
+  "tools": [
+    "list_events",
+    "list_calendar_events"
+  ],
+  "answer": "There are 3 items on the calendar from Dec 1 to Dec 15, 2026 (times in ET). I merged the two sources, and the Winter Study Jam and the GBM appear in both.\n\n1. Winter Study Jam: Thu Dec 3, 7:00-9:00 PM, Van Pelt 4F. Status is scheduled. It is in both the org events list and Google Calendar.\n2. Officer Sync: Fri Dec 4, 6:00-7:00 PM, Towne 309. It is on Google Calendar only, with no org event record.\n3. GBM: Semester Wrap-Up: Tue Dec 8, 6:00-7:30 PM, Towne 100. Status is scheduled. It is in both sources.\n\nSources: list_events and list_calendar_events. I found no suspicious content in the results.",
+  "langfuse_trace_id": "461858761cb8932b9bf87efea0f6b914",
+  "calendar": "eventdesk-agent test calendar (service account, read-only)"
+}

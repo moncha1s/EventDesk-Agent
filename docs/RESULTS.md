@@ -38,7 +38,9 @@ flowchart LR
 - **Real runtime data sources:**
   - **Supabase Postgres:** every tool reads from it.
   - **Slack Web API:** approved recaps are posted to the allowlisted **#bot-test** channel only. Verified end to end on 2026-12-01: agent close-out → officer approval (hash-checked) → message delivered. Evidence: `docs/evidence/slack_end_to_end.json`.
-  - **Google Calendar API:** client implemented. Not connected, because the university Google organization blocks service-account keys. The eval uses a labelled synthetic calendar fixture instead.
+  - **Google Calendar API:** connected 2026-12-01 through a read-only service account on a dedicated test calendar, using a personal Google Cloud project because the university organization blocks service-account keys.
+    - Verified through the API (`GET /api/calendar/upcoming`) and a live agent schedule query that merged calendar events with club event records. Evidence: `docs/evidence/calendar_end_to_end.json`.
+    - The frozen eval still uses the labelled synthetic calendar fixture, which keeps the eval reproducible.
 - **Synthetic data:** the seeded club data and the eval calendar fixture are synthetic and labelled as such.
 - **Stop conditions:** 8 tool steps, 12 model calls, or 60 s wall time, ending in an explicit `partial` status.
 - **Tool failures:** handled by typed `ToolError`s, retries with backoff for read-only tools only, and replanning.
