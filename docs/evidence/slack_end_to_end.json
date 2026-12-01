@@ -1,0 +1,19 @@
+{
+  "task": "Close out the Resume Workshop and draft a Slack recap with its resources.",
+  "now": "2026-11-21T12:00:00-05:00",
+  "agent_status": "completed",
+  "attendee_count": 24,
+  "langfuse_trace_id": "93b548e87f7803b6e986df92d5f364f3",
+  "run_id": "74f6997c-772f-41bc-8997-1dc155661d44",
+  "proposal_body": "Recap: Resume Workshop (Sept 10, 2026, Levine 307). 24 people attended. Thank you all for coming and for the great peer feedback! Slides: https://example.com/slides/2 | Feedback form: https://example.com/feedback/2 - please share your thoughts.",
+  "approve_http_status": 200,
+  "proposal_status_after": "sent",
+  "delivery": {
+    "status": "sent",
+    "provider_ref": "1796153780.961559",
+    "error": null
+  },
+  "channel": "#bot-test (allowlisted, only channel)",
+  "approved_by": "officer1@example.com (seeded officer; dependency override in script)",
+  "run_at": "2026-12-01T14:36:24-05:00"
+}
