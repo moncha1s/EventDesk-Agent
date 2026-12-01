@@ -88,7 +88,7 @@ def test_public_info_has_no_attendee_data(make_event):
                            "location": "", "window": "open"}
 
 
-def test_unknown_token_is_404():
+def test_unknown_token_is_404(live_db):  # needs the DB; skips when it is down
     assert TestClient(app).get("/api/checkin/no-such-token").status_code == 404
 
 

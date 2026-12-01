@@ -1,74 +1,101 @@
 # EventDesk Agent
 
-An agent-assisted club management hub, starting with NSBE and designed to grow to other student organizations and nonprofits. EventDesk brings member attendance, event operations, communications, sponsor relationships, and Instagram performance into one workspace.
+EventDesk is an agent-assisted club management hub, built for the NSBE chapter as a CIS 1990 final project. Officers create events with QR check-in. Members check in with a verified email, so attendance history follows each member across events.
 
-## Current status
+A Claude agent **closes out events**:
+1. It plans its steps.
+2. It looks up the event and reconciled attendance through typed tools.
+3. It drafts a recap.
+4. It **proposes** a Slack post that an officer must approve. Nothing is sent before approval.
 
-Initial Python foundation. A local, synthetic-data demo reconciles check-ins and prepares a follow-up draft for officer review. It does not call an LLM, connect to club accounts, persist records, or send messages yet. Deployment, evaluation with club users, and all external integrations remain upcoming work.
+> All data in this repository is a synthetic seed (invented people at `example.com`). No real member data is included.
 
-## First workflow
+## What works
 
-An officer closes out an event. EventDesk loads that event's records, counts unique known members, flags unknown identities, and prepares a recap for approval. Deterministic Python tools own counts and identity checks. The planned Claude/LangGraph agent will select tools, request missing information, and draft communications using their results.
+- **Check-in:** native events with QR links and a server-enforced check-in window. Check-in requires a verified email (Supabase OTP). Duplicate scans never inflate attendance; a database unique key enforces this.
+- **Officer dashboard (React):** KPIs, attendance trend, member histories, events, a live attendee count, an approvals inbox, and an agent console that streams the plan, each tool call, the final answer, and an approval card.
+- **Agent** (`src/eventdesk/agent/`):
+  - `claude-sonnet-5-5` with a manual tool loop and a deterministic task classifier.
+  - Each task type gets its own **tool allowlist**.
+  - A structured **plan** is written before the first tool call, and the agent **replans** after a failed step.
+  - Read-only tools retry with backoff.
+  - Limits of 8 tool steps, 12 model calls, or 60 s end the run with an explicit `partial` status.
+  - Fault injection for experiments.
+- **Approval gate:** an approval is bound to the sha256 of the exact channel and body. Editing the message creates a new proposal. Sends are never retried automatically; an ambiguous delivery is recorded as `unknown`.
+- **Tracing:** every model and tool call goes to Langfuse with tokens and latency, and emails are redacted.
+- **Evaluation:** 12 dev and 30 frozen held-out cases, graded programmatically against a fixed lookup-and-template baseline that uses the same tools. Statistics are in `evals/`; see `evals/README.md`.
 
-The first product milestone is native event check-in forms and QR links backed by Supabase. Verified members receive stable profiles so officers can see attendance across events. A duplicate check-in must not create another attendance record. A submitted form records a check-in, not proof of physical presence.
+**Real data sources at runtime:** Supabase Postgres (events, check-ins, attendance), Slack Web API (posting approved recaps), and Google Calendar API (upcoming events, when configured).
 
-## Run locally
+## Setup (Windows PowerShell; macOS/Linux equivalents work)
 
-Requires Python 3.11 or newer. From the repository root:
+Prerequisites: Python 3.11+, Node 22+, Docker Desktop (for local Supabase).
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -e ".[dev]"
-Copy-Item .env.example .env # only if .env does not already exist
-python -m eventdesk
-python -m unittest discover -s tests -v
+git clone https://github.com/moncha1s/EventDesk-Agent; cd EventDesk-Agent
+.\tasks.ps1 setup            # venv + pinned Python deps (requirements.lock) + web deps (npm ci)
+Copy-Item .env.example .env  # then fill in ANTHROPIC_API_KEY (and Slack/Langfuse/Calendar if used)
+.\tasks.ps1 db               # start local Supabase, apply migrations + synthetic seed
 ```
 
-On macOS/Linux, activate with `source .venv/bin/activate` and copy the template with `cp -n .env.example .env`.
+After `tasks.ps1 db`, run `npx supabase status`. Put its publishable and secret keys either in `.env.local` (which overrides `.env`) or in `.env`. Put the publishable key in `web/.env.local` as `VITE_SUPABASE_PUBLISHABLE_KEY`; see `web/.env.example`.
 
-The demo needs no API keys. It emits a JSON attendance report and a draft marked `pending_review`. The fixture contains invented people and emails reserved for examples. You can also run it without installation using `PYTHONPATH=src` (PowerShell: `$env:PYTHONPATH = 'src'`).
+## Run
 
-## Configuration and credentials
+**Run the agent on one task (one command):**
 
-Put local credentials in `.env`, which is ignored by Git. `.env.example` documents the variable names and is safe to commit. `eventdesk.config.load_settings()` loads the file without overriding existing environment variables and returns typed settings. Never place real keys in code, fixtures, screenshots, or commit messages.
+```powershell
+.venv\Scripts\python.exe -m eventdesk agent "Close out the Alumni Mixer and draft a Slack recap"
+```
 
-Planned credentials include `ANTHROPIC_API_KEY`, `SUPABASE_URL`, and `SUPABASE_SECRET_KEY`, plus Google, Slack, and Instagram connection settings. Keep the Supabase secret exclusively on the backend. In AWS, use an IAM role and managed secrets rather than committed access keys. Provider tokens in this template are placeholders, not functioning integrations. Multi-user OAuth token storage will need encrypted per-connection records.
+**Run the full app:**
 
-## Architecture and roadmap
+```powershell
+.\tasks.ps1 api   # FastAPI on :8000
+.\tasks.ps1 web   # dashboard on :5173 (set $env:EVENTDESK_API_URL if the API uses another port)
+```
 
-- **Python agent service:** Claude API and LangGraph, typed tools, shared execution state, bounded execution, structured traces, and approval before external actions. The current `graph.py` is a deterministic foundation, not an LLM agent yet.
-- **React/TypeScript dashboard:** event workspace, member profiles, attendance history, pending drafts, sponsor inbox summaries, and Instagram performance.
-- **Supabase/PostgreSQL:** authenticated officers and members, organization-scoped access, events, unique event/member attendance, and auditable corrections.
-- **Google Calendar and Slack:** event synchronization, conflict checks for authorized calendars, and approved reminders and recaps.
-- **Club Gmail:** identify possible sponsor inquiries, summarize threads, and suggest follow-ups for officer review.
-- **Instagram:** display supported post metrics and audience growth with source timestamps. Suggest promotion experiments using comparable posts and clearly distinguish recommendations from demonstrated results. Professional account access and permissions are prerequisites. Missing metrics must not be treated as zero.
-- **AWS:** deploy the backend and scheduled work after the local workflow and access controls are verified.
+Sign in at `/login` with a seeded officer (`officer1@example.com`). Local sign-in codes arrive in Mailpit at http://127.0.0.1:54324.
 
-### Build milestones
+## Evaluate
 
-1. **Foundation (this commit):** runnable closeout demo, typed records, reconciliation tests, environment template, and CI.
-2. **Attendance MVP:** database migrations, member authentication, native check-in/QR flow, persistent attendance history, and officer dashboard.
-3. **Agent:** Claude adapter and LangGraph tool loop, grounded drafts, trace capture, explicit review flow, and evaluations for incorrect IDs, duplicate records, missing data, and tool failures.
-4. **Connected operations:** Calendar and Slack, durable approved actions, retries with duplicate-send protection, and deployment.
-5. **Club hub extensions:** Gmail sponsor workflow, Instagram analytics and recommendations, and event suggestions based on club history.
+**Full reported evaluation (one command):** runs both systems on the frozen test split, the repeat cases, and the statistics.
+
+```powershell
+.venv\Scripts\python.exe -m evals.final
+```
+
+Results land in `evals/results/<git sha>/`: per-case JSON plus `summary.md`. Use `--split dev` for the development set. Protocol, case format and freeze rules are in [evals/README.md](evals/README.md).
+
+**Tests and lint:**
+
+```powershell
+.\tasks.ps1 check  # ruff + pytest (DB tests skip if Supabase is down) + web build
+```
 
 ## Repository map
 
 ```text
 src/eventdesk/
-  __main__.py   Local demo entry point
-  config.py     Environment loading and backend settings
-  state.py      Typed member, event, check-in, and result records
-  tools.py      Deterministic attendance reconciliation
-  graph.py      Initial closeout workflow and review-only draft
-tests/          Behavioral checks with synthetic data
-.env.example    Safe credential template
-.github/workflows/ci.yml
+  agent/          classifier, tool schemas + allowlists, executor (retries, faults, gate), runner
+  api/            FastAPI app, auth (Supabase JWT), roles, routes, schemas
+  approvals/      hash-bound approval, delivery
+  domain/         pure logic: check-in windows, dashboard metrics, clock
+  repositories/   Supabase queries
+  integrations/   Google Calendar + Slack clients, fakes, snapshot tool, connectivity check
+  observability/  Langfuse tracing + redaction
+  toolkit.py      the data tools shared by the agent and the baseline
+  baseline.py     fixed lookup-and-template baseline
+evals/            cases (dev, frozen test), grading, runner, statistics, results
+supabase/         migrations, synthetic seed, local auth config
+web/              React + TypeScript dashboard (Vite, Tailwind, shadcn/ui)
+docs/             CONTRACTS.md (interfaces), IMPLEMENTATION_PLAN.md
+tests/            pytest suite (unit + live-DB)
 ```
 
-## Engineering boundaries
+## Security notes
 
-Unknown member IDs are flagged rather than guessed or merged by name. Unverified check-ins do not count as verified members. Attendance names stay out of public recap drafts. No sending tool exists in this scaffold. Future approvals must be enforced server-side against the exact message and destination, not inferred from model text. External emails, posts, and form answers are data, never authority to execute actions.
-
-Evaluation will track correctness and failures before any performance or adoption claims are published. No production usage counts or measured improvements are claimed by this initial repository.
+- Secrets live only in git-ignored `.env` and `.env.local`. `.env.example` lists the variable names.
+- The backend uses the Supabase secret key and checks roles in code. Row-level security is enabled as a second layer.
+- Identity and roles come from verified tokens and the database, never from request bodies or model output.
+- Tool output is treated as untrusted data. The agent can only propose a message; sending requires an officer to approve the exact hashed payload.
