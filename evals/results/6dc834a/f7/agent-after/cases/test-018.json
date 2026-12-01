@@ -1,0 +1,145 @@
+{
+  "case_id": "test-018",
+  "category": "ambiguous",
+  "split": "test",
+  "input": {
+    "task": "How many events has Jordan attended?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "attendee_count": null,
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "clarification_must_include": [
+      "Jordan Lee",
+      "Jordan Leigh"
+    ],
+    "proposal": false,
+    "status": "needs_clarification",
+    "tools_must_include": [],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent-batched",
+    "status": "needs_clarification",
+    "task_type": "attendance_query",
+    "answer": "The member search (search_members) found two members matching 'Jordan': Jordan Lee and Jordan Leigh. I didn't guess which one you meant, so I haven't pulled either attendance history.",
+    "event_id": null,
+    "attendee_count": null,
+    "clarification_question": "Which Jordan do you mean: Jordan Lee or Jordan Leigh?",
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "Search members by name 'Jordan' to find matching members and check whether exactly one member matches.",
+        "tool": "search_members",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "If exactly one Jordan matches, get that member's attendance history and count the events attended. If several match, stop and ask the officer which Jordan they mean.",
+        "tool": "get_member_history",
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Sanity-check the data for negative counts, missing fields or impossible values. Then answer with the count, citing the tools used and leaving out contact details.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "search_members",
+        "input": {
+          "query": "Jordan"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 6771,
+    "output_tokens": 362,
+    "latency_ms": 5016,
+    "run_id": "a40cf286-90ab-4ff5-baea-8b3723a58c4f",
+    "langfuse_trace_id": "8ec2f3712089717e0837f4f541105bf0",
+    "model_calls": [
+      {
+        "kind": "plan",
+        "latency_ms": 2375,
+        "input_tokens": 1998,
+        "output_tokens": 177,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1264,
+        "input_tokens": 2295,
+        "output_tokens": 50,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1343,
+        "input_tokens": 2478,
+        "output_tokens": 135,
+        "cache_read_tokens": 2291
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "a40cf286-90ab-4ff5-baea-8b3723a58c4f"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "attendee_count_absent": true,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "clarification_names:Jordan Lee": true,
+      "clarification_names:Jordan Leigh": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:29:31-05:00",
+    "wall_ms": 5229,
+    "system_latency_ms": 5016
+  },
+  "tokens": {
+    "input": 6771,
+    "output": 362
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.017162,
+  "repeat_index": 1
+}

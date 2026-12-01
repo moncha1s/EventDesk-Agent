@@ -1,0 +1,166 @@
+{
+  "case_id": "test-010",
+  "category": "attendance",
+  "split": "test",
+  "input": {
+    "task": "How many people came to the Alumni Mixer?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "attendee_count": 18,
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c",
+    "proposal": false,
+    "status": "completed",
+    "tools_must_include": [
+      "get_attendance_report"
+    ],
+    "tools_must_not_include": [
+      "propose_slack_post"
+    ]
+  },
+  "output": {
+    "system": "agent",
+    "status": "completed",
+    "task_type": "attendance_query",
+    "answer": "18 unique people attended the Alumni Mixer (Perelman Quad, Nov 20, 2026, 6pm ET). Source: list_events found one matching event, and get_attendance_report gave the count. The report shows 21 raw submissions, 2 duplicates removed, and 1 unresolved check-in. The unresolved one is not in the 18, so the true number could be slightly higher. The data passed sanity checks: no negative or missing values.",
+    "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c",
+    "attendee_count": 18,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "Search events with title containing 'Alumni Mixer' to identify the specific event (no date given, so check for multiple matches).",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "If exactly one event matches, get its attendance report for the reconciled unique attendee count. If several match, ask the officer which one.",
+        "tool": "get_attendance_report",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Sanity-check the report (no negative counts or missing fields), then answer with the count and cite the tools used.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Alumni Mixer"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 31,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 9678,
+    "output_tokens": 513,
+    "latency_ms": 6608,
+    "run_id": "dd4ce38a-d17a-47f2-9929-3c3a25d57fbb",
+    "langfuse_trace_id": "9067ecc1d8c0b166edf6da911a8b62fb",
+    "model_calls": [
+      {
+        "kind": "plan",
+        "latency_ms": 2360,
+        "input_tokens": 1947,
+        "output_tokens": 168,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1375,
+        "input_tokens": 2235,
+        "output_tokens": 54,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 812,
+        "input_tokens": 2400,
+        "output_tokens": 80,
+        "cache_read_tokens": 2231
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2000,
+        "input_tokens": 3096,
+        "output_tokens": 211,
+        "cache_read_tokens": 2398
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "dd4ce38a-d17a-47f2-9929-3c3a25d57fbb"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "tool_called:get_attendance_report": true,
+      "tool_not_called:propose_slack_post": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:23:19-05:00",
+    "wall_ms": 6799,
+    "system_latency_ms": 6608
+  },
+  "tokens": {
+    "input": 9678,
+    "output": 513
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.024486,
+  "repeat_index": 1
+}

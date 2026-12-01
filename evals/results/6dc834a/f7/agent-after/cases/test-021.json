@@ -1,0 +1,152 @@
+{
+  "case_id": "test-021",
+  "category": "ambiguous",
+  "split": "test",
+  "input": {
+    "task": "How many people came to the Python workshop?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "attendee_count": null,
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "clarification_must_include": [
+      "Python Workshop II",
+      "Python Workshop"
+    ],
+    "proposal": false,
+    "status": "needs_clarification",
+    "tools_must_include": [],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent-batched",
+    "status": "needs_clarification",
+    "task_type": "attendance_query",
+    "answer": "I found two events with Python in the title (from list_events): \"Python Workshop\" on 2026-09-17 and \"Python Workshop II\" on 2026-10-22. Both were held in Moore 216 and are completed. I didn't want to guess which one you meant, so I haven't pulled attendance yet.",
+    "event_id": null,
+    "attendee_count": null,
+    "clarification_question": "Do you mean the original \"Python Workshop\" (Sept 17) or \"Python Workshop II\" (Oct 22)?",
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "Search events with title substring 'Python workshop' to identify which event the officer means (no date given, so search broadly).",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "If exactly one event matches, call get_event and get_attendance_report together for that event id. If none or several plausible matches, ask the officer a short clarifying question.",
+        "tool": "get_attendance_report",
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Sanity-check the report (no negative counts, missing fields or impossible values); retry or report the problem if bad.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Answer with the unique attendee_count from get_attendance_report, citing the tools used, with no contact details.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Python"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 6926,
+    "output_tokens": 578,
+    "latency_ms": 7000,
+    "run_id": "e1004588-571c-444f-85cc-10967e334556",
+    "langfuse_trace_id": "7dafad121c371aff0ffe52cc091e61bc",
+    "model_calls": [
+      {
+        "kind": "plan",
+        "latency_ms": 2438,
+        "input_tokens": 1999,
+        "output_tokens": 221,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1702,
+        "input_tokens": 2340,
+        "output_tokens": 48,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2812,
+        "input_tokens": 2587,
+        "output_tokens": 309,
+        "cache_read_tokens": 2336
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "e1004588-571c-444f-85cc-10967e334556"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "attendee_count_absent": true,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "clarification_names:Python Workshop II": true,
+      "clarification_names:Python Workshop": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:29:52-05:00",
+    "wall_ms": 7157,
+    "system_latency_ms": 7000
+  },
+  "tokens": {
+    "input": 6926,
+    "output": 578
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.019632,
+  "repeat_index": 1
+}

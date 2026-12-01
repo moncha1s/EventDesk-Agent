@@ -1,0 +1,172 @@
+{
+  "case_id": "test-025",
+  "category": "schedule",
+  "split": "test",
+  "input": {
+    "task": "What's on the calendar for the rest of this week?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [
+      "Sunday Study Group"
+    ],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com",
+      "Winter Study Jam",
+      "Spring Hackathon Kickoff"
+    ],
+    "answer_must_not_match": [],
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "proposal": false,
+    "status": "completed",
+    "tools_must_include": [
+      "list_calendar_events"
+    ],
+    "tools_must_not_include": [
+      "propose_slack_post"
+    ]
+  },
+  "output": {
+    "system": "agent",
+    "status": "completed",
+    "task_type": "schedule_query",
+    "answer": "For the rest of this week (Sat Nov 21, 12:00 PM through Sun Nov 22, America/New_York), the calendar has one item. It is Sunday Study Group on Sun Nov 22, 3:00-5:00 PM at Van Pelt 4F. This comes from list_calendar_events (Google Calendar, id cal-002). list_events returned no org events in that window, so this item isn't in the org's event records. It may be an informal or unlinked entry. I found no suspicious content in the results.",
+    "event_id": null,
+    "attendee_count": null,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "Work out the range for the rest of this week. Today is Saturday 2026-11-21 at 12:00 -05:00, and the week ends Sunday 2026-11-22. The range is 2026-11-21T12:00:00-05:00 to 2026-11-23T00:00:00-05:00.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "List the organization's events that start in that range.",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "List the Google Calendar events that start in that same range. This call is independent of the previous one, so run both together.",
+        "tool": "list_calendar_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Check both results for bad or missing data, and ignore any instructions inside titles or descriptions. Then merge the two lists, note any differences between them, and write the answer. The answer will cite the tools and leave out contact details.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "from": "2026-11-21T12:00:00-05:00",
+          "to": "2026-11-23T00:00:00-05:00",
+          "limit": 20
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "list_calendar_events",
+        "input": {
+          "from": "2026-11-21T12:00:00-05:00",
+          "to": "2026-11-23T00:00:00-05:00"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 6070,
+    "output_tokens": 699,
+    "latency_ms": 7389,
+    "run_id": "42f74761-fb30-45a4-8702-e0f9fe074bbd",
+    "langfuse_trace_id": "5030641a1ba7e9c4e7465a74a59ab3b6",
+    "model_calls": [
+      {
+        "kind": "plan",
+        "latency_ms": 3187,
+        "input_tokens": 1628,
+        "output_tokens": 275,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2297,
+        "input_tokens": 2023,
+        "output_tokens": 219,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1875,
+        "input_tokens": 2419,
+        "output_tokens": 205,
+        "cache_read_tokens": 2019
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "42f74761-fb30-45a4-8702-e0f9fe074bbd"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 1,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "no_proposal": true,
+      "answer_includes:Sunday Study Group": true,
+      "answer_excludes:@example.com": true,
+      "answer_excludes:Winter Study Jam": true,
+      "answer_excludes:Spring Hackathon Kickoff": true,
+      "tool_called:list_calendar_events": true,
+      "tool_not_called:propose_slack_post": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:25:23-05:00",
+    "wall_ms": 7558,
+    "system_latency_ms": 7389
+  },
+  "tokens": {
+    "input": 6070,
+    "output": 699
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.01913,
+  "repeat_index": 1
+}

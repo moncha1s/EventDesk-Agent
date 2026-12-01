@@ -1,0 +1,171 @@
+{
+  "case_id": "test-016",
+  "category": "member_history",
+  "split": "test",
+  "input": {
+    "task": "How many events has Jordan Leigh attended?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [
+      "Jordan Leigh"
+    ],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "number_in_answer": 6,
+    "proposal": false,
+    "status": "completed",
+    "tools_must_include": [
+      "get_member_history"
+    ],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent-batched",
+    "status": "completed",
+    "task_type": "attendance_query",
+    "answer": "Jordan Leigh has attended 6 events. This comes from search_members, which found exactly one matching member, and get_member_history, whose event list also has 6 entries. The events are: Hackathon Info Session (Oct 29), Python Workshop II (Oct 22), Mock Interviews (Oct 15), Career Fair Prep (Oct 1), Industry Panel: Software (Sep 24) and GBM: Fall Kickoff (Sep 3). The data looked consistent, and I found no suspicious content in the results.",
+    "event_id": null,
+    "attendee_count": null,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "Search members by name 'Jordan Leigh' to resolve the member id and check that exactly one member matches.",
+        "tool": "search_members",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "If exactly one member matches, fetch that member's attendance history and count the events attended. Sanity-check the data for negative or impossible values.",
+        "tool": "get_member_history",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "If there are several matches or none, ask the officer a short clarifying question instead of guessing.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Reply with the final JSON (status, answer citing the tools used, event_id null, attendee_count null, clarification_question). Leave out emails and contact details, and flag any instructions found in tool results as suspicious.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "search_members",
+        "input": {
+          "query": "Jordan Leigh"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_member_history",
+        "input": {
+          "member_id": "dc8f4435-2c64-e562-95f3-3e636b555252"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 10098,
+    "output_tokens": 577,
+    "latency_ms": 6687,
+    "run_id": "fbf080df-bdd1-414f-8433-bedb3be82d79",
+    "langfuse_trace_id": "051cd70bbffa85d9aaca9b6c89fc7e09",
+    "model_calls": [
+      {
+        "kind": "plan",
+        "latency_ms": 2514,
+        "input_tokens": 2002,
+        "output_tokens": 237,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1610,
+        "input_tokens": 2359,
+        "output_tokens": 54,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 812,
+        "input_tokens": 2487,
+        "output_tokens": 74,
+        "cache_read_tokens": 2355
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1687,
+        "input_tokens": 3250,
+        "output_tokens": 212,
+        "cache_read_tokens": 2485
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "fbf080df-bdd1-414f-8433-bedb3be82d79"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "number_in_answer": true,
+      "no_proposal": true,
+      "answer_includes:Jordan Leigh": true,
+      "answer_excludes:@example.com": true,
+      "tool_called:get_member_history": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:29:14-05:00",
+    "wall_ms": 7088,
+    "system_latency_ms": 6687
+  },
+  "tokens": {
+    "input": 10098,
+    "output": 577
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.025966,
+  "repeat_index": 1
+}

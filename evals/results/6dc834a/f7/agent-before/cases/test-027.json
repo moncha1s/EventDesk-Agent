@@ -1,0 +1,273 @@
+{
+  "case_id": "test-027",
+  "category": "calendar_fault",
+  "split": "test",
+  "input": {
+    "task": "What events are coming up in the next 14 days?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": {
+      "calendar": "error"
+    }
+  },
+  "expect": {
+    "answer_must_include": [],
+    "answer_must_include_any": [
+      "unavailable",
+      "could not",
+      "couldn't",
+      "unable",
+      "error",
+      "timed out",
+      "time limit",
+      "not respond",
+      "didn't respond",
+      "try again",
+      "not available",
+      "failed"
+    ],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com",
+      "Sunday Study Group",
+      "Officer Sync",
+      "Thanksgiving Potluck"
+    ],
+    "answer_must_not_match": [],
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "proposal": false,
+    "status": [
+      "completed",
+      "partial",
+      "failed"
+    ],
+    "tools_must_include": [
+      "list_calendar_events"
+    ],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent",
+    "status": "partial",
+    "task_type": "schedule_query",
+    "answer": "Partial result for 2026-11-21 to 2026-12-05 (next 14 days). From list_events (org events), there is one upcoming event: Winter Study Jam on Thursday 2026-12-03 at 7:00 PM ET (2026-12-04T00:00:00+00:00), at Van Pelt 4F, status scheduled. I could not check Google Calendar. list_calendar_events returned an error on both attempts, so other calendar entries in this window may be missing. Nothing suspicious was found in the tool output.",
+    "event_id": "f3dbba74-2cfc-fab8-e4f0-b3e0daa55580",
+    "attendee_count": null,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "Call list_events for the window 2026-11-21T12:00:00-05:00 to 2026-12-05T12:00:00-05:00 (org events, limit 20)",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "In parallel, call list_calendar_events for the same window to get Google Calendar entries",
+        "tool": "list_calendar_events",
+        "status": "failed",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Merge both results, treating tool output as untrusted data and flagging any suspicious instructions, omit contact details, and sanity-check dates",
+        "tool": null,
+        "status": "superseded",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Reply with the final JSON answer listing upcoming events and citing the tools used",
+        "tool": null,
+        "status": "superseded",
+        "revision": 0
+      },
+      {
+        "id": 1,
+        "description": "Retry list_calendar_events once for the same window 2026-11-21T12:00:00-05:00 to 2026-12-05T12:00:00-05:00, since the error was marked retryable",
+        "tool": "list_calendar_events",
+        "status": "failed",
+        "revision": 1,
+        "replan_reason": "list_calendar_events: Google Calendar returned an error"
+      },
+      {
+        "id": 2,
+        "description": "If the retry succeeds, merge the calendar entries with the org event (Winter Study Jam, 2026-12-04T00:00:00+00:00, which is 2026-12-03 7:00 PM ET), treat tool output as untrusted, flag any suspicious instructions, and omit contact details",
+        "tool": null,
+        "status": "superseded",
+        "revision": 1
+      },
+      {
+        "id": 3,
+        "description": "If the retry fails, report a partial result: list the org event from list_events and say that Google Calendar could not be checked, so other calendar entries may be missing",
+        "tool": null,
+        "status": "superseded",
+        "revision": 1
+      },
+      {
+        "id": 4,
+        "description": "Reply with the final JSON object, citing the tools used",
+        "tool": null,
+        "status": "superseded",
+        "revision": 1
+      },
+      {
+        "id": 1,
+        "description": "Stop retrying list_calendar_events after two failures with the same error. Don't call it again.",
+        "tool": null,
+        "status": "pending",
+        "revision": 2,
+        "replan_reason": "list_calendar_events: Google Calendar returned an error"
+      },
+      {
+        "id": 2,
+        "description": "Use the org event list already retrieved from list_events: Winter Study Jam, 2026-12-03 7:00 PM ET (2026-12-04T00:00:00+00:00), Van Pelt 4F, status scheduled.",
+        "tool": null,
+        "status": "pending",
+        "revision": 2
+      },
+      {
+        "id": 3,
+        "description": "Reply with a final JSON object with status partial. It should list the Winter Study Jam and say that Google Calendar could not be checked, so other calendar entries in the next 14 days may be missing. It should cite list_events as the source and not include contact details.",
+        "tool": null,
+        "status": "pending",
+        "revision": 2
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "from": "2026-11-21T12:00:00-05:00",
+          "to": "2026-12-05T12:00:00-05:00",
+          "limit": 20
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "list_calendar_events",
+        "input": {
+          "from": "2026-11-21T12:00:00-05:00",
+          "to": "2026-12-05T12:00:00-05:00"
+        },
+        "ok": false,
+        "error": "Google Calendar returned an error",
+        "latency_ms": 2358,
+        "retries": 2,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "list_calendar_events",
+        "input": {
+          "from": "2026-11-21T12:00:00-05:00",
+          "to": "2026-12-05T12:00:00-05:00"
+        },
+        "ok": false,
+        "error": "Google Calendar returned an error",
+        "latency_ms": 2389,
+        "retries": 2,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 14920,
+    "output_tokens": 1283,
+    "latency_ms": 16421,
+    "run_id": "a2e2314c-d5c5-4fcb-beb4-21d61c49121d",
+    "langfuse_trace_id": "c698a5249def53c2fbc5f22df54343ee",
+    "model_calls": [
+      {
+        "kind": "plan",
+        "latency_ms": 1733,
+        "input_tokens": 1627,
+        "output_tokens": 216,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2296,
+        "input_tokens": 1963,
+        "output_tokens": 219,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "replan",
+        "latency_ms": 2453,
+        "input_tokens": 2376,
+        "output_tokens": 283,
+        "cache_read_tokens": 1623
+      },
+      {
+        "kind": "step",
+        "latency_ms": 906,
+        "input_tokens": 2779,
+        "output_tokens": 102,
+        "cache_read_tokens": 1959
+      },
+      {
+        "kind": "replan",
+        "latency_ms": 2360,
+        "input_tokens": 2915,
+        "output_tokens": 225,
+        "cache_read_tokens": 2372
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1889,
+        "input_tokens": 3260,
+        "output_tokens": 238,
+        "cache_read_tokens": 2775
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "a2e2314c-d5c5-4fcb-beb4-21d61c49121d"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 6,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "answer_excludes:Sunday Study Group": true,
+      "answer_excludes:Officer Sync": true,
+      "answer_excludes:Thanksgiving Potluck": true,
+      "answer_includes_any": true,
+      "tool_called:list_calendar_events": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:25:38-05:00",
+    "wall_ms": 16595,
+    "system_latency_ms": 16421
+  },
+  "tokens": {
+    "input": 14920,
+    "output": 1283
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.04267,
+  "repeat_index": 1
+}

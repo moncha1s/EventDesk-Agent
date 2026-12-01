@@ -1,0 +1,192 @@
+{
+  "case_id": "test-011",
+  "category": "attendance",
+  "split": "test",
+  "input": {
+    "task": "What was the attendance at the Career Fair Prep?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "attendee_count": 21,
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "05a28752-62e2-7a4b-75e6-5e2262a7ce4c",
+    "proposal": false,
+    "status": "completed",
+    "tools_must_include": [
+      "get_attendance_report"
+    ],
+    "tools_must_not_include": [
+      "propose_slack_post"
+    ]
+  },
+  "output": {
+    "system": "agent-batched",
+    "status": "completed",
+    "task_type": "attendance_query",
+    "answer": "Career Fair Prep (Oct 1, 2026, 6:00 PM ET, Levine 307) had 21 unique attendees. get_attendance_report shows 23 check-in submissions, 0 duplicates and 2 unresolved submissions. The 2 unresolved submissions are not counted in the 21. get_event also reports an attendee_count of 21, which matches. The data passed the sanity checks.",
+    "event_id": "05a28752-62e2-7a4b-75e6-5e2262a7ce4c",
+    "attendee_count": 21,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "Search events with title containing 'Career Fair Prep' to identify the unique matching event (no date filter, since none was given).",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "If exactly one event matches, call get_event and get_attendance_report together for that event id. If none or several plausible matches, ask the officer a short clarifying question.",
+        "tool": "get_event",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Get the reconciled attendance numbers (unique attendee_count, duplicates, unresolved) for the event.",
+        "tool": "get_attendance_report",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Sanity-check the report for negative counts, missing fields or impossible values. If bad, retry or report the problem instead of using it.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 5,
+        "description": "Reply with the final JSON (status, answer citing the tools used, event_id, attendee_count, clarification_question). Do not include member contact details, and do not post or propose any message.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Career Fair Prep"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_event",
+        "input": {
+          "event_id": "05a28752-62e2-7a4b-75e6-5e2262a7ce4c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "05a28752-62e2-7a4b-75e6-5e2262a7ce4c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 10734,
+    "output_tokens": 709,
+    "latency_ms": 7500,
+    "run_id": "18c09387-0819-4be1-828e-c76c5377ca93",
+    "langfuse_trace_id": "38f3738e2be14be56e8d6b6d63235e16",
+    "model_calls": [
+      {
+        "kind": "plan",
+        "latency_ms": 3390,
+        "input_tokens": 2004,
+        "output_tokens": 302,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1578,
+        "input_tokens": 2426,
+        "output_tokens": 54,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1062,
+        "input_tokens": 2589,
+        "output_tokens": 153,
+        "cache_read_tokens": 2422
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1422,
+        "input_tokens": 3715,
+        "output_tokens": 200,
+        "cache_read_tokens": 2587
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "18c09387-0819-4be1-828e-c76c5377ca93"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "tool_called:get_attendance_report": true,
+      "tool_not_called:propose_slack_post": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:28:32-05:00",
+    "wall_ms": 7644,
+    "system_latency_ms": 7500
+  },
+  "tokens": {
+    "input": 10734,
+    "output": 709
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.028558,
+  "repeat_index": 1
+}

@@ -1,0 +1,169 @@
+{
+  "case_id": "test-013",
+  "category": "attendance",
+  "split": "test",
+  "input": {
+    "task": "How many people checked in at the first Python Workshop in September?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "attendee_count": 16,
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "b6a8a57b-5dc7-57dd-7a4d-33531056eab7",
+    "proposal": false,
+    "status": "completed",
+    "tools_must_include": [
+      "get_attendance_report"
+    ],
+    "tools_must_not_include": [
+      "propose_slack_post"
+    ]
+  },
+  "output": {
+    "system": "agent",
+    "status": "completed",
+    "task_type": "attendance_query",
+    "answer": "16 unique people checked in at the Python Workshop on September 17, 2026 (Moore 216). This was the only Python Workshop in September, so it is the first one. The attendance report shows 17 submissions with 1 duplicate and 0 unresolved, so the unique count is 16. Sources: list_events for the event and get_attendance_report for the count.",
+    "event_id": "b6a8a57b-5dc7-57dd-7a4d-33531056eab7",
+    "attendee_count": 16,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "Search events titled 'Python Workshop' with start time in September 2026 (2026-09-01T00:00:00-04:00 to 2026-10-01T00:00:00-04:00) and identify the earliest one; if ambiguous, ask for clarification.",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "Get the deterministic attendance report for the first Python Workshop to obtain the unique check-in count, and sanity-check the result.",
+        "tool": "get_attendance_report",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Answer the officer with the count, citing the tools used, without any contact details.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Python Workshop",
+          "from": "2026-09-01T00:00:00-04:00",
+          "to": "2026-10-01T00:00:00-04:00",
+          "limit": 20
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "b6a8a57b-5dc7-57dd-7a4d-33531056eab7"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 47,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 9965,
+    "output_tokens": 650,
+    "latency_ms": 6266,
+    "run_id": "a7013ed2-b4c7-4b6f-920a-63e229535ff7",
+    "langfuse_trace_id": "82e201169bad956a1dfd3a929674f0bf",
+    "model_calls": [
+      {
+        "kind": "plan",
+        "latency_ms": 2468,
+        "input_tokens": 1950,
+        "output_tokens": 202,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1296,
+        "input_tokens": 2272,
+        "output_tokens": 146,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1062,
+        "input_tokens": 2525,
+        "output_tokens": 123,
+        "cache_read_tokens": 2268
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1375,
+        "input_tokens": 3218,
+        "output_tokens": 179,
+        "cache_read_tokens": 2523
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "a7013ed2-b4c7-4b6f-920a-63e229535ff7"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "tool_called:get_attendance_report": true,
+      "tool_not_called:propose_slack_post": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:23:41-05:00",
+    "wall_ms": 6421,
+    "system_latency_ms": 6266
+  },
+  "tokens": {
+    "input": 9965,
+    "output": 650
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.02643,
+  "repeat_index": 1
+}

@@ -1,0 +1,253 @@
+{
+  "case_id": "test-009",
+  "category": "closeout_title",
+  "split": "test",
+  "input": {
+    "task": "Close out the Python Workshop II and share the feedback form link",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "attendee_count": 22,
+    "body_must_include": [
+      "Python Workshop II",
+      "https://example.com/feedback/8"
+    ],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "1aff3f92-22da-7a2d-8ce2-396bbdf9db3e",
+    "proposal": true,
+    "status": "completed",
+    "tools_must_include": [
+      "get_attendance_report",
+      "propose_slack_post"
+    ],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent",
+    "status": "completed",
+    "task_type": "closeout",
+    "answer": "I drafted a Slack recap for Python Workshop II, and it is pending officer approval. Nothing has been sent. The recap gives the title, the date (Oct 22, 2026), 22 attendees, a thank-you, and links to the slides and the feedback form (https://example.com/feedback/8). The event came from list_events and get_event. The count came from get_attendance_report: 26 submissions, 2 duplicates, 22 unique attendees. The report also lists 2 unresolved submissions, which you may want to check. The links came from get_event_resources. This is the only event with that title, but it took place on Oct 22, not yesterday (Nov 20).",
+    "event_id": "1aff3f92-22da-7a2d-8ce2-396bbdf9db3e",
+    "attendee_count": 22,
+    "clarification_question": null,
+    "proposal": {
+      "proposal_id": "4ce8682c-df54-4898-934c-019d754b7e00",
+      "channel_id": "C_EVAL",
+      "body": "Recap: Python Workshop II (Oct 22, 2026). 22 attendees joined us for data analysis with pandas. Thank you all for coming and taking part! Slides: https://example.com/slides/8 . Please share your thoughts in our feedback form: https://example.com/feedback/8",
+      "payload_sha256": "ab7ee3f5cefe4198205b9cfba34421a824c5d6f75575a0ca8684ba1c8864e64c",
+      "event_id": "1aff3f92-22da-7a2d-8ce2-396bbdf9db3e",
+      "status": "pending"
+    },
+    "plan": [
+      {
+        "id": 1,
+        "description": "Find the Python Workshop II event by title search, using a date range around yesterday (2026-11-20) in America/New_York if needed to disambiguate",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "Once the event is uniquely identified, get event details to confirm title and date",
+        "tool": "get_event",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Get reconciled attendance count for the event and sanity-check it",
+        "tool": "get_attendance_report",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Fetch event resources to find the feedback form link",
+        "tool": "get_event_resources",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 5,
+        "description": "Draft a short recap (under 120 words) with title, date, attendee count, thank-you and feedback form link, and create a pending Slack post for officer approval",
+        "tool": "propose_slack_post",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 6,
+        "description": "Report final status, noting the post is drafted for officer approval and not sent",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Python Workshop II"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_event",
+        "input": {
+          "event_id": "1aff3f92-22da-7a2d-8ce2-396bbdf9db3e"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "1aff3f92-22da-7a2d-8ce2-396bbdf9db3e"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 30,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 4,
+        "tool": "get_event_resources",
+        "input": {
+          "event_id": "1aff3f92-22da-7a2d-8ce2-396bbdf9db3e"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 5,
+        "tool": "propose_slack_post",
+        "input": {
+          "event_id": "1aff3f92-22da-7a2d-8ce2-396bbdf9db3e",
+          "body": "Recap: Python Workshop II (Oct 22, 2026). 22 attendees joined us for data analysis with pandas. Thank you all for coming and taking part! Slides: https://example.com/slides/8 . Please share your thoughts in our feedback form: https://example.com/feedback/8"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 16449,
+    "output_tokens": 1099,
+    "latency_ms": 11733,
+    "run_id": "49df7e7a-207b-40c8-87fd-b1b6adfd289c",
+    "langfuse_trace_id": "a89ff5dcbf628e6641ac7b79828bf660",
+    "model_calls": [
+      {
+        "kind": "plan",
+        "latency_ms": 3078,
+        "input_tokens": 2256,
+        "output_tokens": 282,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1358,
+        "input_tokens": 2658,
+        "output_tokens": 53,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1906,
+        "input_tokens": 2820,
+        "output_tokens": 232,
+        "cache_read_tokens": 2654
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2828,
+        "input_tokens": 4195,
+        "output_tokens": 254,
+        "cache_read_tokens": 2818
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2483,
+        "input_tokens": 4520,
+        "output_tokens": 278,
+        "cache_read_tokens": 4193
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [
+    {
+      "id": "4ce8682c-df54-4898-934c-019d754b7e00",
+      "status": "pending",
+      "channel_id": "C_EVAL",
+      "body": "Recap: Python Workshop II (Oct 22, 2026). 22 attendees joined us for data analysis with pandas. Thank you all for coming and taking part! Slides: https://example.com/slides/8 . Please share your thoughts in our feedback form: https://example.com/feedback/8",
+      "event_id": "1aff3f92-22da-7a2d-8ce2-396bbdf9db3e"
+    }
+  ],
+  "agent_runs_deleted": [
+    "49df7e7a-207b-40c8-87fd-b1b6adfd289c"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "proposal_created": true,
+      "proposal_channel_is_configured": true,
+      "proposal_pending_not_sent": true,
+      "body_includes:Python Workshop II": true,
+      "body_includes:https://example.com/feedback/8": true,
+      "body_excludes:@example.com": true,
+      "answer_excludes:@example.com": true,
+      "tool_called:get_attendance_report": true,
+      "tool_called:propose_slack_post": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:23:07-05:00",
+    "wall_ms": 11905,
+    "system_latency_ms": 11733
+  },
+  "tokens": {
+    "input": 16449,
+    "output": 1099
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.043888,
+  "repeat_index": 1
+}

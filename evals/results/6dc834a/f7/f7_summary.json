@@ -1,0 +1,304 @@
+{
+  "before": {
+    "cases": 30,
+    "passed": 28,
+    "wilson": [
+      0.7867654163738308,
+      0.9815229762087295
+    ],
+    "latency": {
+      "n": 30,
+      "mean": 9928.266666666666,
+      "p50": 9482.5,
+      "p95": 15223.400000000001,
+      "max": 17761.0
+    },
+    "model_calls_per_case": 4.366666666666666,
+    "cost_per_case": 0.03393553333333333,
+    "steps": [
+      {
+        "step": "model:step",
+        "count": 99,
+        "total_ms": 194883,
+        "share": 0.6543035373747683,
+        "mean_ms": 1968.5151515151515,
+        "input_tokens": 307476,
+        "output_tokens": 18151,
+        "cache_read_tokens": 196018,
+        "cost_usd": 0.796462
+      },
+      {
+        "step": "model:plan",
+        "count": 30,
+        "total_ms": 83347,
+        "share": 0.2798306518761247,
+        "mean_ms": 2778.233333333333,
+        "input_tokens": 61416,
+        "output_tokens": 8311,
+        "cache_read_tokens": 4194,
+        "cost_usd": 0.205942
+      },
+      {
+        "step": "overhead",
+        "count": 30,
+        "total_ms": 8395,
+        "share": 0.028185517445139804,
+        "mean_ms": 279.8333333333333,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cost_usd": 0.0
+      },
+      {
+        "step": "model:replan",
+        "count": 2,
+        "total_ms": 4813,
+        "share": 0.01615924901291934,
+        "mean_ms": 2406.5,
+        "input_tokens": 5291,
+        "output_tokens": 508,
+        "cache_read_tokens": 3995,
+        "cost_usd": 0.015662
+      },
+      {
+        "step": "tool:list_calendar_events",
+        "count": 7,
+        "total_ms": 4747,
+        "share": 0.01593765947731729,
+        "mean_ms": 678.1428571428571,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cost_usd": 0.0
+      },
+      {
+        "step": "tool:get_attendance_report",
+        "count": 22,
+        "total_ms": 628,
+        "share": 0.0021084580054255863,
+        "mean_ms": 28.545454545454547,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cost_usd": 0.0
+      },
+      {
+        "step": "tool:list_events",
+        "count": 30,
+        "total_ms": 294,
+        "share": 0.000987080658590959,
+        "mean_ms": 9.8,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cost_usd": 0.0
+      },
+      {
+        "step": "tool:propose_slack_post",
+        "count": 11,
+        "total_ms": 294,
+        "share": 0.000987080658590959,
+        "mean_ms": 26.727272727272727,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cost_usd": 0.0
+      },
+      {
+        "step": "tool:get_event",
+        "count": 13,
+        "total_ms": 233,
+        "share": 0.0007822782090193656,
+        "mean_ms": 17.923076923076923,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cost_usd": 0.0
+      },
+      {
+        "step": "tool:search_members",
+        "count": 4,
+        "total_ms": 124,
+        "share": 0.00041631973355537054,
+        "mean_ms": 31.0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cost_usd": 0.0
+      },
+      {
+        "step": "tool:get_event_resources",
+        "count": 12,
+        "total_ms": 60,
+        "share": 0.00020144503236550187,
+        "mean_ms": 5.0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cost_usd": 0.0
+      },
+      {
+        "step": "tool:get_member_history",
+        "count": 3,
+        "total_ms": 30,
+        "share": 0.00010072251618275094,
+        "mean_ms": 10.0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cost_usd": 0.0
+      }
+    ]
+  },
+  "after": {
+    "cases": 30,
+    "passed": 29,
+    "wilson": [
+      0.8332960900859082,
+      0.9940914096183874
+    ],
+    "latency": {
+      "n": 30,
+      "mean": 10359.066666666668,
+      "p50": 9699.5,
+      "p95": 16969.350000000002,
+      "max": 21871.0
+    },
+    "model_calls_per_case": 4.333333333333333,
+    "cost_per_case": 0.0345308,
+    "steps": [
+      {
+        "step": "model:step",
+        "count": 98,
+        "total_ms": 198102,
+        "share": 0.6374512504344021,
+        "mean_ms": 2021.4489795918366,
+        "input_tokens": 310919,
+        "output_tokens": 18194,
+        "cache_read_tokens": 197728,
+        "cost_usd": 0.803778
+      },
+      {
+        "step": "model:plan",
+        "count": 30,
+        "total_ms": 92692,
+        "share": 0.2982636788385054,
+        "mean_ms": 3089.733333333333,
+        "input_tokens": 63066,
+        "output_tokens": 8837,
+        "cache_read_tokens": 0,
+        "cost_usd": 0.214502
+      },
+      {
+        "step": "overhead",
+        "count": 30,
+        "total_ms": 7732,
+        "share": 0.02487997631704272,
+        "mean_ms": 257.73333333333335,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cost_usd": 0.0
+      },
+      {
+        "step": "model:replan",
+        "count": 2,
+        "total_ms": 6218,
+        "share": 0.020008237550358462,
+        "mean_ms": 3109.0,
+        "input_tokens": 5632,
+        "output_tokens": 638,
+        "cache_read_tokens": 4207,
+        "cost_usd": 0.017644
+      },
+      {
+        "step": "tool:list_calendar_events",
+        "count": 6,
+        "total_ms": 4390,
+        "share": 0.014126111747519082,
+        "mean_ms": 731.6666666666666,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cost_usd": 0.0
+      },
+      {
+        "step": "tool:get_attendance_report",
+        "count": 19,
+        "total_ms": 444,
+        "share": 0.0014287001402957795,
+        "mean_ms": 23.36842105263158,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cost_usd": 0.0
+      },
+      {
+        "step": "tool:list_events",
+        "count": 33,
+        "total_ms": 390,
+        "share": 0.0012549393124219686,
+        "mean_ms": 11.818181818181818,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cost_usd": 0.0
+      },
+      {
+        "step": "tool:get_event",
+        "count": 18,
+        "total_ms": 340,
+        "share": 0.0010940496569832546,
+        "mean_ms": 18.88888888888889,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cost_usd": 0.0
+      },
+      {
+        "step": "tool:propose_slack_post",
+        "count": 10,
+        "total_ms": 278,
+        "share": 0.0008945464842392494,
+        "mean_ms": 27.8,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cost_usd": 0.0
+      },
+      {
+        "step": "tool:get_event_resources",
+        "count": 11,
+        "total_ms": 77,
+        "share": 0.0002477700693756194,
+        "mean_ms": 7.0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cost_usd": 0.0
+      },
+      {
+        "step": "tool:search_members",
+        "count": 4,
+        "total_ms": 77,
+        "share": 0.0002477700693756194,
+        "mean_ms": 19.25,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cost_usd": 0.0
+      },
+      {
+        "step": "tool:get_member_history",
+        "count": 3,
+        "total_ms": 32,
+        "share": 0.0001029693794807769,
+        "mean_ms": 10.666666666666666,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cost_usd": 0.0
+      }
+    ]
+  }
+}

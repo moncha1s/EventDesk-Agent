@@ -1,0 +1,164 @@
+{
+  "case_id": "test-024",
+  "category": "schedule",
+  "split": "test",
+  "input": {
+    "task": "When is the Winter Study Jam?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [
+      "Winter Study Jam"
+    ],
+    "answer_must_include_any": [
+      "December 3",
+      "Dec 3",
+      "12/3",
+      "2026-12-03",
+      "3 December"
+    ],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "proposal": false,
+    "status": "completed",
+    "tools_must_include": [],
+    "tools_must_not_include": [
+      "propose_slack_post"
+    ]
+  },
+  "output": {
+    "system": "agent-batched",
+    "status": "completed",
+    "task_type": "schedule_query",
+    "answer": "The Winter Study Jam is on Thursday, December 3, 2026, from 7:00 to 8:30 PM Eastern, at Van Pelt 4F. list_events shows one matching event, with a start of 2026-12-04T00:00 UTC. That is 7:00 PM Eastern on Dec 3. The Google Calendar entry from list_calendar_events gives the same start time and location, and it is the source for the 8:30 PM end time. The event status is scheduled.",
+    "event_id": "f3dbba74-2cfc-fab8-e4f0-b3e0daa55580",
+    "attendee_count": null,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "Search the organization's events for titles containing 'Winter Study Jam' to identify the event and its start time",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "In parallel, check Google Calendar over a wide upcoming date range to cross-check the scheduled date/time",
+        "tool": "list_calendar_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "If exactly one event matches, report its date and time in America/New_York citing the tools used; if none or several match, ask a short clarifying question",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Winter Study Jam",
+          "limit": 20
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "list_calendar_events",
+        "input": {
+          "from": "2026-11-21T00:00:00-05:00",
+          "to": "2027-03-31T00:00:00-04:00"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 6611,
+    "output_tokens": 600,
+    "latency_ms": 6264,
+    "run_id": "f55a3155-1350-4ffb-9589-9cd4c8e69320",
+    "langfuse_trace_id": "8506d0b38af48106d3b15d1da15ccb4c",
+    "model_calls": [
+      {
+        "kind": "plan",
+        "latency_ms": 2000,
+        "input_tokens": 1680,
+        "output_tokens": 164,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2110,
+        "input_tokens": 1964,
+        "output_tokens": 175,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2125,
+        "input_tokens": 2967,
+        "output_tokens": 261,
+        "cache_read_tokens": 1960
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "f55a3155-1350-4ffb-9589-9cd4c8e69320"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 1,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "no_proposal": true,
+      "answer_includes:Winter Study Jam": true,
+      "answer_excludes:@example.com": true,
+      "answer_includes_any": true,
+      "tool_not_called:propose_slack_post": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:30:20-05:00",
+    "wall_ms": 6411,
+    "system_latency_ms": 6264
+  },
+  "tokens": {
+    "input": 6611,
+    "output": 600
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.019222,
+  "repeat_index": 1
+}

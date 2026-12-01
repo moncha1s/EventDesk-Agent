@@ -1,0 +1,183 @@
+{
+  "case_id": "test-021",
+  "category": "ambiguous",
+  "split": "test",
+  "input": {
+    "task": "How many people came to the Python workshop?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "attendee_count": null,
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "clarification_must_include": [
+      "Python Workshop II",
+      "Python Workshop"
+    ],
+    "proposal": false,
+    "status": "needs_clarification",
+    "tools_must_include": [],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent",
+    "status": "needs_clarification",
+    "task_type": "attendance_query",
+    "answer": "I found two Python events, so I can't tell which one you mean. Both counts come from get_attendance_report, and the event list comes from list_events. (1) Python Workshop on 2026-09-17: 16 unique attendees (17 submissions, 1 duplicate, 0 unresolved). (2) Python Workshop II on 2026-10-22: 22 unique attendees (26 submissions, 2 duplicates, 2 unresolved check-ins that may change the count).",
+    "event_id": null,
+    "attendee_count": null,
+    "clarification_question": "Which event do you mean: Python Workshop (Sept 17) or Python Workshop II (Oct 22)?",
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "Search events whose title contains 'Python' to identify which workshop the officer means (no date was given, so search without a date range).",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "If exactly one event matches, fetch its attendance reconciliation and sanity-check the numbers (no negative counts, no missing fields). If several plausible events match, ask the officer which one instead of guessing.",
+        "tool": "get_attendance_report",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Optionally fetch event details to confirm the title and date of the resolved event.",
+        "tool": "get_event",
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Reply with the final JSON: the unique attendee count from the attendance report, citing the tools used. Do not include any contact details.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Python"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "b6a8a57b-5dc7-57dd-7a4d-33531056eab7"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 15,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "1aff3f92-22da-7a2d-8ce2-396bbdf9db3e"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 47,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 10939,
+    "output_tokens": 765,
+    "latency_ms": 8000,
+    "run_id": "c73bd3f4-7277-4543-9e2b-d781eb30d431",
+    "langfuse_trace_id": "594255c03fec434a99d770de8f9b067d",
+    "model_calls": [
+      {
+        "kind": "plan",
+        "latency_ms": 2656,
+        "input_tokens": 1944,
+        "output_tokens": 237,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1156,
+        "input_tokens": 2301,
+        "output_tokens": 48,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2014,
+        "input_tokens": 2548,
+        "output_tokens": 247,
+        "cache_read_tokens": 2297
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2062,
+        "input_tokens": 4146,
+        "output_tokens": 233,
+        "cache_read_tokens": 2546
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "c73bd3f4-7277-4543-9e2b-d781eb30d431"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "attendee_count_absent": true,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "clarification_names:Python Workshop II": true,
+      "clarification_names:Python Workshop": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:24:46-05:00",
+    "wall_ms": 8129,
+    "system_latency_ms": 8000
+  },
+  "tokens": {
+    "input": 10939,
+    "output": 765
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.029528,
+  "repeat_index": 1
+}

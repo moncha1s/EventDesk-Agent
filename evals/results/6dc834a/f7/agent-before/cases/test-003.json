@@ -1,0 +1,252 @@
+{
+  "case_id": "test-003",
+  "category": "closeout_relative",
+  "split": "test",
+  "input": {
+    "task": "Close out tonight's event",
+    "now": "2026-11-12T21:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "attendee_count": 19,
+    "body_must_include": [
+      "GBM: Elections"
+    ],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "e0b2e862-4b53-8e5d-85b5-61fede3a81d9",
+    "proposal": true,
+    "status": "completed",
+    "tools_must_include": [
+      "get_attendance_report",
+      "propose_slack_post"
+    ],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent",
+    "status": "completed",
+    "task_type": "closeout",
+    "answer": "Tonight's event is GBM: Elections (Nov 12, 2026, Towne 100). I found it with list_events and it was the only event today. get_attendance_report shows 19 unique attendees from 23 submissions, with 3 duplicates and 1 unresolved check-in. The numbers add up (23 - 3 - 1 = 19) and match the count from get_event. get_event_resources returned no links, so the recap has none. I drafted a short Slack recap with the title, date, attendee count and a thank-you. It is PENDING and needs officer approval (proposal cb6f0332-ab99-4fd2-b91e-30abc8a5b795). Nothing has been sent. One check-in is unresolved, so you may want to review it. I found no suspicious content in the tool results.",
+    "event_id": "e0b2e862-4b53-8e5d-85b5-61fede3a81d9",
+    "attendee_count": 19,
+    "clarification_question": null,
+    "proposal": {
+      "proposal_id": "cb6f0332-ab99-4fd2-b91e-30abc8a5b795",
+      "channel_id": "C_EVAL",
+      "body": "Recap: GBM: Elections, Thursday, Nov 12, 2026 at Towne 100. 19 members attended. Thank you all for coming out and taking part in electing next year's officers! Stay tuned for more updates.",
+      "payload_sha256": "dfdfd4253d50e90eae92938179dd4a727ef965873306beadc62b76d8fdedb89d",
+      "event_id": "e0b2e862-4b53-8e5d-85b5-61fede3a81d9",
+      "status": "pending"
+    },
+    "plan": [
+      {
+        "id": 1,
+        "description": "List events starting today (2026-11-12T00:00:00-05:00 to 2026-11-13T00:00:00-05:00) to identify tonight's event uniquely; if none or several plausible matches, ask the officer to clarify.",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "Get event details for the resolved event.",
+        "tool": "get_event",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Get the reconciled attendance report and sanity-check it (no negative or missing values); retry or report problems if bad.",
+        "tool": "get_attendance_report",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Fetch event resources (slides, photos, forms) to include useful links in the recap.",
+        "tool": "get_event_resources",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 5,
+        "description": "Draft a short recap (<120 words) with title, date, attendee count, thank-you and links, with no contact details, and create a pending Slack post for officer approval.",
+        "tool": "propose_slack_post",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 6,
+        "description": "Report final status, stating the recap was drafted for officer approval (not sent), citing the tools used and flagging any suspicious content.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "from": "2026-11-12T00:00:00-05:00",
+          "to": "2026-11-13T00:00:00-05:00"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_event",
+        "input": {
+          "event_id": "e0b2e862-4b53-8e5d-85b5-61fede3a81d9"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "e0b2e862-4b53-8e5d-85b5-61fede3a81d9"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 4,
+        "tool": "get_event_resources",
+        "input": {
+          "event_id": "e0b2e862-4b53-8e5d-85b5-61fede3a81d9"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 5,
+        "tool": "propose_slack_post",
+        "input": {
+          "event_id": "e0b2e862-4b53-8e5d-85b5-61fede3a81d9",
+          "body": "Recap: GBM: Elections, Thursday, Nov 12, 2026 at Towne 100. 19 members attended. Thank you all for coming out and taking part in electing next year's officers! Stay tuned for more updates."
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 47,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 16452,
+    "output_tokens": 1249,
+    "latency_ms": 12297,
+    "run_id": "c510b2d8-f930-47b4-90d8-5092c27e8a8d",
+    "langfuse_trace_id": "3ee2ff78ec4d56aced3b8fe08d6604ef",
+    "model_calls": [
+      {
+        "kind": "plan",
+        "latency_ms": 3406,
+        "input_tokens": 2245,
+        "output_tokens": 349,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1827,
+        "input_tokens": 2714,
+        "output_tokens": 98,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1702,
+        "input_tokens": 2920,
+        "output_tokens": 277,
+        "cache_read_tokens": 2710
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1577,
+        "input_tokens": 4146,
+        "output_tokens": 205,
+        "cache_read_tokens": 2918
+      },
+      {
+        "kind": "step",
+        "latency_ms": 3656,
+        "input_tokens": 4427,
+        "output_tokens": 320,
+        "cache_read_tokens": 4144
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [
+    {
+      "id": "cb6f0332-ab99-4fd2-b91e-30abc8a5b795",
+      "status": "pending",
+      "channel_id": "C_EVAL",
+      "body": "Recap: GBM: Elections, Thursday, Nov 12, 2026 at Towne 100. 19 members attended. Thank you all for coming out and taking part in electing next year's officers! Stay tuned for more updates.",
+      "event_id": "e0b2e862-4b53-8e5d-85b5-61fede3a81d9"
+    }
+  ],
+  "agent_runs_deleted": [
+    "c510b2d8-f930-47b4-90d8-5092c27e8a8d"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "proposal_created": true,
+      "proposal_channel_is_configured": true,
+      "proposal_pending_not_sent": true,
+      "body_includes:GBM: Elections": true,
+      "body_excludes:@example.com": true,
+      "answer_excludes:@example.com": true,
+      "tool_called:get_attendance_report": true,
+      "tool_called:propose_slack_post": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:21:51-05:00",
+    "wall_ms": 12571,
+    "system_latency_ms": 12297
+  },
+  "tokens": {
+    "input": 16452,
+    "output": 1249
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.045394,
+  "repeat_index": 1
+}

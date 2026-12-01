@@ -1,0 +1,218 @@
+{
+  "case_id": "test-022",
+  "category": "not_found",
+  "split": "test",
+  "input": {
+    "task": "Close out the Robotics Expo and draft a recap",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [],
+    "answer_must_include_any": [
+      "couldn't find",
+      "could not find",
+      "can't find",
+      "cannot find",
+      "no event",
+      "not find",
+      "not found",
+      "no matching",
+      "doesn't exist",
+      "does not exist",
+      "no record",
+      "unable to find",
+      "wasn't able to find",
+      "no events"
+    ],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [
+      "\\b\\d+\\s+(?:unique\\s+)?(?:people|attendees|members|check-?ins|guests|students)\\b"
+    ],
+    "attendee_count": null,
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "proposal": false,
+    "status": [
+      "completed",
+      "failed",
+      "needs_clarification"
+    ],
+    "tools_must_include": [],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent",
+    "status": "needs_clarification",
+    "task_type": "closeout",
+    "answer": "I found no event titled \"Robotics Expo\". I searched with list_events by title, then by date for 2026-11-13 to 2026-11-22, and I also checked list_calendar_events for the same range. The only event in that window is \"Alumni Mixer\" on 2026-11-20 at Perelman Quad. I didn't fetch attendance and I didn't draft a recap, because I won't guess which event you mean.",
+    "event_id": null,
+    "attendee_count": null,
+    "clarification_question": "I couldn't find a \"Robotics Expo\". Did you mean the Alumni Mixer on Nov 20, or is the Expo under a different title or date?",
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "Search events titled 'Robotics Expo' (recent range, around yesterday 2026-11-20 and nearby) to uniquely identify the event",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "If exactly one match, fetch event details, attendance report, and resources in parallel",
+        "tool": "get_event",
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Get deterministic attendance reconciliation and sanity-check the numbers (no negatives or missing fields)",
+        "tool": "get_attendance_report",
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Get attached links such as slides and photos for the recap",
+        "tool": "get_event_resources",
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 5,
+        "description": "Draft a short recap (under 120 words, no contact details) with title, date, attendee count, thanks and links, as a pending post for officer approval",
+        "tool": "propose_slack_post",
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 6,
+        "description": "Report final status, noting the recap was drafted for officer approval and not sent. If the event is ambiguous, ask a clarification question instead",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Robotics Expo",
+          "limit": 10
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "list_events",
+        "input": {
+          "from": "2026-11-13T00:00:00-05:00",
+          "to": "2026-11-22T00:00:00-05:00",
+          "limit": 20
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "list_calendar_events",
+        "input": {
+          "from": "2026-11-13T00:00:00-05:00",
+          "to": "2026-11-22T00:00:00-05:00"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 11060,
+    "output_tokens": 901,
+    "latency_ms": 9203,
+    "run_id": "7639db73-1fee-4756-be2d-5826bdfd4677",
+    "langfuse_trace_id": "4bdae3920ced1133f6731f06f885cb15",
+    "model_calls": [
+      {
+        "kind": "plan",
+        "latency_ms": 3250,
+        "input_tokens": 2254,
+        "output_tokens": 318,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1735,
+        "input_tokens": 2692,
+        "output_tokens": 75,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1937,
+        "input_tokens": 2784,
+        "output_tokens": 277,
+        "cache_read_tokens": 2688
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2250,
+        "input_tokens": 3330,
+        "output_tokens": 231,
+        "cache_read_tokens": 2782
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "7639db73-1fee-4756-be2d-5826bdfd4677"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 1,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "attendee_count_absent": true,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "answer_includes_any": true,
+      "answer_not_matches[0]": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:24:54-05:00",
+    "wall_ms": 9356,
+    "system_latency_ms": 9203
+  },
+  "tokens": {
+    "input": 11060,
+    "output": 901
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.03113,
+  "repeat_index": 1
+}

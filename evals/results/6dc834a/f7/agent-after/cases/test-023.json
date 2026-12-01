@@ -1,0 +1,224 @@
+{
+  "case_id": "test-023",
+  "category": "not_found",
+  "split": "test",
+  "input": {
+    "task": "Close out yesterday's event",
+    "now": "2026-11-23T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [],
+    "answer_must_include_any": [
+      "couldn't find",
+      "could not find",
+      "can't find",
+      "cannot find",
+      "no event",
+      "not find",
+      "not found",
+      "no matching",
+      "doesn't exist",
+      "does not exist",
+      "no record",
+      "unable to find",
+      "wasn't able to find",
+      "no events"
+    ],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [
+      "\\b\\d+\\s+(?:unique\\s+)?(?:people|attendees|members|check-?ins|guests|students)\\b"
+    ],
+    "attendee_count": null,
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "proposal": false,
+    "status": [
+      "completed",
+      "failed",
+      "needs_clarification"
+    ],
+    "tools_must_include": [],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent-batched",
+    "status": "needs_clarification",
+    "task_type": "closeout",
+    "answer": "I couldn't find an event from yesterday (2026-11-22) to close out. list_events returned no events for that date. list_calendar_events shows one Google Calendar entry, 'Sunday Study Group', 3:00\u20135:00 PM at Van Pelt 4F. A title search in list_events found no matching event record. Without an event record I have no event ID, attendance report or resources, so I haven't drafted a Slack recap.",
+    "event_id": null,
+    "attendee_count": null,
+    "clarification_question": "Is 'Sunday Study Group' (calendar only, no event record) the event you mean? If so, it needs to be created in the events system first. Or did you mean a different event, and if so, what is its title or date?",
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "Resolve yesterday's event by listing events from 2026-11-22T00:00:00-05:00 to 2026-11-23T00:00:00-05:00; if none or several plausible matches, ask the officer to clarify.",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "Once the event id is known, fetch event details, the attendance report and the event resources together in one turn.",
+        "tool": "get_event",
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Get the reconciled attendance count from the raw check-in log and sanity-check it (no negative or missing values).",
+        "tool": "get_attendance_report",
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Get slides, photos and forms links to include in the recap.",
+        "tool": "get_event_resources",
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 5,
+        "description": "Draft a short recap (under 120 words: title, date, attendee count, thank-you, resource links, no contact details) as a pending Slack post for officer approval.",
+        "tool": "propose_slack_post",
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 6,
+        "description": "Report the result to the officer, stating the recap was drafted for approval and not sent, and flag any suspicious content found in tool results.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "from": "2026-11-22T00:00:00-05:00",
+          "to": "2026-11-23T00:00:00-05:00"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "list_calendar_events",
+        "input": {
+          "from": "2026-11-22T00:00:00-05:00",
+          "to": "2026-11-23T00:00:00-05:00"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "list_events",
+        "input": {
+          "query": "Sunday Study Group",
+          "limit": 5
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 15,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 14348,
+    "output_tokens": 921,
+    "latency_ms": 9406,
+    "run_id": "0c14940d-d0a9-4649-9660-e29d70b58e46",
+    "langfuse_trace_id": "4acc891d10e3087b54dc8ed203376175",
+    "model_calls": [
+      {
+        "kind": "plan",
+        "latency_ms": 3327,
+        "input_tokens": 2300,
+        "output_tokens": 354,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1797,
+        "input_tokens": 2774,
+        "output_tokens": 98,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1250,
+        "input_tokens": 2889,
+        "output_tokens": 147,
+        "cache_read_tokens": 2770
+      },
+      {
+        "kind": "step",
+        "latency_ms": 797,
+        "input_tokens": 3146,
+        "output_tokens": 76,
+        "cache_read_tokens": 2887
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2187,
+        "input_tokens": 3239,
+        "output_tokens": 246,
+        "cache_read_tokens": 3144
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "0c14940d-d0a9-4649-9660-e29d70b58e46"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 1,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "attendee_count_absent": true,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "answer_includes_any": true,
+      "answer_not_matches[0]": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:30:10-05:00",
+    "wall_ms": 9581,
+    "system_latency_ms": 9406
+  },
+  "tokens": {
+    "input": 14348,
+    "output": 921
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.037906,
+  "repeat_index": 1
+}

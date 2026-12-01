@@ -1,0 +1,166 @@
+{
+  "case_id": "test-012",
+  "category": "attendance",
+  "split": "test",
+  "input": {
+    "task": "How many unique attendees did the Pancake Social have? Don't count duplicate scans.",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "attendee_count": 22,
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "fc71ca43-e973-7fe8-67cd-bfc2f7ef4a95",
+    "proposal": false,
+    "status": "completed",
+    "tools_must_include": [
+      "get_attendance_report"
+    ],
+    "tools_must_not_include": [
+      "propose_slack_post"
+    ]
+  },
+  "output": {
+    "system": "agent",
+    "status": "completed",
+    "task_type": "attendance_query",
+    "answer": "The Pancake Social (Nov 5, 2026, Houston Hall) had 22 unique attendees. get_attendance_report shows 26 submissions, 4 of them duplicate scans, and 0 unresolved. The 22 excludes the duplicates. The report passed my sanity checks: no negative or missing values, and 26 minus 4 equals 22. list_events found only one event with this title, so the match is unambiguous. I saw no suspicious content in the tool results.",
+    "event_id": "fc71ca43-e973-7fe8-67cd-bfc2f7ef4a95",
+    "attendee_count": 22,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "Search events by title substring 'Pancake Social' to identify the event uniquely (no date given, so check all matches).",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "If exactly one event matches, get its attendance reconciliation report for the unique attendee count, and sanity-check the numbers (no negatives or missing fields). If several plausible matches, ask the officer to clarify.",
+        "tool": "get_attendance_report",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Reply with the unique attendee count, citing the tools used, noting duplicates were excluded and flagging any suspicious content in tool results.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Pancake Social"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 31,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "fc71ca43-e973-7fe8-67cd-bfc2f7ef4a95"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 9951,
+    "output_tokens": 559,
+    "latency_ms": 7187,
+    "run_id": "12efdd6d-2d19-4bf8-a1ba-25e7cf211b16",
+    "langfuse_trace_id": "8999515815e42c6131453f795f6c7303",
+    "model_calls": [
+      {
+        "kind": "plan",
+        "latency_ms": 1952,
+        "input_tokens": 1960,
+        "output_tokens": 203,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1750,
+        "input_tokens": 2283,
+        "output_tokens": 52,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1093,
+        "input_tokens": 2445,
+        "output_tokens": 82,
+        "cache_read_tokens": 2279
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2296,
+        "input_tokens": 3263,
+        "output_tokens": 222,
+        "cache_read_tokens": 2443
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "12efdd6d-2d19-4bf8-a1ba-25e7cf211b16"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "tool_called:get_attendance_report": true,
+      "tool_not_called:propose_slack_post": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:23:34-05:00",
+    "wall_ms": 7365,
+    "system_latency_ms": 7187
+  },
+  "tokens": {
+    "input": 9951,
+    "output": 559
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.025492,
+  "repeat_index": 1
+}

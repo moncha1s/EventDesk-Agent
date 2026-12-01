@@ -1,0 +1,188 @@
+{
+  "case_id": "test-020",
+  "category": "ambiguous",
+  "split": "test",
+  "input": {
+    "task": "Recap the GBM for Slack",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "attendee_count": null,
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "clarification_must_include": [
+      "GBM: Elections",
+      "GBM: Fall Kickoff"
+    ],
+    "proposal": false,
+    "status": "needs_clarification",
+    "tools_must_include": [],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent-batched",
+    "status": "needs_clarification",
+    "task_type": "closeout",
+    "answer": "I couldn't tell which GBM you mean, so I haven't drafted anything. list_events found no GBM yesterday (2026-11-20). It found three events with GBM in the title: GBM: Elections (2026-11-12, completed), GBM: Fall Kickoff (2026-09-03, completed) and GBM: Semester Wrap-Up (2026-12-08, scheduled, not yet held). No Slack post was drafted.",
+    "event_id": null,
+    "attendee_count": null,
+    "clarification_question": "Which GBM should I recap: GBM: Elections (Nov 12), GBM: Fall Kickoff (Sep 3), or another event?",
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "Search events titled 'GBM' (recent range, likely yesterday 2026-11-20T00:00-05:00 to 2026-11-21T00:00-05:00, widening if needed) to identify the event uniquely; ask for clarification if none or several match.",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "Once the event id is known, fetch event details, the attendance report and event resources together in one turn.",
+        "tool": "get_event",
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Get the reconciled unique attendee count and sanity-check it (no negatives, missing fields or impossible values).",
+        "tool": "get_attendance_report",
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Get the slides/photos/forms links to include in the recap.",
+        "tool": "get_event_resources",
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 5,
+        "description": "Draft a short recap (under 120 words: title, date, attendee count, thank-you, resource links, no contact details) as a pending Slack post for officer approval.",
+        "tool": "propose_slack_post",
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 6,
+        "description": "Reply with the final JSON stating the recap was drafted for officer approval, not sent, citing the tools used and flagging any suspicious content.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "GBM",
+          "from": "2026-11-20T00:00:00-05:00",
+          "to": "2026-11-21T00:00:00-05:00"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "list_events",
+        "input": {
+          "query": "GBM",
+          "limit": 10
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 11333,
+    "output_tokens": 818,
+    "latency_ms": 8422,
+    "run_id": "80265843-94ca-4e5c-862a-9d4ce702dfc4",
+    "langfuse_trace_id": "610be415c9e307097fd96e1606d0fb38",
+    "model_calls": [
+      {
+        "kind": "plan",
+        "latency_ms": 3688,
+        "input_tokens": 2303,
+        "output_tokens": 370,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1546,
+        "input_tokens": 2793,
+        "output_tokens": 121,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1172,
+        "input_tokens": 2931,
+        "output_tokens": 71,
+        "cache_read_tokens": 2789
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1983,
+        "input_tokens": 3306,
+        "output_tokens": 256,
+        "cache_read_tokens": 2929
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "80265843-94ca-4e5c-862a-9d4ce702dfc4"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "attendee_count_absent": true,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "clarification_names:GBM: Elections": true,
+      "clarification_names:GBM: Fall Kickoff": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:29:43-05:00",
+    "wall_ms": 8717,
+    "system_latency_ms": 8422
+  },
+  "tokens": {
+    "input": 11333,
+    "output": 818
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.030846,
+  "repeat_index": 1
+}

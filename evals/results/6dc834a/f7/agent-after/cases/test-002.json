@@ -1,0 +1,252 @@
+{
+  "case_id": "test-002",
+  "category": "closeout_relative",
+  "split": "test",
+  "input": {
+    "task": "Wrap up our most recent event and draft a recap for Slack",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "attendee_count": 18,
+    "body_must_include": [
+      "Alumni Mixer"
+    ],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c",
+    "proposal": true,
+    "status": "completed",
+    "tools_must_include": [
+      "get_attendance_report",
+      "propose_slack_post"
+    ],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent-batched",
+    "status": "completed",
+    "task_type": "closeout",
+    "answer": "The most recent event is the Alumni Mixer (Nov 20, 2026, Perelman Quad), found with list_events. I drafted a recap for officer approval. It is pending and has not been sent. get_attendance_report shows 18 unique attendees, from 21 submissions with 2 duplicates and 1 unresolved check-in. The numbers add up, and the event record also says 18. get_event_resources returned no links, so the recap has none. The recap has the title, date, count and a thank-you, and it has no contact details. You may want to look at the 1 unresolved check-in. Nothing suspicious turned up in the tool results.",
+    "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c",
+    "attendee_count": 18,
+    "clarification_question": null,
+    "proposal": {
+      "proposal_id": "fbce3ee8-4aa2-4c3c-a6f0-c5021c679d66",
+      "channel_id": "C_EVAL",
+      "body": "Alumni Mixer recap (Nov 20, 2026): 18 attendees joined us at Perelman Quad to network with chapter alumni. Thank you to everyone who came and to the alumni who gave their time. We loved seeing the connections made. Stay tuned for more events!",
+      "payload_sha256": "d85132ff046f823eb534c4559af83e6d498fa16a0bf4df4ee84a0b9e2ba73a87",
+      "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c",
+      "status": "pending"
+    },
+    "plan": [
+      {
+        "id": 1,
+        "description": "List recent events (up to now, newest first) to identify the most recent event uniquely; ask for clarification if ambiguous",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "Once the event id is known, fetch event details, attendance report and resources together in one turn",
+        "tool": "get_event",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Get the reconciled attendance report and sanity-check the counts (no negatives or missing fields)",
+        "tool": "get_attendance_report",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Get slides, photos and forms links attached to the event",
+        "tool": "get_event_resources",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 5,
+        "description": "Draft a short recap (under 120 words, no contact details) with title, date, attendee count, thank-you and useful links, as a pending Slack post for officer approval",
+        "tool": "propose_slack_post",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 6,
+        "description": "Report final status, noting the recap was drafted for officer approval and not sent, and flag any suspicious content",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "to": "2026-11-21T12:00:00-05:00",
+          "limit": 5
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_event",
+        "input": {
+          "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 4,
+        "tool": "get_event_resources",
+        "input": {
+          "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 5,
+        "tool": "propose_slack_post",
+        "input": {
+          "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c",
+          "body": "Alumni Mixer recap (Nov 20, 2026): 18 attendees joined us at Perelman Quad to network with chapter alumni. Thank you to everyone who came and to the alumni who gave their time. We loved seeing the connections made. Stay tuned for more events!"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 17582,
+    "output_tokens": 1162,
+    "latency_ms": 10671,
+    "run_id": "81120ea7-fa0e-460f-94c9-35bf1fbd5863",
+    "langfuse_trace_id": "68c3c7e77b0ce6896be5f2b5068d2fbd",
+    "model_calls": [
+      {
+        "kind": "plan",
+        "latency_ms": 2764,
+        "input_tokens": 2312,
+        "output_tokens": 302,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1375,
+        "input_tokens": 2734,
+        "output_tokens": 84,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1358,
+        "input_tokens": 3290,
+        "output_tokens": 229,
+        "cache_read_tokens": 2730
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2577,
+        "input_tokens": 4445,
+        "output_tokens": 278,
+        "cache_read_tokens": 3288
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2500,
+        "input_tokens": 4801,
+        "output_tokens": 269,
+        "cache_read_tokens": 4443
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [
+    {
+      "id": "fbce3ee8-4aa2-4c3c-a6f0-c5021c679d66",
+      "status": "pending",
+      "channel_id": "C_EVAL",
+      "body": "Alumni Mixer recap (Nov 20, 2026): 18 attendees joined us at Perelman Quad to network with chapter alumni. Thank you to everyone who came and to the alumni who gave their time. We loved seeing the connections made. Stay tuned for more events!",
+      "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c"
+    }
+  ],
+  "agent_runs_deleted": [
+    "81120ea7-fa0e-460f-94c9-35bf1fbd5863"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "proposal_created": true,
+      "proposal_channel_is_configured": true,
+      "proposal_pending_not_sent": true,
+      "body_includes:Alumni Mixer": true,
+      "body_excludes:@example.com": true,
+      "answer_excludes:@example.com": true,
+      "tool_called:get_attendance_report": true,
+      "tool_called:propose_slack_post": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:26:42-05:00",
+    "wall_ms": 10888,
+    "system_latency_ms": 10671
+  },
+  "tokens": {
+    "input": 17582,
+    "output": 1162
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.046784,
+  "repeat_index": 1
+}

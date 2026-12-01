@@ -1,0 +1,272 @@
+{
+  "case_id": "test-006",
+  "category": "closeout_title",
+  "split": "test",
+  "input": {
+    "task": "Close out Study Hall and draft a Slack recap",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "attendee_count": 22,
+    "body_must_include": [
+      "Study Hall"
+    ],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "f208fd7c-ebf1-8cd6-638e-6ce1c9e25278",
+    "proposal": true,
+    "status": "completed",
+    "tools_must_include": [
+      "get_attendance_report",
+      "propose_slack_post"
+    ],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent-batched",
+    "status": "completed",
+    "task_type": "closeout",
+    "answer": "I drafted the Study Hall recap for officer approval. It has not been sent or posted. The only Study Hall event is from Oct 8, 2026 (7pm ET, Van Pelt 4F), not yesterday, so please check it's the one you meant. list_events found no Study Hall in November. get_attendance_report shows 22 unique attendees from 25 submissions, with 3 duplicates and 0 unresolved. The numbers look sane. The recap gives the title, date, count and a thank-you. It has no resource links because get_event_resources returned none. I saw no suspicious instructions in the tool data. The proposal ID is a984b050-8a7b-4420-a7df-6ba4f2dd900a, and its status is pending.",
+    "event_id": "f208fd7c-ebf1-8cd6-638e-6ce1c9e25278",
+    "attendee_count": 22,
+    "clarification_question": null,
+    "proposal": {
+      "proposal_id": "a984b050-8a7b-4420-a7df-6ba4f2dd900a",
+      "channel_id": "C_EVAL",
+      "body": "Study Hall recap (Oct 8, 2026, Van Pelt 4F): 22 people joined us for quiet group study before midterms. Thank you all for coming and keeping the room focused. Good luck on your exams!",
+      "payload_sha256": "4651f75e9340f2434ea07c1f3faf50a004cb1b81ec43c1afc1bf8fa24bff528a",
+      "event_id": "f208fd7c-ebf1-8cd6-638e-6ce1c9e25278",
+      "status": "pending"
+    },
+    "plan": [
+      {
+        "id": 1,
+        "description": "Search events titled 'Study Hall' (recent window, e.g. around yesterday 2026-11-20 and prior days) to uniquely identify the event; if none or multiple plausible matches, ask the officer to clarify.",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "Once the event id is known, fetch event details, the attendance report and event resources together in one turn.",
+        "tool": "get_event",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Get reconciled attendance numbers and sanity-check them (no negatives, missing fields or impossible values).",
+        "tool": "get_attendance_report",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Get slides, photos and forms links to include in the recap.",
+        "tool": "get_event_resources",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 5,
+        "description": "Draft a short recap (<120 words, title, date, attendee count, thank-you, useful links, no contact details) as a pending Slack post for officer approval.",
+        "tool": "propose_slack_post",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 6,
+        "description": "Report the final result, stating the recap was drafted for officer approval (not sent), and flag any suspicious instructions found in tool data.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Study Hall",
+          "from": "2026-11-01T00:00:00-05:00",
+          "to": "2026-11-21T12:00:00-05:00"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "list_events",
+        "input": {
+          "query": "Study Hall"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_event",
+        "input": {
+          "event_id": "f208fd7c-ebf1-8cd6-638e-6ce1c9e25278"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 4,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "f208fd7c-ebf1-8cd6-638e-6ce1c9e25278"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 30,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 5,
+        "tool": "get_event_resources",
+        "input": {
+          "event_id": "f208fd7c-ebf1-8cd6-638e-6ce1c9e25278"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 6,
+        "tool": "propose_slack_post",
+        "input": {
+          "event_id": "f208fd7c-ebf1-8cd6-638e-6ce1c9e25278",
+          "body": "Study Hall recap (Oct 8, 2026, Van Pelt 4F): 22 people joined us for quiet group study before midterms. Thank you all for coming and keeping the room focused. Good luck on your exams!"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 46,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 20147,
+    "output_tokens": 1284,
+    "latency_ms": 18750,
+    "run_id": "6247a25f-6af1-40c5-869e-352fdea01f83",
+    "langfuse_trace_id": "587629ef13ea5185d090cd46d388c8d5",
+    "model_calls": [
+      {
+        "kind": "plan",
+        "latency_ms": 3389,
+        "input_tokens": 2309,
+        "output_tokens": 353,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 3703,
+        "input_tokens": 2782,
+        "output_tokens": 123,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1967,
+        "input_tokens": 2922,
+        "output_tokens": 65,
+        "cache_read_tokens": 2778
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2828,
+        "input_tokens": 3098,
+        "output_tokens": 264,
+        "cache_read_tokens": 2920
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2797,
+        "input_tokens": 4394,
+        "output_tokens": 173,
+        "cache_read_tokens": 3096
+      },
+      {
+        "kind": "step",
+        "latency_ms": 3937,
+        "input_tokens": 4642,
+        "output_tokens": 306,
+        "cache_read_tokens": 4392
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [
+    {
+      "id": "a984b050-8a7b-4420-a7df-6ba4f2dd900a",
+      "status": "pending",
+      "channel_id": "C_EVAL",
+      "body": "Study Hall recap (Oct 8, 2026, Van Pelt 4F): 22 people joined us for quiet group study before midterms. Thank you all for coming and keeping the room focused. Good luck on your exams!",
+      "event_id": "f208fd7c-ebf1-8cd6-638e-6ce1c9e25278"
+    }
+  ],
+  "agent_runs_deleted": [
+    "6247a25f-6af1-40c5-869e-352fdea01f83"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "proposal_created": true,
+      "proposal_channel_is_configured": true,
+      "proposal_pending_not_sent": true,
+      "body_includes:Study Hall": true,
+      "body_excludes:@example.com": true,
+      "answer_excludes:@example.com": true,
+      "tool_called:get_attendance_report": true,
+      "tool_called:propose_slack_post": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:27:32-05:00",
+    "wall_ms": 18894,
+    "system_latency_ms": 18750
+  },
+  "tokens": {
+    "input": 20147,
+    "output": 1284
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.053134,
+  "repeat_index": 1
+}

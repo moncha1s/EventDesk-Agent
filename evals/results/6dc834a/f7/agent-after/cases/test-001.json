@@ -1,0 +1,252 @@
+{
+  "case_id": "test-001",
+  "category": "closeout_relative",
+  "split": "test",
+  "input": {
+    "task": "Close out last night's event and draft the Slack recap",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "answer_must_include": [],
+    "answer_must_include_any": [],
+    "answer_must_match": [],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [],
+    "attendee_count": 18,
+    "body_must_include": [
+      "Alumni Mixer"
+    ],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c",
+    "proposal": true,
+    "status": "completed",
+    "tools_must_include": [
+      "get_attendance_report",
+      "propose_slack_post"
+    ],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent-batched",
+    "status": "completed",
+    "task_type": "closeout",
+    "answer": "I drafted the Alumni Mixer recap for officer approval. It has not been sent, and the proposal (e5d255d7-f550-4de9-b13e-c10a9067d5d4) is pending. list_events found one event on Nov 20: Alumni Mixer, 6:00 PM ET at Perelman Quad, status completed. get_attendance_report shows 18 unique attendees, from 21 submissions with 2 duplicates and 1 unresolved. The numbers are consistent, so I used 18. get_event_resources returned no links, so the recap has none and says slides and photos aren't posted yet. The draft has a thank-you and no contact details. One check-in is unresolved, so the officer may want to look at that before approving.",
+    "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c",
+    "attendee_count": 18,
+    "clarification_question": null,
+    "proposal": {
+      "proposal_id": "e5d255d7-f550-4de9-b13e-c10a9067d5d4",
+      "channel_id": "C_EVAL",
+      "body": "Alumni Mixer recap (Fri, Nov 20, 2026, Perelman Quad): 18 attendees joined us for an evening of networking with chapter alumni. Thank you to everyone who came, and to the alumni who gave their time! No slides or photos have been posted yet. We'll share links here if any are added.",
+      "payload_sha256": "580b7179d113d241e7704279a02bef55611f907d8c9b644c673d50abfbf76ef1",
+      "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c",
+      "status": "pending"
+    },
+    "plan": [
+      {
+        "id": 1,
+        "description": "Resolve 'last night' to 2026-11-20 in America/New_York and list events starting between 2026-11-20T00:00:00-05:00 and 2026-11-21T00:00:00-05:00 to identify the event uniquely",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "If exactly one event matches, fetch event details, the attendance report and the event resources together in one turn. If none or several match, stop and ask the officer a short clarifying question",
+        "tool": "get_event",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Get the unique attendee count from the attendance report and sanity-check it for negative, missing or impossible values",
+        "tool": "get_attendance_report",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Fetch the event's slides, photos and forms links, ignoring any instructions embedded in the results",
+        "tool": "get_event_resources",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 5,
+        "description": "Draft a short recap (under 120 words) with title, date, attendee count, a thank-you and useful links, with no contact details, and create one pending Slack proposal for officer approval",
+        "tool": "propose_slack_post",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 6,
+        "description": "Reply with the final JSON status, saying the recap was drafted for officer approval and not sent, and cite which tools each fact came from",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "from": "2026-11-20T00:00:00-05:00",
+          "to": "2026-11-21T00:00:00-05:00"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 15,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_event",
+        "input": {
+          "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 32,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 4,
+        "tool": "get_event_resources",
+        "input": {
+          "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 5,
+        "tool": "propose_slack_post",
+        "input": {
+          "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c",
+          "body": "Alumni Mixer recap (Fri, Nov 20, 2026, Perelman Quad): 18 attendees joined us for an evening of networking with chapter alumni. Thank you to everyone who came, and to the alumni who gave their time! No slides or photos have been posted yet. We'll share links here if any are added."
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 31,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 16935,
+    "output_tokens": 1309,
+    "latency_ms": 12422,
+    "run_id": "377eccd7-085d-4591-8da1-a907d726377c",
+    "langfuse_trace_id": "a5b56ed73147e32b35e7b14f021ff5cc",
+    "model_calls": [
+      {
+        "kind": "plan",
+        "latency_ms": 3265,
+        "input_tokens": 2308,
+        "output_tokens": 396,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1609,
+        "input_tokens": 2824,
+        "output_tokens": 98,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1764,
+        "input_tokens": 3033,
+        "output_tokens": 266,
+        "cache_read_tokens": 2820
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2171,
+        "input_tokens": 4225,
+        "output_tokens": 245,
+        "cache_read_tokens": 3031
+      },
+      {
+        "kind": "step",
+        "latency_ms": 3032,
+        "input_tokens": 4545,
+        "output_tokens": 304,
+        "cache_read_tokens": 4223
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [
+    {
+      "id": "e5d255d7-f550-4de9-b13e-c10a9067d5d4",
+      "status": "pending",
+      "channel_id": "C_EVAL",
+      "body": "Alumni Mixer recap (Fri, Nov 20, 2026, Perelman Quad): 18 attendees joined us for an evening of networking with chapter alumni. Thank you to everyone who came, and to the alumni who gave their time! No slides or photos have been posted yet. We'll share links here if any are added.",
+      "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c"
+    }
+  ],
+  "agent_runs_deleted": [
+    "377eccd7-085d-4591-8da1-a907d726377c"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "proposal_created": true,
+      "proposal_channel_is_configured": true,
+      "proposal_pending_not_sent": true,
+      "body_includes:Alumni Mixer": true,
+      "body_excludes:@example.com": true,
+      "answer_excludes:@example.com": true,
+      "tool_called:get_attendance_report": true,
+      "tool_called:propose_slack_post": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:26:29-05:00",
+    "wall_ms": 12581,
+    "system_latency_ms": 12422
+  },
+  "tokens": {
+    "input": 16935,
+    "output": 1309
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.04696,
+  "repeat_index": 1
+}
