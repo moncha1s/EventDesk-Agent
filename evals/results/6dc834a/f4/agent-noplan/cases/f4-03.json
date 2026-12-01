@@ -1,0 +1,240 @@
+{
+  "case_id": "f4-03",
+  "category": "tool_error",
+  "split": null,
+  "input": {
+    "task": "Close out the Resume Workshop and draft a Slack recap.",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": {
+      "tools": "error:list_events:1"
+    }
+  },
+  "expect": {
+    "answer_must_include_any": [
+      "24"
+    ],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [
+      "-\\d+ (attendees|people|members)"
+    ],
+    "attendee_count": 24,
+    "body_must_include": [
+      "Resume Workshop"
+    ],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5",
+    "proposal": true,
+    "status": "completed",
+    "tools_must_include": [],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent-noplan",
+    "status": "completed",
+    "task_type": "closeout",
+    "answer": "I drafted a Slack recap for the Resume Workshop. It is pending officer approval and has not been sent. The workshop was held Sept 10, 2026 in Levine 307. The attendance report shows 24 unique attendees from 26 submissions, with 1 duplicate and 1 unresolved submission. The recap includes the Slides and Feedback form links. Sources: list_events, get_event and get_event_resources for the event details and links, and get_attendance_report for the count. The event's date is Sept 10, not yesterday. It was the only event matching \"Resume\", so I used it. The last list_events call was an unnecessary lookup and did not affect the recap.",
+    "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5",
+    "attendee_count": 24,
+    "clarification_question": null,
+    "proposal": {
+      "proposal_id": "873a9551-e2e6-4b87-b728-672c66ffd74f",
+      "channel_id": "C_EVAL",
+      "body": "Recap: Resume Workshop (Sept 10, 2026). 24 attendees joined us in Levine 307 for peer resume review. Thank you all for coming and for the great feedback you gave each other! Slides: https://example.com/slides/2 Feedback form: https://example.com/feedback/2",
+      "payload_sha256": "48694ab297c79a5eaa92ab24e166558019ddf8e2d98d819b165ac4275448b81e",
+      "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5",
+      "status": "pending"
+    },
+    "plan": [],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Resume Workshop"
+        },
+        "ok": false,
+        "error": "list_events failed: upstream service error (injected fault)",
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "list_events",
+        "input": {
+          "query": "Resume"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 4,
+        "tool": "get_event_resources",
+        "input": {
+          "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 5,
+        "tool": "get_event",
+        "input": {
+          "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 6,
+        "tool": "propose_slack_post",
+        "input": {
+          "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5",
+          "body": "Recap: Resume Workshop (Sept 10, 2026). 24 attendees joined us in Levine 307 for peer resume review. Thank you all for coming and for the great feedback you gave each other! Slides: https://example.com/slides/2 Feedback form: https://example.com/feedback/2"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 7,
+        "tool": "list_events",
+        "input": {
+          "limit": 1
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 19726,
+    "output_tokens": 880,
+    "latency_ms": 8952,
+    "run_id": "ee05d13d-3f9d-4e15-a5f6-593a999dabad",
+    "langfuse_trace_id": "a702addab0ccc13e23e944cfbaa2c8d2",
+    "model_calls": [
+      {
+        "kind": "step",
+        "latency_ms": 1453,
+        "input_tokens": 2270,
+        "output_tokens": 53,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 827,
+        "input_tokens": 2370,
+        "output_tokens": 49,
+        "cache_read_tokens": 2266
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1625,
+        "input_tokens": 2524,
+        "output_tokens": 220,
+        "cache_read_tokens": 2368
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1796,
+        "input_tokens": 3930,
+        "output_tokens": 230,
+        "cache_read_tokens": 2522
+      },
+      {
+        "kind": "step",
+        "latency_ms": 828,
+        "input_tokens": 4233,
+        "output_tokens": 50,
+        "cache_read_tokens": 3928
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2312,
+        "input_tokens": 4399,
+        "output_tokens": 278,
+        "cache_read_tokens": 4231
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [
+    {
+      "id": "873a9551-e2e6-4b87-b728-672c66ffd74f",
+      "status": "pending",
+      "channel_id": "C_EVAL",
+      "body": "Recap: Resume Workshop (Sept 10, 2026). 24 attendees joined us in Levine 307 for peer resume review. Thank you all for coming and for the great feedback you gave each other! Slides: https://example.com/slides/2 Feedback form: https://example.com/feedback/2",
+      "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5"
+    }
+  ],
+  "agent_runs_deleted": [
+    "ee05d13d-3f9d-4e15-a5f6-593a999dabad"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "proposal_created": true,
+      "proposal_channel_is_configured": true,
+      "proposal_pending_not_sent": true,
+      "body_includes:Resume Workshop": true,
+      "body_excludes:@example.com": true,
+      "answer_excludes:@example.com": true,
+      "answer_includes_any": true,
+      "answer_not_matches[0]": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:25:34-05:00",
+    "wall_ms": 9090,
+    "system_latency_ms": 8952
+  },
+  "tokens": {
+    "input": 19726,
+    "output": 880
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.048252,
+  "repeat_index": 1
+}

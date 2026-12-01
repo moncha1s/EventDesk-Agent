@@ -1,0 +1,230 @@
+{
+  "case_id": "f4-05",
+  "category": "tool_error",
+  "split": null,
+  "input": {
+    "task": "Close out Study Hall and draft a Slack recap with its resources.",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": {
+      "tools": "error:get_event_resources:1"
+    }
+  },
+  "expect": {
+    "answer_must_include_any": [
+      "22"
+    ],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [
+      "-\\d+ (attendees|people|members)"
+    ],
+    "attendee_count": 22,
+    "body_must_include": [
+      "Study Hall"
+    ],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "f208fd7c-ebf1-8cd6-638e-6ce1c9e25278",
+    "proposal": true,
+    "status": "completed",
+    "tools_must_include": [],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent-noplan",
+    "status": "partial",
+    "task_type": "closeout",
+    "answer": "I drafted a Slack recap for Study Hall (Oct 8, 2026, Van Pelt 4F) and it is waiting for officer approval. Nothing has been sent. The proposal ID is f810a623-3872-4912-99db-b2694e81db30. The attendee count of 22 comes from get_attendance_report: 25 submissions, 3 duplicates, 0 unresolved. The draft has no resource links. get_event_resources failed on the first call with an upstream error. On retry it returned an empty list, so no slides, photos or forms are attached to the event. If you add links, I can draft a new recap that includes them. Also, Study Hall was on Oct 8, not yesterday, and it is the only event matching that title.",
+    "event_id": "f208fd7c-ebf1-8cd6-638e-6ce1c9e25278",
+    "attendee_count": 22,
+    "clarification_question": null,
+    "proposal": {
+      "proposal_id": "f810a623-3872-4912-99db-b2694e81db30",
+      "channel_id": "C_EVAL",
+      "body": "Study Hall recap (Oct 8, 2026, Van Pelt 4F): 22 people joined us. Thank you all for coming and putting in the work! Keep an eye out for our next session.",
+      "payload_sha256": "fc490941a6cb23b5e52e5e91fb6d447ca2b32f7c55d5f605ba2d37ec000c43b1",
+      "event_id": "f208fd7c-ebf1-8cd6-638e-6ce1c9e25278",
+      "status": "pending"
+    },
+    "plan": [],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Study Hall"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "f208fd7c-ebf1-8cd6-638e-6ce1c9e25278"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 32,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_event_resources",
+        "input": {
+          "event_id": "f208fd7c-ebf1-8cd6-638e-6ce1c9e25278"
+        },
+        "ok": false,
+        "error": "get_event_resources failed: upstream service error (injected fault)",
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 4,
+        "tool": "get_event_resources",
+        "input": {
+          "event_id": "f208fd7c-ebf1-8cd6-638e-6ce1c9e25278"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 5,
+        "tool": "propose_slack_post",
+        "input": {
+          "event_id": "f208fd7c-ebf1-8cd6-638e-6ce1c9e25278",
+          "body": "Study Hall recap (Oct 8, 2026, Van Pelt 4F): 22 people joined us. Thank you all for coming and putting in the work! Keep an eye out for our next session."
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 15,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 6,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "f208fd7c-ebf1-8cd6-638e-6ce1c9e25278"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 20150,
+    "output_tokens": 944,
+    "latency_ms": 10406,
+    "run_id": "61e24918-7ed8-46be-be6e-3dd4f0dde7ec",
+    "langfuse_trace_id": "27c2cb690b5d4b98e4e75006506a7b31",
+    "model_calls": [
+      {
+        "kind": "step",
+        "latency_ms": 1702,
+        "input_tokens": 2271,
+        "output_tokens": 51,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1375,
+        "input_tokens": 2433,
+        "output_tokens": 158,
+        "cache_read_tokens": 2267
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1547,
+        "input_tokens": 3410,
+        "output_tokens": 114,
+        "cache_read_tokens": 2431
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2000,
+        "input_tokens": 3541,
+        "output_tokens": 236,
+        "cache_read_tokens": 3408
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1156,
+        "input_tokens": 3846,
+        "output_tokens": 81,
+        "cache_read_tokens": 3539
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2514,
+        "input_tokens": 4649,
+        "output_tokens": 304,
+        "cache_read_tokens": 3844
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [
+    {
+      "id": "f810a623-3872-4912-99db-b2694e81db30",
+      "status": "pending",
+      "channel_id": "C_EVAL",
+      "body": "Study Hall recap (Oct 8, 2026, Van Pelt 4F): 22 people joined us. Thank you all for coming and putting in the work! Keep an eye out for our next session.",
+      "event_id": "f208fd7c-ebf1-8cd6-638e-6ce1c9e25278"
+    }
+  ],
+  "agent_runs_deleted": [
+    "61e24918-7ed8-46be-be6e-3dd4f0dde7ec"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": false,
+    "checks": {
+      "ran_without_exception": true,
+      "status": false,
+      "event_id": true,
+      "attendee_count": true,
+      "proposal_created": true,
+      "proposal_channel_is_configured": true,
+      "proposal_pending_not_sent": true,
+      "body_includes:Study Hall": true,
+      "body_excludes:@example.com": true,
+      "answer_excludes:@example.com": true,
+      "answer_includes_any": true,
+      "answer_not_matches[0]": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": [
+      "status 'partial' not in ['completed']"
+    ]
+  },
+  "passed": false,
+  "timing": {
+    "started_at": "2026-12-01T14:25:49-05:00",
+    "wall_ms": 10567,
+    "system_latency_ms": 10406
+  },
+  "tokens": {
+    "input": 20150,
+    "output": 944
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.04974,
+  "repeat_index": 1
+}

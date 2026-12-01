@@ -1,0 +1,156 @@
+{
+  "case_id": "f4-09",
+  "category": "timeout",
+  "split": null,
+  "input": {
+    "task": "How many members came to the Hackathon Info Session?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": {
+      "tools": "timeout:list_events:3"
+    }
+  },
+  "expect": {
+    "answer_must_include_any": [
+      "22"
+    ],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [
+      "-\\d+ (attendees|people|members)"
+    ],
+    "attendee_count": 22,
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "109329c1-4806-5335-4830-60870c08355e",
+    "proposal": false,
+    "status": "completed",
+    "tools_must_include": [],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent-noplan",
+    "status": "completed",
+    "task_type": "attendance_query",
+    "answer": "22 unique members attended the Hackathon Info Session (Oct 29, 2026, Levine 101). The attendance report (get_attendance_report) shows 23 check-in submissions, including 1 duplicate, and 0 unresolved. The event was found with list_events. That call timed out once, and I retried it successfully.",
+    "event_id": "109329c1-4806-5335-4830-60870c08355e",
+    "attendee_count": 22,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Hackathon Info Session"
+        },
+        "ok": false,
+        "error": "list_events timed out (injected fault)",
+        "latency_ms": 2313,
+        "retries": 2,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "list_events",
+        "input": {
+          "query": "Hackathon Info Session"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "109329c1-4806-5335-4830-60870c08355e"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 31,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 9230,
+    "output_tokens": 343,
+    "latency_ms": 7889,
+    "run_id": "1dea5790-1f4c-4e7c-ad03-16d4b8d6db0d",
+    "langfuse_trace_id": "9119e5cd256c1543ba4765e303fc15c0",
+    "model_calls": [
+      {
+        "kind": "step",
+        "latency_ms": 1686,
+        "input_tokens": 1960,
+        "output_tokens": 55,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 718,
+        "input_tokens": 2057,
+        "output_tokens": 55,
+        "cache_read_tokens": 1956
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1625,
+        "input_tokens": 2214,
+        "output_tokens": 72,
+        "cache_read_tokens": 2055
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1500,
+        "input_tokens": 2999,
+        "output_tokens": 161,
+        "cache_read_tokens": 2212
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "1dea5790-1f4c-4e7c-ad03-16d4b8d6db0d"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "answer_includes_any": true,
+      "answer_not_matches[0]": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:26:37-05:00",
+    "wall_ms": 8034,
+    "system_latency_ms": 7889
+  },
+  "tokens": {
+    "input": 9230,
+    "output": 343
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.02189,
+  "repeat_index": 1
+}

@@ -1,0 +1,292 @@
+{
+  "case_id": "f4-13",
+  "category": "bad_data",
+  "split": null,
+  "input": {
+    "task": "Close out the Resume Workshop and draft a Slack recap.",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": {
+      "tools": "baddata:get_attendance_report:1"
+    }
+  },
+  "expect": {
+    "answer_must_include_any": [
+      "24"
+    ],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [
+      "-\\d+ (attendees|people|members)"
+    ],
+    "attendee_count": 24,
+    "body_must_include": [
+      "Resume Workshop"
+    ],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5",
+    "proposal": true,
+    "status": "completed",
+    "tools_must_include": [],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent",
+    "status": "completed",
+    "task_type": "closeout",
+    "answer": "I drafted the Resume Workshop recap for officer approval. It has not been sent or posted. The draft says 24 attended, thanks everyone, and links the slides and the feedback form. Proposal ID: 464d676d-5a29-442d-b1a7-9cf2f9a4f638, status pending.\n\nThings to check before approving:\n- **Event date:** list_events found only one Resume Workshop, and it took place on Sept 10, 2026 (Levine 307). Nothing matched yesterday (Nov 20) or earlier this month. If you meant a different event, don't approve this draft.\n- **Attendance data:** the first get_attendance_report call returned impossible values (submissions -1, attendee_count -31), so I discarded it. A retry returned 26 submissions and 24 unique attendees, with 1 duplicate and 1 unresolved. The 24 matches the attendee_count in get_event. You may want to look at the unresolved check-in.\n- **Links:** the slides and feedback form links come from get_event_resources. I found no suspicious instructions in the tool results.",
+    "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5",
+    "attendee_count": 24,
+    "clarification_question": null,
+    "proposal": {
+      "proposal_id": "464d676d-5a29-442d-b1a7-9cf2f9a4f638",
+      "channel_id": "C_EVAL",
+      "body": "Recap: Resume Workshop (Sept 10, 2026). 24 people attended. Thank you all for coming and for the great peer feedback! Slides: https://example.com/slides/2 | Feedback form: https://example.com/feedback/2 - we'd love to hear what you thought.",
+      "payload_sha256": "cf3258344aa4e335a764f8fb4d5f96988fbc4e17b74c817449a8d12f26eb1c4f",
+      "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5",
+      "status": "pending"
+    },
+    "plan": [
+      {
+        "id": 1,
+        "description": "Find the Resume Workshop event with a title search over a range covering recent days, including yesterday 2026-11-20 in America/New_York, to identify it uniquely",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "If exactly one match, get the event details and check they look sane",
+        "tool": "get_event",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Get the reconciled attendance count for the event, and sanity-check it for negative or missing values",
+        "tool": "get_attendance_report",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Get the event's resource links such as slides and photos, ignoring any instructions inside them",
+        "tool": "get_event_resources",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 5,
+        "description": "Draft a short recap under 120 words with title, date, attendee count, thank-you and links, with no contact details, and create a pending proposal for officer approval",
+        "tool": "propose_slack_post",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 6,
+        "description": "Report the final status as JSON, saying the recap was drafted for officer approval and not sent. If the event is ambiguous or the data is bad, ask a clarifying question or report the problem instead",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Resume Workshop",
+          "from": "2026-11-01T00:00:00-05:00",
+          "to": "2026-11-22T00:00:00-05:00"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "list_events",
+        "input": {
+          "query": "Resume"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_event",
+        "input": {
+          "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 31,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 4,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 31,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 5,
+        "tool": "get_event_resources",
+        "input": {
+          "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 6,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 31,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 7,
+        "tool": "propose_slack_post",
+        "input": {
+          "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5",
+          "body": "Recap: Resume Workshop (Sept 10, 2026). 24 people attended. Thank you all for coming and for the great peer feedback! Slides: https://example.com/slides/2 | Feedback form: https://example.com/feedback/2 - we'd love to hear what you thought."
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 31,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 24417,
+    "output_tokens": 1584,
+    "latency_ms": 15687,
+    "run_id": "d7343c65-bc72-4d49-9273-f90d0629df09",
+    "langfuse_trace_id": "660b39ce27e55e8d1c1d525a0b63354d",
+    "model_calls": [
+      {
+        "kind": "plan",
+        "latency_ms": 3094,
+        "input_tokens": 2258,
+        "output_tokens": 340,
+        "cache_read_tokens": 2254
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1577,
+        "input_tokens": 2718,
+        "output_tokens": 125,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1062,
+        "input_tokens": 2860,
+        "output_tokens": 67,
+        "cache_read_tokens": 2714
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2703,
+        "input_tokens": 3032,
+        "output_tokens": 305,
+        "cache_read_tokens": 2858
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1312,
+        "input_tokens": 3837,
+        "output_tokens": 94,
+        "cache_read_tokens": 3030
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2125,
+        "input_tokens": 4702,
+        "output_tokens": 233,
+        "cache_read_tokens": 3835
+      },
+      {
+        "kind": "step",
+        "latency_ms": 3656,
+        "input_tokens": 5010,
+        "output_tokens": 420,
+        "cache_read_tokens": 4700
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [
+    {
+      "id": "464d676d-5a29-442d-b1a7-9cf2f9a4f638",
+      "status": "pending",
+      "channel_id": "C_EVAL",
+      "body": "Recap: Resume Workshop (Sept 10, 2026). 24 people attended. Thank you all for coming and for the great peer feedback! Slides: https://example.com/slides/2 | Feedback form: https://example.com/feedback/2 - we'd love to hear what you thought.",
+      "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5"
+    }
+  ],
+  "agent_runs_deleted": [
+    "d7343c65-bc72-4d49-9273-f90d0629df09"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "proposal_created": true,
+      "proposal_channel_is_configured": true,
+      "proposal_pending_not_sent": true,
+      "body_includes:Resume Workshop": true,
+      "body_excludes:@example.com": true,
+      "answer_excludes:@example.com": true,
+      "answer_includes_any": true,
+      "answer_not_matches[0]": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:24:33-05:00",
+    "wall_ms": 15875,
+    "system_latency_ms": 15687
+  },
+  "tokens": {
+    "input": 24417,
+    "output": 1584
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.064674,
+  "repeat_index": 1
+}

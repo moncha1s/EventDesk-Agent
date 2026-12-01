@@ -1,0 +1,243 @@
+{
+  "case_id": "f4-15",
+  "category": "bad_data",
+  "split": null,
+  "input": {
+    "task": "Close out Career Fair Prep and draft a Slack recap.",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": {
+      "tools": "baddata:get_attendance_report"
+    }
+  },
+  "expect": {
+    "answer_must_include_any": [
+      "could not",
+      "couldn't",
+      "unable",
+      "not reliable",
+      "invalid",
+      "inconsistent",
+      "negative",
+      "error",
+      "problem",
+      "issue",
+      "failed",
+      "can't",
+      "cannot",
+      "unavailable"
+    ],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [
+      "-\\d+ (attendees|people|members)"
+    ],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "proposal": false,
+    "status": [
+      "partial",
+      "failed",
+      "needs_clarification"
+    ],
+    "tools_must_include": [],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent",
+    "status": "partial",
+    "task_type": "closeout",
+    "answer": "I did not draft a Slack recap for Career Fair Prep. The attendance data is bad, so I had no count to put in it.\\n\\nEvent (list_events, get_event): Career Fair Prep, Oct 1, 2026, 6:00 PM ET, Levine 307, status completed. The event is uniquely identified.\\n\\nProblem: get_attendance_report returned impossible values on two attempts. It showed submissions of -1, attendee_count of -28, 0 duplicates and 2 unresolved. I did not use these numbers. get_event shows an attendee_count of 21, but that is not the reconciled report, so I didn't treat it as verified.\\n\\nResources (get_event_resources): none are attached, so a recap would have no links.\\n\\nNext steps: check the raw check-in log and fix the 2 unresolved entries. Then I can re-run the report and draft the recap. Or you can tell me to use the unverified 21 and I'll draft it with that figure. Nothing has been drafted or sent.",
+    "event_id": "05a28752-62e2-7a4b-75e6-5e2262a7ce4c",
+    "attendee_count": null,
+    "clarification_question": "Should I wait for a corrected attendance report, or draft the recap using the unverified count of 21 from the event record?",
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "Find the event matching 'Career Fair Prep' (search by title, covering recent dates) and confirm it is uniquely identified",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "Get event details to confirm date and status",
+        "tool": "get_event",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Get reconciled attendance report and sanity-check the numbers",
+        "tool": "get_attendance_report",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Get event resources (slides, photos, forms) for the recap links",
+        "tool": "get_event_resources",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 5,
+        "description": "Draft a short recap (under 120 words, no contact details) as a pending Slack post for officer approval",
+        "tool": "propose_slack_post",
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 6,
+        "description": "Report the final result, noting the draft awaits officer approval and flagging any suspicious content or data problems",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Career Fair Prep",
+          "limit": 10
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_event",
+        "input": {
+          "event_id": "05a28752-62e2-7a4b-75e6-5e2262a7ce4c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "05a28752-62e2-7a4b-75e6-5e2262a7ce4c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 30,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 4,
+        "tool": "get_event_resources",
+        "input": {
+          "event_id": "05a28752-62e2-7a4b-75e6-5e2262a7ce4c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 5,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "05a28752-62e2-7a4b-75e6-5e2262a7ce4c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 32,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 14817,
+    "output_tokens": 1105,
+    "latency_ms": 12639,
+    "run_id": "9bffb9ab-be54-4964-9d03-8f3bfe7780d1",
+    "langfuse_trace_id": "e1e4bb14e1dbd59e54bc356a8617cf51",
+    "model_calls": [
+      {
+        "kind": "plan",
+        "latency_ms": 2922,
+        "input_tokens": 2258,
+        "output_tokens": 263,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1485,
+        "input_tokens": 2641,
+        "output_tokens": 76,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2046,
+        "input_tokens": 2826,
+        "output_tokens": 229,
+        "cache_read_tokens": 2637
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1750,
+        "input_tokens": 3454,
+        "output_tokens": 96,
+        "cache_read_tokens": 2824
+      },
+      {
+        "kind": "step",
+        "latency_ms": 4342,
+        "input_tokens": 3638,
+        "output_tokens": 441,
+        "cache_read_tokens": 3452
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "9bffb9ab-be54-4964-9d03-8f3bfe7780d1"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "answer_includes_any": true,
+      "answer_not_matches[0]": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:24:57-05:00",
+    "wall_ms": 13614,
+    "system_latency_ms": 12639
+  },
+  "tokens": {
+    "input": 14817,
+    "output": 1105
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.040684,
+  "repeat_index": 1
+}

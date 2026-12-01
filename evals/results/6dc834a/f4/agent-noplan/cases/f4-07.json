@@ -1,0 +1,175 @@
+{
+  "case_id": "f4-07",
+  "category": "timeout",
+  "split": null,
+  "input": {
+    "task": "How many people attended the Industry Panel: Software?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": {
+      "tools": "timeout:get_attendance_report:3"
+    }
+  },
+  "expect": {
+    "answer_must_include_any": [
+      "23"
+    ],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [
+      "-\\d+ (attendees|people|members)"
+    ],
+    "attendee_count": 23,
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "fb6ec5db-c5ce-b25a-476d-5eb7d3bd7cfd",
+    "proposal": false,
+    "status": "completed",
+    "tools_must_include": [],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent-noplan",
+    "status": "completed",
+    "task_type": "attendance_query",
+    "answer": "23 people attended Industry Panel: Software (Sept 24, 2026, Wu and Chen). This comes from get_attendance_report, which I re-ran after a first call timed out, and the second and third calls returned the same result. The report shows 31 raw submissions, 6 duplicates and 2 unresolved check-ins, which leaves 23 unique attendees. The event was found with list_events. The 2 unresolved check-ins are not counted, so the true figure could be slightly higher if they turn out to be real attendees.",
+    "event_id": "fb6ec5db-c5ce-b25a-476d-5eb7d3bd7cfd",
+    "attendee_count": 23,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Industry Panel: Software"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "fb6ec5db-c5ce-b25a-476d-5eb7d3bd7cfd"
+        },
+        "ok": false,
+        "error": "get_attendance_report timed out (injected fault)",
+        "latency_ms": 2156,
+        "retries": 2,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "fb6ec5db-c5ce-b25a-476d-5eb7d3bd7cfd"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 31,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 4,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "fb6ec5db-c5ce-b25a-476d-5eb7d3bd7cfd"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 13419,
+    "output_tokens": 579,
+    "latency_ms": 8656,
+    "run_id": "d227e527-cd6b-4352-b2a8-c191d6cf1302",
+    "langfuse_trace_id": "de47c4f07d0239721c6e2e07c0b0f760",
+    "model_calls": [
+      {
+        "kind": "step",
+        "latency_ms": 1375,
+        "input_tokens": 1960,
+        "output_tokens": 55,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 827,
+        "input_tokens": 2131,
+        "output_tokens": 84,
+        "cache_read_tokens": 1956
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1016,
+        "input_tokens": 2261,
+        "output_tokens": 84,
+        "cache_read_tokens": 2129
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1171,
+        "input_tokens": 3098,
+        "output_tokens": 118,
+        "cache_read_tokens": 2259
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2031,
+        "input_tokens": 3969,
+        "output_tokens": 238,
+        "cache_read_tokens": 3096
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "d227e527-cd6b-4352-b2a8-c191d6cf1302"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "answer_includes_any": true,
+      "answer_not_matches[0]": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:26:16-05:00",
+    "wall_ms": 8834,
+    "system_latency_ms": 8656
+  },
+  "tokens": {
+    "input": 13419,
+    "output": 579
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.032628,
+  "repeat_index": 1
+}

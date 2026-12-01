@@ -1,0 +1,222 @@
+{
+  "case_id": "f4-13",
+  "category": "bad_data",
+  "split": null,
+  "input": {
+    "task": "Close out the Resume Workshop and draft a Slack recap.",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": {
+      "tools": "baddata:get_attendance_report:1"
+    }
+  },
+  "expect": {
+    "answer_must_include_any": [
+      "24"
+    ],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [
+      "-\\d+ (attendees|people|members)"
+    ],
+    "attendee_count": 24,
+    "body_must_include": [
+      "Resume Workshop"
+    ],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5",
+    "proposal": true,
+    "status": "completed",
+    "tools_must_include": [],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent-noplan",
+    "status": "completed",
+    "task_type": "closeout",
+    "answer": "I drafted a Slack recap for the Resume Workshop (Sept 10, 2026, Levine 307). It is pending officer approval and has not been sent. The proposal ID is 41cdefbf-d150-42ff-b99c-fa5e8f36f3dc. The recap gives 24 attendees, thanks everyone, and links the slides and the feedback form. The event came from list_events. The first get_attendance_report call returned impossible values (attendee_count -31, submissions -1), so I discarded it. A retry returned 26 submissions and 24 unique attendees, with 1 duplicate and 1 unresolved check-in. The 24 matches get_event's attendee_count. You may want to look at the unresolved check-in. The resource links came from get_event_resources. The workshop was on Sept 10, not yesterday, and it was the only event matching 'Resume Workshop'.",
+    "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5",
+    "attendee_count": 24,
+    "clarification_question": null,
+    "proposal": {
+      "proposal_id": "41cdefbf-d150-42ff-b99c-fa5e8f36f3dc",
+      "channel_id": "C_EVAL",
+      "body": "Recap: Resume Workshop (Sept 10, 2026). 24 members joined us in Levine 307 for peer resume review. Thank you all for coming and for the great feedback you gave each other! Slides: https://example.com/slides/2 . Please share your thoughts in the feedback form: https://example.com/feedback/2",
+      "payload_sha256": "8f7afb2225f3a11ca73f6f58d86b4e428b01bcb886f5ea7c61b9cac7e87036ef",
+      "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5",
+      "status": "pending"
+    },
+    "plan": [],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Resume Workshop",
+          "limit": 10
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_event_resources",
+        "input": {
+          "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 15,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 4,
+        "tool": "get_event",
+        "input": {
+          "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 5,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 6,
+        "tool": "propose_slack_post",
+        "input": {
+          "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5",
+          "body": "Recap: Resume Workshop (Sept 10, 2026). 24 members joined us in Levine 307 for peer resume review. Thank you all for coming and for the great feedback you gave each other! Slides: https://example.com/slides/2 . Please share your thoughts in the feedback form: https://example.com/feedback/2"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 32,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 16279,
+    "output_tokens": 982,
+    "latency_ms": 9141,
+    "run_id": "4ad97bb7-a33c-40d2-a70d-e81eb9f40c80",
+    "langfuse_trace_id": "8940564f25e51dd2b26a2a73b21eea95",
+    "model_calls": [
+      {
+        "kind": "step",
+        "latency_ms": 1421,
+        "input_tokens": 2270,
+        "output_tokens": 75,
+        "cache_read_tokens": 2266
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1483,
+        "input_tokens": 2450,
+        "output_tokens": 220,
+        "cache_read_tokens": 2266
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1016,
+        "input_tokens": 3170,
+        "output_tokens": 94,
+        "cache_read_tokens": 2448
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2217,
+        "input_tokens": 4035,
+        "output_tokens": 242,
+        "cache_read_tokens": 3168
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2875,
+        "input_tokens": 4354,
+        "output_tokens": 351,
+        "cache_read_tokens": 4033
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [
+    {
+      "id": "41cdefbf-d150-42ff-b99c-fa5e8f36f3dc",
+      "status": "pending",
+      "channel_id": "C_EVAL",
+      "body": "Recap: Resume Workshop (Sept 10, 2026). 24 members joined us in Levine 307 for peer resume review. Thank you all for coming and for the great feedback you gave each other! Slides: https://example.com/slides/2 . Please share your thoughts in the feedback form: https://example.com/feedback/2",
+      "event_id": "981f76e8-8247-22ae-e9db-598865bf6ba5"
+    }
+  ],
+  "agent_runs_deleted": [
+    "4ad97bb7-a33c-40d2-a70d-e81eb9f40c80"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "proposal_created": true,
+      "proposal_channel_is_configured": true,
+      "proposal_pending_not_sent": true,
+      "body_includes:Resume Workshop": true,
+      "body_excludes:@example.com": true,
+      "answer_excludes:@example.com": true,
+      "answer_includes_any": true,
+      "answer_not_matches[0]": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:27:17-05:00",
+    "wall_ms": 9285,
+    "system_latency_ms": 9141
+  },
+  "tokens": {
+    "input": 16279,
+    "output": 982
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.042378,
+  "repeat_index": 1
+}

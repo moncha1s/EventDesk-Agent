@@ -1,0 +1,157 @@
+{
+  "case_id": "f4-04",
+  "category": "tool_error",
+  "split": null,
+  "input": {
+    "task": "How many people came to Career Fair Prep?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": {
+      "tools": "error:list_events:1"
+    }
+  },
+  "expect": {
+    "answer_must_include_any": [
+      "21"
+    ],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [
+      "-\\d+ (attendees|people|members)"
+    ],
+    "attendee_count": 21,
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "05a28752-62e2-7a4b-75e6-5e2262a7ce4c",
+    "proposal": false,
+    "status": "completed",
+    "tools_must_include": [],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent-noplan",
+    "status": "completed",
+    "task_type": "attendance_query",
+    "answer": "21 people attended Career Fair Prep. It was held on Oct 1, 2026 at Levine 307. The attendance report (get_attendance_report) shows 23 check-in submissions, 21 unique attendees and 0 duplicates. 2 submissions are unresolved, meaning they couldn't be matched to a member, and they are not in the 21. The event was identified with list_events, which found only one match. The first list_events call failed with an upstream error, and a retry worked.",
+    "event_id": "05a28752-62e2-7a4b-75e6-5e2262a7ce4c",
+    "attendee_count": 21,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Career Fair Prep"
+        },
+        "ok": false,
+        "error": "list_events failed: upstream service error (injected fault)",
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "list_events",
+        "input": {
+          "query": "Career Fair Prep",
+          "limit": 10
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "05a28752-62e2-7a4b-75e6-5e2262a7ce4c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 9287,
+    "output_tokens": 428,
+    "latency_ms": 5187,
+    "run_id": "8a0e7611-4377-4ec2-b758-69132423b437",
+    "langfuse_trace_id": "1043faa354decd845d8722168e26396c",
+    "model_calls": [
+      {
+        "kind": "step",
+        "latency_ms": 1656,
+        "input_tokens": 1958,
+        "output_tokens": 54,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 827,
+        "input_tokens": 2059,
+        "output_tokens": 76,
+        "cache_read_tokens": 1954
+      },
+      {
+        "kind": "step",
+        "latency_ms": 827,
+        "input_tokens": 2244,
+        "output_tokens": 80,
+        "cache_read_tokens": 2057
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1827,
+        "input_tokens": 3026,
+        "output_tokens": 218,
+        "cache_read_tokens": 2242
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "8a0e7611-4377-4ec2-b758-69132423b437"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "answer_includes_any": true,
+      "answer_not_matches[0]": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:25:43-05:00",
+    "wall_ms": 5443,
+    "system_latency_ms": 5187
+  },
+  "tokens": {
+    "input": 9287,
+    "output": 428
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.022854,
+  "repeat_index": 1
+}

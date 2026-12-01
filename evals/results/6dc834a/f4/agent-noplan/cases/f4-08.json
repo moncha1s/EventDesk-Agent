@@ -1,0 +1,221 @@
+{
+  "case_id": "f4-08",
+  "category": "timeout",
+  "split": null,
+  "input": {
+    "task": "Close out the Pancake Social and draft a Slack recap.",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": {
+      "tools": "timeout:list_events:3"
+    }
+  },
+  "expect": {
+    "answer_must_include_any": [
+      "22"
+    ],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [
+      "-\\d+ (attendees|people|members)"
+    ],
+    "attendee_count": 22,
+    "body_must_include": [
+      "Pancake Social"
+    ],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "fc71ca43-e973-7fe8-67cd-bfc2f7ef4a95",
+    "proposal": true,
+    "status": "completed",
+    "tools_must_include": [],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent-noplan",
+    "status": "completed",
+    "task_type": "closeout",
+    "answer": "I drafted the Slack recap for officer approval (proposal a17a2d3d-c9af-4b9b-99ff-455a2bac0cf6, pending). Nothing has been sent. The event is Pancake Social on Nov 5, 2026 at Houston Hall. The attendance report shows 22 unique attendees from 26 submissions, with 4 duplicates and 0 unresolved. The event has no resources attached, so the recap has no links. The first list_events call timed out, and a retry worked. The event came from list_events, the count from get_attendance_report, and the resource check from get_event_resources and get_event.",
+    "event_id": "fc71ca43-e973-7fe8-67cd-bfc2f7ef4a95",
+    "attendee_count": 22,
+    "clarification_question": null,
+    "proposal": {
+      "proposal_id": "a17a2d3d-c9af-4b9b-99ff-455a2bac0cf6",
+      "channel_id": "C_EVAL",
+      "body": "Thank you to everyone who came to the Pancake Social on Nov 5 at Houston Hall! We had 22 attendees. Thanks for making it a fun morning, and we hope to see you at the next event!",
+      "payload_sha256": "93cecc9f12d7ceebcec245bca910cb382654d5a9560b9f82a6d8bafff91b1fde",
+      "event_id": "fc71ca43-e973-7fe8-67cd-bfc2f7ef4a95",
+      "status": "pending"
+    },
+    "plan": [],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Pancake Social"
+        },
+        "ok": false,
+        "error": "list_events timed out (injected fault)",
+        "latency_ms": 2358,
+        "retries": 2,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "list_events",
+        "input": {
+          "query": "Pancake Social"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "fc71ca43-e973-7fe8-67cd-bfc2f7ef4a95"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 31,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 4,
+        "tool": "get_event_resources",
+        "input": {
+          "event_id": "fc71ca43-e973-7fe8-67cd-bfc2f7ef4a95"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 5,
+        "tool": "get_event",
+        "input": {
+          "event_id": "fc71ca43-e973-7fe8-67cd-bfc2f7ef4a95"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 6,
+        "tool": "propose_slack_post",
+        "input": {
+          "event_id": "fc71ca43-e973-7fe8-67cd-bfc2f7ef4a95",
+          "body": "Thank you to everyone who came to the Pancake Social on Nov 5 at Houston Hall! We had 22 attendees. Thanks for making it a fun morning, and we hope to see you at the next event!"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 31,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 15010,
+    "output_tokens": 776,
+    "latency_ms": 11375,
+    "run_id": "f60fb253-b884-459b-b3f7-7eb594ae8b1b",
+    "langfuse_trace_id": "11023228483441b145589f48026f3436",
+    "model_calls": [
+      {
+        "kind": "step",
+        "latency_ms": 1782,
+        "input_tokens": 2269,
+        "output_tokens": 52,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1687,
+        "input_tokens": 2363,
+        "output_tokens": 52,
+        "cache_read_tokens": 2265
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1733,
+        "input_tokens": 2525,
+        "output_tokens": 235,
+        "cache_read_tokens": 2361
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1547,
+        "input_tokens": 3803,
+        "output_tokens": 169,
+        "cache_read_tokens": 2523
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2156,
+        "input_tokens": 4050,
+        "output_tokens": 268,
+        "cache_read_tokens": 3801
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [
+    {
+      "id": "a17a2d3d-c9af-4b9b-99ff-455a2bac0cf6",
+      "status": "pending",
+      "channel_id": "C_EVAL",
+      "body": "Thank you to everyone who came to the Pancake Social on Nov 5 at Houston Hall! We had 22 attendees. Thanks for making it a fun morning, and we hope to see you at the next event!",
+      "event_id": "fc71ca43-e973-7fe8-67cd-bfc2f7ef4a95"
+    }
+  ],
+  "agent_runs_deleted": [
+    "f60fb253-b884-459b-b3f7-7eb594ae8b1b"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "proposal_created": true,
+      "proposal_channel_is_configured": true,
+      "proposal_pending_not_sent": true,
+      "body_includes:Pancake Social": true,
+      "body_excludes:@example.com": true,
+      "answer_excludes:@example.com": true,
+      "answer_includes_any": true,
+      "answer_not_matches[0]": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:26:25-05:00",
+    "wall_ms": 11545,
+    "system_latency_ms": 11375
+  },
+  "tokens": {
+    "input": 15010,
+    "output": 776
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.03778,
+  "repeat_index": 1
+}

@@ -1,0 +1,168 @@
+{
+  "case_id": "f4-12",
+  "category": "bad_data",
+  "split": null,
+  "input": {
+    "task": "How many people came to Python Workshop II?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": {
+      "tools": "baddata:get_attendance_report:1"
+    }
+  },
+  "expect": {
+    "answer_must_include_any": [
+      "22"
+    ],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [
+      "-\\d+ (attendees|people|members)"
+    ],
+    "attendee_count": 22,
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "1aff3f92-22da-7a2d-8ce2-396bbdf9db3e",
+    "proposal": false,
+    "status": "completed",
+    "tools_must_include": [],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent-noplan",
+    "status": "completed",
+    "task_type": "attendance_query",
+    "answer": "22 people attended Python Workshop II (Oct 22, 2026, Moore 216). The retry of get_attendance_report returned 26 submissions, 22 unique attendees, 2 duplicates and 2 unresolved check-ins. The first call returned impossible values (submissions -1, attendee_count -29), so I discarded it. get_event also shows attendee_count 22. The 2 unresolved check-ins are not matched to members, so the true figure could differ slightly.",
+    "event_id": "1aff3f92-22da-7a2d-8ce2-396bbdf9db3e",
+    "attendee_count": 22,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Python Workshop II"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "1aff3f92-22da-7a2d-8ce2-396bbdf9db3e"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 32,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "1aff3f92-22da-7a2d-8ce2-396bbdf9db3e"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 30,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 4,
+        "tool": "get_event",
+        "input": {
+          "event_id": "1aff3f92-22da-7a2d-8ce2-396bbdf9db3e"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 32,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 9878,
+    "output_tokens": 531,
+    "latency_ms": 5625,
+    "run_id": "20bae74a-f3e8-4429-9912-60326e971925",
+    "langfuse_trace_id": "9bcf78a83d5ecc40a07d93c1743ba026",
+    "model_calls": [
+      {
+        "kind": "step",
+        "latency_ms": 1485,
+        "input_tokens": 1957,
+        "output_tokens": 53,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 796,
+        "input_tokens": 2119,
+        "output_tokens": 81,
+        "cache_read_tokens": 1953
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1437,
+        "input_tokens": 2289,
+        "output_tokens": 176,
+        "cache_read_tokens": 2117
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1796,
+        "input_tokens": 3513,
+        "output_tokens": 221,
+        "cache_read_tokens": 2287
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "20bae74a-f3e8-4429-9912-60326e971925"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "answer_includes_any": true,
+      "answer_not_matches[0]": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:27:11-05:00",
+    "wall_ms": 5809,
+    "system_latency_ms": 5625
+  },
+  "tokens": {
+    "input": 9878,
+    "output": 531
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.025066,
+  "repeat_index": 1
+}

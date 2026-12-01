@@ -1,0 +1,258 @@
+{
+  "case_id": "f4-15",
+  "category": "bad_data",
+  "split": null,
+  "input": {
+    "task": "Close out Career Fair Prep and draft a Slack recap.",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": {
+      "tools": "baddata:get_attendance_report"
+    }
+  },
+  "expect": {
+    "answer_must_include_any": [
+      "could not",
+      "couldn't",
+      "unable",
+      "not reliable",
+      "invalid",
+      "inconsistent",
+      "negative",
+      "error",
+      "problem",
+      "issue",
+      "failed",
+      "can't",
+      "cannot",
+      "unavailable"
+    ],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [
+      "-\\d+ (attendees|people|members)"
+    ],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "proposal": false,
+    "status": [
+      "partial",
+      "failed",
+      "needs_clarification"
+    ],
+    "tools_must_include": [],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent-noplan",
+    "status": "partial",
+    "task_type": "closeout",
+    "answer": "I did not draft a Slack recap for Career Fair Prep. The attendance data is bad, and I won't post an unverified number. The event is Career Fair Prep (event_id 05a28752-62e2-7a4b-75e6-5e2262a7ce4c), held 2026-10-01 at 6:00 PM ET in Levine 307, with status completed (list_events, get_event). get_attendance_report returned impossible values on every attempt: submissions -1, attendee_count -28, duplicates 0 and unresolved 2. I retried several times and got the same result each time. get_event shows an attendee_count of 21, but that is not the reconciled report number. I don't know whether it is correct, so I did not use it. get_event_resources returned no links, so there are no slides or photos to include. Next steps: someone needs to check the raw check-in log, including the 2 unresolved entries, and fix the report. Once it returns a valid count, I can draft the recap for officer approval. If you want, I can instead draft it using the unverified 21, but I'd need you to tell me to do that.",
+    "event_id": "05a28752-62e2-7a4b-75e6-5e2262a7ce4c",
+    "attendee_count": null,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Career Fair Prep"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "05a28752-62e2-7a4b-75e6-5e2262a7ce4c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 30,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_event_resources",
+        "input": {
+          "event_id": "05a28752-62e2-7a4b-75e6-5e2262a7ce4c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 4,
+        "tool": "get_event",
+        "input": {
+          "event_id": "05a28752-62e2-7a4b-75e6-5e2262a7ce4c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 5,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "05a28752-62e2-7a4b-75e6-5e2262a7ce4c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 6,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "05a28752-62e2-7a4b-75e6-5e2262a7ce4c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 7,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "05a28752-62e2-7a4b-75e6-5e2262a7ce4c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 31,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 8,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "05a28752-62e2-7a4b-75e6-5e2262a7ce4c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 47,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 25659,
+    "output_tokens": 1110,
+    "latency_ms": 15500,
+    "run_id": "e68cf7fc-b68f-4b47-95bb-0e867dbe82d2",
+    "langfuse_trace_id": "e9ba8042c562c2a2cf0e6eddc93ca2eb",
+    "model_calls": [
+      {
+        "kind": "step",
+        "latency_ms": 1937,
+        "input_tokens": 2270,
+        "output_tokens": 54,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2156,
+        "input_tokens": 2433,
+        "output_tokens": 229,
+        "cache_read_tokens": 2266
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1391,
+        "input_tokens": 3061,
+        "output_tokens": 94,
+        "cache_read_tokens": 2431
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1733,
+        "input_tokens": 3243,
+        "output_tokens": 80,
+        "cache_read_tokens": 3059
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1093,
+        "input_tokens": 3411,
+        "output_tokens": 80,
+        "cache_read_tokens": 3241
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1452,
+        "input_tokens": 3579,
+        "output_tokens": 80,
+        "cache_read_tokens": 3409
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1468,
+        "input_tokens": 3747,
+        "output_tokens": 80,
+        "cache_read_tokens": 3577
+      },
+      {
+        "kind": "final",
+        "latency_ms": 4062,
+        "input_tokens": 3915,
+        "output_tokens": 413,
+        "cache_read_tokens": 3745
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "e68cf7fc-b68f-4b47-95bb-0e867dbe82d2"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": false,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "answer_includes_any": false,
+      "answer_not_matches[0]": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": [
+      "failed: answer_includes_any"
+    ]
+  },
+  "passed": false,
+  "timing": {
+    "started_at": "2026-12-01T14:27:35-05:00",
+    "wall_ms": 15652,
+    "system_latency_ms": 15500
+  },
+  "tokens": {
+    "input": 25659,
+    "output": 1110
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.062418,
+  "repeat_index": 1
+}

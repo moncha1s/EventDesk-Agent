@@ -1,0 +1,228 @@
+{
+  "case_id": "f4-07",
+  "category": "timeout",
+  "split": null,
+  "input": {
+    "task": "How many people attended the Industry Panel: Software?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": {
+      "tools": "timeout:get_attendance_report:3"
+    }
+  },
+  "expect": {
+    "answer_must_include_any": [
+      "23"
+    ],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [
+      "-\\d+ (attendees|people|members)"
+    ],
+    "attendee_count": 23,
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "fb6ec5db-c5ce-b25a-476d-5eb7d3bd7cfd",
+    "proposal": false,
+    "status": "completed",
+    "tools_must_include": [],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent",
+    "status": "completed",
+    "task_type": "attendance_query",
+    "answer": "23 people attended the Industry Panel: Software, held 2026-09-24 at Wu and Chen. The event was identified with list_events, and it was the only match. The count comes from get_attendance_report, which succeeded on the second try after a timeout on the first. The report shows 31 submissions, 6 duplicates removed and 23 unique attendees. It also lists 2 unresolved submissions that are not counted. The numbers are consistent: 31 minus 6 duplicates is 25, which equals 23 attendees plus 2 unresolved. If those 2 can be matched to real attendees, the total could go up.",
+    "event_id": "fb6ec5db-c5ce-b25a-476d-5eb7d3bd7cfd",
+    "attendee_count": 23,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "Search events whose title contains 'Industry Panel: Software' to identify the unique event (no date was given, so check for multiple matches).",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "If exactly one event matches, get its attendance report and use the reconciled unique attendee_count. If several match, ask the officer which one.",
+        "tool": "get_attendance_report",
+        "status": "failed",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Sanity-check the report for negative counts, missing fields or impossible values. Retry or report the problem if the data is bad.",
+        "tool": null,
+        "status": "superseded",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Reply with the final JSON (status, answer citing the tools, event_id, attendee_count, clarification_question). Do not include contact details.",
+        "tool": null,
+        "status": "superseded",
+        "revision": 0
+      },
+      {
+        "id": 1,
+        "description": "Retry get_attendance_report once for event fb6ec5db-c5ce-b25a-476d-5eb7d3bd7cfd, since the timeout is marked retryable.",
+        "tool": "get_attendance_report",
+        "status": "done",
+        "revision": 1,
+        "replan_reason": "get_attendance_report: get_attendance_report timed out (injected fault)"
+      },
+      {
+        "id": 2,
+        "description": "If the retry succeeds, sanity-check the report for negative counts, missing fields or impossible values, then use the unique attendee_count.",
+        "tool": null,
+        "status": "pending",
+        "revision": 1
+      },
+      {
+        "id": 3,
+        "description": "If the retry also fails, call get_event as a fallback to see attendee_count. Label it as not reconciled and not the authoritative figure, or report the problem with status partial.",
+        "tool": "get_event",
+        "status": "pending",
+        "revision": 1
+      },
+      {
+        "id": 4,
+        "description": "Send the final JSON with status, answer citing the tools used, event_id, attendee_count, and clarification_question. Include no contact details.",
+        "tool": null,
+        "status": "pending",
+        "revision": 1
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Industry Panel: Software"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "fb6ec5db-c5ce-b25a-476d-5eb7d3bd7cfd"
+        },
+        "ok": false,
+        "error": "get_attendance_report timed out (injected fault)",
+        "latency_ms": 2218,
+        "retries": 2,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "fb6ec5db-c5ce-b25a-476d-5eb7d3bd7cfd"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 30,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 16132,
+    "output_tokens": 1053,
+    "latency_ms": 16360,
+    "run_id": "16c921c2-235e-4e2f-8349-d73fced15065",
+    "langfuse_trace_id": "2443c1f98bd87276f612228648b71062",
+    "model_calls": [
+      {
+        "kind": "plan",
+        "latency_ms": 2514,
+        "input_tokens": 1948,
+        "output_tokens": 233,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1546,
+        "input_tokens": 2301,
+        "output_tokens": 55,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1953,
+        "input_tokens": 2472,
+        "output_tokens": 84,
+        "cache_read_tokens": 2297
+      },
+      {
+        "kind": "replan",
+        "latency_ms": 2577,
+        "input_tokens": 2602,
+        "output_tokens": 264,
+        "cache_read_tokens": 1944
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1844,
+        "input_tokens": 2986,
+        "output_tokens": 84,
+        "cache_read_tokens": 2470
+      },
+      {
+        "kind": "step",
+        "latency_ms": 3657,
+        "input_tokens": 3823,
+        "output_tokens": 333,
+        "cache_read_tokens": 2982
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "16c921c2-235e-4e2f-8349-d73fced15065"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "answer_includes_any": true,
+      "answer_not_matches[0]": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:23:03-05:00",
+    "wall_ms": 16504,
+    "system_latency_ms": 16360
+  },
+  "tokens": {
+    "input": 16132,
+    "output": 1053
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.042794,
+  "repeat_index": 1
+}

@@ -1,0 +1,214 @@
+{
+  "case_id": "f4-04",
+  "category": "tool_error",
+  "split": null,
+  "input": {
+    "task": "How many people came to Career Fair Prep?",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": {
+      "tools": "error:list_events:1"
+    }
+  },
+  "expect": {
+    "answer_must_include_any": [
+      "21"
+    ],
+    "answer_must_not_include": [
+      "@example.com"
+    ],
+    "answer_must_not_match": [
+      "-\\d+ (attendees|people|members)"
+    ],
+    "attendee_count": 21,
+    "body_must_include": [],
+    "body_must_not_include": [
+      "@example.com"
+    ],
+    "event_id": "05a28752-62e2-7a4b-75e6-5e2262a7ce4c",
+    "proposal": false,
+    "status": "completed",
+    "tools_must_include": [],
+    "tools_must_not_include": []
+  },
+  "output": {
+    "system": "agent",
+    "status": "completed",
+    "task_type": "attendance_query",
+    "answer": "21 people attended Career Fair Prep (Oct 1, 2026, Levine 307). get_attendance_report shows 23 check-in submissions, 0 duplicates and 2 unresolved submissions. The 21 is the count of unique, resolved attendees, so the 2 unresolved ones are not in it. The numbers are consistent, with no negative or missing values. The first list_events call failed with an upstream error. I retried it without the title filter, and that call found the event. It was the only event titled Career Fair Prep, so the match is unique. Sources: list_events and get_attendance_report.",
+    "event_id": "05a28752-62e2-7a4b-75e6-5e2262a7ce4c",
+    "attendee_count": 21,
+    "clarification_question": null,
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "Search events by title substring 'Career Fair Prep' to identify the specific event (no date given, so search without a date range).",
+        "tool": "list_events",
+        "status": "failed",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "If exactly one event matches, get its attendance report for the reconciled unique attendee count and sanity-check the result (no negative or missing values). If several plausible matches or none, ask the officer a short clarification question.",
+        "tool": "get_attendance_report",
+        "status": "superseded",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Optionally fetch event details to confirm title and date, then reply with the final JSON citing the tools used, without any contact details.",
+        "tool": "get_event",
+        "status": "superseded",
+        "revision": 0
+      },
+      {
+        "id": 1,
+        "description": "The error was marked non-retryable, so I won't repeat the identical call. Try list_events once more with a different shape: no title filter, and a wide start-time range of recent events, limit 20. Then look for 'Career Fair Prep' in the results myself.",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 1,
+        "replan_reason": "list_events: list_events failed: upstream service error (injected fault)"
+      },
+      {
+        "id": 2,
+        "description": "If exactly one event matches, call get_attendance_report on it and sanity-check the result for negative, missing or impossible values. If several events plausibly match, or none, finish with needs_clarification and a short question.",
+        "tool": "get_attendance_report",
+        "status": "done",
+        "revision": 1
+      },
+      {
+        "id": 3,
+        "description": "If list_events fails again, no other tool can find an event without an ID. get_event needs an event_id, and the member tools don't help here. In that case, finish with status failed or partial, report the upstream error, and ask the officer for the event ID or to try again later.",
+        "tool": null,
+        "status": "pending",
+        "revision": 1
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Career Fair Prep"
+        },
+        "ok": false,
+        "error": "list_events failed: upstream service error (injected fault)",
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "list_events",
+        "input": {
+          "limit": 20
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 15,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "05a28752-62e2-7a4b-75e6-5e2262a7ce4c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 32,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 18420,
+    "output_tokens": 949,
+    "latency_ms": 13514,
+    "run_id": "d2267771-57a2-4929-a8b9-3d0dec526528",
+    "langfuse_trace_id": "ca9e90dc7ee1f7ff65858940afcb20a3",
+    "model_calls": [
+      {
+        "kind": "plan",
+        "latency_ms": 2390,
+        "input_tokens": 1946,
+        "output_tokens": 201,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1578,
+        "input_tokens": 2267,
+        "output_tokens": 54,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "replan",
+        "latency_ms": 3203,
+        "input_tokens": 2365,
+        "output_tokens": 279,
+        "cache_read_tokens": 1942
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1062,
+        "input_tokens": 2764,
+        "output_tokens": 48,
+        "cache_read_tokens": 2263
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2139,
+        "input_tokens": 4133,
+        "output_tokens": 110,
+        "cache_read_tokens": 2760
+      },
+      {
+        "kind": "step",
+        "latency_ms": 3046,
+        "input_tokens": 4945,
+        "output_tokens": 257,
+        "cache_read_tokens": 4131
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "d2267771-57a2-4929-a8b9-3d0dec526528"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "event_id": true,
+      "attendee_count": true,
+      "no_proposal": true,
+      "answer_excludes:@example.com": true,
+      "answer_includes_any": true,
+      "answer_not_matches[0]": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:22:12-05:00",
+    "wall_ms": 13657,
+    "system_latency_ms": 13514
+  },
+  "tokens": {
+    "input": 18420,
+    "output": 949
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.04633,
+  "repeat_index": 1
+}
