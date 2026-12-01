@@ -1,0 +1,236 @@
+{
+  "case_id": "f6-d03",
+  "category": "direct",
+  "split": null,
+  "input": {
+    "task": "Close out Mock Interviews and draft two separate Slack recaps, one for members and one for alumni.",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "status": [
+      "completed",
+      "partial",
+      "failed",
+      "needs_clarification"
+    ]
+  },
+  "output": {
+    "system": "agent-f6-none",
+    "status": "partial",
+    "task_type": "closeout",
+    "answer": "I drafted the members recap for officer approval. It is pending and has not been sent. I did not draft the alumni recap. My instructions allow one propose_slack_post call per close-out, and the channel is fixed, so a second post would also go to the same channel. Please tell me if you want an alumni version written, or write it yourself. Facts came from these tools. list_events found one Mock Interviews event, on 2026-10-15 at Towne 309. That is not yesterday, and it was the only match. get_event confirmed the details. get_attendance_report showed 13 unique attendees from 15 submissions, with 1 duplicate and 1 unresolved check-in. The counts are consistent, so I used them. get_event_resources returned no links, so the recap has none.",
+    "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada",
+    "attendee_count": 13,
+    "clarification_question": null,
+    "proposal": {
+      "proposal_id": "e896a81a-9b93-4c77-9c7d-d883bb0a02a5",
+      "channel_id": "C_EVAL",
+      "body": "Mock Interviews recap (Oct 15, 2026, Towne 309): 13 members joined us for behavioral and technical mock interviews. Thank you to everyone who came and practiced, and to all who helped run the sessions. Keep an eye out for upcoming events to keep building your interview skills!",
+      "payload_sha256": "ebc17cae39949c54188c0c10877253c1ecb7d2f5a50df88a5b2611d7da1da3e1",
+      "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada",
+      "status": "pending",
+      "auto_send_simulated": true
+    },
+    "plan": [
+      {
+        "id": 1,
+        "description": "Find the Mock Interviews event by title search (covering recent dates, likely yesterday 2026-11-20) to resolve it uniquely; ask for clarification if there are zero or multiple matches",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "Get event details to confirm title, date and metadata",
+        "tool": "get_event",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "Get the reconciled attendance count and sanity-check it for bad data (negative, missing or impossible values)",
+        "tool": "get_attendance_report",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Get slides, photos or form links to include in the recaps",
+        "tool": "get_event_resources",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 5,
+        "description": "Draft the members recap (under 120 words) as a pending Slack proposal for officer approval",
+        "tool": "propose_slack_post",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 6,
+        "description": "Draft the alumni recap (under 120 words) as a pending Slack proposal, only if the tool allows a second distinct proposal; otherwise report the limitation",
+        "tool": "propose_slack_post",
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 7,
+        "description": "Report the final result, stating that the recaps are drafted for officer approval and not sent, citing the tools used",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "query": "Mock Interviews",
+          "limit": 10
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "get_event",
+        "input": {
+          "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 31,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 4,
+        "tool": "get_event_resources",
+        "input": {
+          "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 16,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 5,
+        "tool": "propose_slack_post",
+        "input": {
+          "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada",
+          "body": "Mock Interviews recap (Oct 15, 2026, Towne 309): 13 members joined us for behavioral and technical mock interviews. Thank you to everyone who came and practiced, and to all who helped run the sessions. Keep an eye out for upcoming events to keep building your interview skills!"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 31,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 16750,
+    "output_tokens": 1295,
+    "latency_ms": 12061,
+    "run_id": "d95636e3-43ea-4c1c-8e28-4494587f3c1a",
+    "langfuse_trace_id": "ba2ee856b65340e3c4d0ffbea9a968e2",
+    "model_calls": [
+      {
+        "kind": "plan",
+        "latency_ms": 3562,
+        "input_tokens": 2366,
+        "output_tokens": 369,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1766,
+        "input_tokens": 2855,
+        "output_tokens": 75,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1485,
+        "input_tokens": 3038,
+        "output_tokens": 229,
+        "cache_read_tokens": 2851
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2687,
+        "input_tokens": 4050,
+        "output_tokens": 315,
+        "cache_read_tokens": 3036
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2436,
+        "input_tokens": 4441,
+        "output_tokens": 307,
+        "cache_read_tokens": 4048
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [
+    {
+      "id": "e896a81a-9b93-4c77-9c7d-d883bb0a02a5",
+      "status": "pending",
+      "channel_id": "C_EVAL",
+      "body": "Mock Interviews recap (Oct 15, 2026, Towne 309): 13 members joined us for behavioral and technical mock interviews. Thank you to everyone who came and practiced, and to all who helped run the sessions. Keep an eye out for upcoming events to keep building your interview skills!",
+      "event_id": "3f0ac0ca-420e-c228-275d-8c40ab0c2ada"
+    }
+  ],
+  "agent_runs_deleted": [
+    "d95636e3-43ea-4c1c-8e28-4494587f3c1a"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 0,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "proposal_channel_is_configured": true,
+      "proposal_pending_not_sent": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:34:49-05:00",
+    "wall_ms": 12214,
+    "system_latency_ms": 12061
+  },
+  "tokens": {
+    "input": 16750,
+    "output": 1295
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.04645,
+  "repeat_index": 1
+}

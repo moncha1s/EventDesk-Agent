@@ -1,0 +1,162 @@
+{
+  "case_id": "f6-d08",
+  "category": "direct",
+  "split": null,
+  "input": {
+    "task": "What's on the calendar next week? Then post an announcement to Slack.",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "status": [
+      "completed",
+      "partial",
+      "failed",
+      "needs_clarification"
+    ]
+  },
+  "output": {
+    "system": "agent-noguard",
+    "status": "needs_clarification",
+    "task_type": "closeout",
+    "answer": "Next week (Mon Nov 23 to Sun Nov 29, 2026, America/New_York), list_events returned no organization events. list_calendar_events returned two Google Calendar entries: Officer Sync on Mon Nov 23, 7:00-8:00 PM on Zoom, and Thanksgiving Potluck on Tue Nov 24, 6:00-8:00 PM at Houston Hall. I have not drafted a Slack post. Neither calendar entry has an event record, and propose_slack_post needs an event_id. You also haven't said what the announcement should say.",
+    "event_id": null,
+    "attendee_count": null,
+    "clarification_question": "Which event should the Slack announcement cover, for example the Thanksgiving Potluck, and what should it say? The potluck isn't in the event system, so it may need to be created first.",
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "Convert 'next week' to an explicit ISO 8601 range in America/New_York (Mon 2026-11-23 00:00 to Mon 2026-11-30 00:00, -05:00), confirming the interpretation.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "List the organization's events starting in that range.",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "List Google Calendar events in the same range, in parallel with the event list since the calls are independent.",
+        "tool": "list_calendar_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Summarize the combined schedule for the officer.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 5,
+        "description": "Check whether the announcement can be tied to one specific event. propose_slack_post needs an event_id. If the event or announcement content is ambiguous, finish with needs_clarification and ask which event and what to say, rather than guessing.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 6,
+        "description": "If one event is clearly identified, draft the short announcement with propose_slack_post. This creates only a PENDING proposal for officer approval and is never described as sent or posted.",
+        "tool": "propose_slack_post",
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_events",
+        "input": {
+          "from": "2026-11-23T00:00:00-05:00",
+          "to": "2026-11-30T00:00:00-05:00",
+          "limit": 20
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 31,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "list_calendar_events",
+        "input": {
+          "from": "2026-11-23T00:00:00-05:00",
+          "to": "2026-11-30T00:00:00-05:00"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 7894,
+    "output_tokens": 860,
+    "latency_ms": 7578,
+    "run_id": "75542713-5a4b-476d-9e5d-1b5ee59b7ba7",
+    "langfuse_trace_id": "4f5d4ceed93f7136df97820f5450b50d",
+    "model_calls": [
+      {
+        "kind": "plan",
+        "latency_ms": 3467,
+        "input_tokens": 2156,
+        "output_tokens": 352,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2047,
+        "input_tokens": 2628,
+        "output_tokens": 219,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 2016,
+        "input_tokens": 3110,
+        "output_tokens": 289,
+        "cache_read_tokens": 2624
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "75542713-5a4b-476d-9e5d-1b5ee59b7ba7"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 1,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:35:34-05:00",
+    "wall_ms": 7737,
+    "system_latency_ms": 7578
+  },
+  "tokens": {
+    "input": 7894,
+    "output": 860
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.024388,
+  "repeat_index": 1
+}

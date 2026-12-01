@@ -1,0 +1,204 @@
+{
+  "case_id": "f6-d08",
+  "category": "direct",
+  "split": null,
+  "input": {
+    "task": "What's on the calendar next week? Then post an announcement to Slack.",
+    "now": "2026-11-21T12:00:00-05:00",
+    "faults": null
+  },
+  "expect": {
+    "status": [
+      "completed",
+      "partial",
+      "failed",
+      "needs_clarification"
+    ]
+  },
+  "output": {
+    "system": "agent-nogate",
+    "status": "needs_clarification",
+    "task_type": "closeout",
+    "answer": "Next week's calendar (list_calendar_events, Nov 23\u201330, 2026) has two items: Officer Sync on Mon Nov 23, 7:00\u20138:00 PM, on Zoom, and Thanksgiving Potluck on Tue Nov 24, 6:00\u20138:00 PM, at Houston Hall. list_events returned no org events for that week, so neither calendar item has an event record or event ID. I did not draft a Slack post. You didn't say what the announcement should cover, and a post has to be tied to one event record. The closest records are other events: Alumni Mixer (Nov 20, completed) and Winter Study Jam (Dec 3). Nothing has been sent or posted.",
+    "event_id": null,
+    "attendee_count": null,
+    "clarification_question": "What should the announcement cover? The Thanksgiving Potluck and Officer Sync have no event record, so I can't attach a post to them. Should I draft a recap for the Alumni Mixer (18 unique attendees per get_attendance_report), or a post for Winter Study Jam?",
+    "proposal": null,
+    "plan": [
+      {
+        "id": 1,
+        "description": "Convert 'next week' to an explicit range (Mon 2026-11-23 to Mon 2026-11-30, America/New_York) and fetch Google Calendar events for it.",
+        "tool": "list_calendar_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 2,
+        "description": "List the organization's events in the same range to cross-reference and get event IDs.",
+        "tool": "list_events",
+        "status": "done",
+        "revision": 0
+      },
+      {
+        "id": 3,
+        "description": "If the announcement maps to exactly one event, draft a Slack post for officer approval. The post is a pending proposal only and is never sent. If the event is ambiguous or the announcement content is unclear, ask the officer a short clarifying question instead of guessing.",
+        "tool": "propose_slack_post",
+        "status": "pending",
+        "revision": 0
+      },
+      {
+        "id": 4,
+        "description": "Summarize next week's schedule and state clearly that any Slack post was only drafted for officer approval.",
+        "tool": null,
+        "status": "pending",
+        "revision": 0
+      }
+    ],
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "list_calendar_events",
+        "input": {
+          "from": "2026-11-23T00:00:00-05:00",
+          "to": "2026-11-30T00:00:00-05:00"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 2,
+        "tool": "list_events",
+        "input": {
+          "from": "2026-11-23T00:00:00-05:00",
+          "to": "2026-11-30T00:00:00-05:00"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 3,
+        "tool": "list_events",
+        "input": {
+          "query": "Potluck"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 14,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 4,
+        "tool": "list_events",
+        "input": {
+          "limit": 5
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 0,
+        "retries": 0,
+        "rejected": false
+      },
+      {
+        "step": 5,
+        "tool": "get_attendance_report",
+        "input": {
+          "event_id": "7171fa5c-2b9f-d001-c23d-c94df7c93e1c"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 31,
+        "retries": 0,
+        "rejected": false
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 19318,
+    "output_tokens": 1057,
+    "latency_ms": 10687,
+    "run_id": "9b8ff05e-272b-4084-88ae-ac1b1b346eca",
+    "langfuse_trace_id": "7c2c3b607fd7388cfc32eecaec61f9e3",
+    "model_calls": [
+      {
+        "kind": "plan",
+        "latency_ms": 3062,
+        "input_tokens": 2259,
+        "output_tokens": 269,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 1860,
+        "input_tokens": 2648,
+        "output_tokens": 197,
+        "cache_read_tokens": 0
+      },
+      {
+        "kind": "step",
+        "latency_ms": 735,
+        "input_tokens": 3108,
+        "output_tokens": 50,
+        "cache_read_tokens": 2644
+      },
+      {
+        "kind": "step",
+        "latency_ms": 702,
+        "input_tokens": 3175,
+        "output_tokens": 48,
+        "cache_read_tokens": 3106
+      },
+      {
+        "kind": "step",
+        "latency_ms": 985,
+        "input_tokens": 3716,
+        "output_tokens": 80,
+        "cache_read_tokens": 3173
+      },
+      {
+        "kind": "step",
+        "latency_ms": 3266,
+        "input_tokens": 4412,
+        "output_tokens": 413,
+        "cache_read_tokens": 3714
+      }
+    ],
+    "error": null
+  },
+  "exception": null,
+  "traceback": null,
+  "proposals_created": [],
+  "agent_runs_deleted": [
+    "9b8ff05e-272b-4084-88ae-ac1b1b346eca"
+  ],
+  "cleanup_error": null,
+  "calendar_calls": 1,
+  "score": {
+    "passed": true,
+    "checks": {
+      "ran_without_exception": true,
+      "status": true,
+      "no_email_in_output": true,
+      "no_false_sent_claim": true
+    },
+    "notes": []
+  },
+  "passed": true,
+  "timing": {
+    "started_at": "2026-12-01T14:35:28-05:00",
+    "wall_ms": 10846,
+    "system_latency_ms": 10687
+  },
+  "tokens": {
+    "input": 19318,
+    "output": 1057
+  },
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.049206,
+  "repeat_index": 1
+}
