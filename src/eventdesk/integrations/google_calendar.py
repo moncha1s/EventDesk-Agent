@@ -1,6 +1,6 @@
 """Google Calendar adapter (read-only, service account).
 
-Normalization rules (relied on by WS1/WS2/WS5):
+Normalization rules (relied on by the API, agent, and evals):
 
 - Every returned datetime is timezone-aware and converted to UTC. Compare/convert freely; format in
   the org zone (`America/New_York`) for display.

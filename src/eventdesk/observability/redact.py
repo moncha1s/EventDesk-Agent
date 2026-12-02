@@ -1,4 +1,4 @@
-"""Email redaction for traces and persisted run steps (CONTRACTS: "Traces redact emails")."""
+"""Email redaction for traces and persisted run steps."""
 
 from __future__ import annotations
 

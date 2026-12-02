@@ -1,4 +1,4 @@
-/** In-memory implementation of the REST routes in docs/CONTRACTS.md, for mock mode. */
+/** In-memory implementation of the REST routes, for mock mode. */
 import { ApiError } from '@/lib/errors'
 import { getMockSession, mockEmailIsOfficer } from '@/lib/mock-auth'
 import type {

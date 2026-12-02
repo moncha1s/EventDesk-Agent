@@ -1,1 +1,1 @@
-"""EventDesk evaluation harness (WS5). Run from the repo root: `python -m evals.run`."""
+"""EventDesk evaluation harness. Run from the repo root: `python -m evals.run`."""

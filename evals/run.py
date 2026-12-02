@@ -78,7 +78,7 @@ def load_system(name: str) -> tuple[Callable[[dict, Any], Any], dict]:
 
     Faults: `case.faults.calendar` is applied to the FakeCalendarClient in ToolDeps, so both
     systems see the identical failing integration. `case.faults.tools` (executor syntax
-    "kind:tool[:count]", WS2) goes to AgentConfig.faults for the agent and to the baseline's
+    "kind:tool[:count]") goes to AgentConfig.faults for the agent and to the baseline's
     equivalent injector (eventdesk.baseline.inject_fault). Cases without tool faults pass
     faults="" so a stray EVENTDESK_FAULTS env var cannot leak into an eval run.
     """
@@ -98,7 +98,7 @@ def load_system(name: str) -> tuple[Callable[[dict, Any], Any], dict]:
         raise SystemUnavailable(
             f"The agent is not available ({type(exc).__name__}: {exc}). It needs "
             "src/eventdesk/agent/runner.py::run_task and src/eventdesk/agent/config.py::"
-            "AgentConfig (docs/CONTRACTS.md). Run --system baseline until WS2 lands.") from exc
+            "AgentConfig. Run --system baseline instead.") from exc
     flags = {"agent-noplan": {"planning": False, "replan_on_error": False},
              "agent-batched": {"batch_reads": True},
              # F6 ablations (isolated test data and the C_EVAL channel only)

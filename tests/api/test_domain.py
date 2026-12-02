@@ -1,4 +1,4 @@
-"""Pure WS1 domain logic: check-in windows, time formatting, dashboard metrics."""
+"""Pure domain logic: check-in windows, time formatting, dashboard metrics."""
 
 from datetime import UTC, datetime, timedelta
 

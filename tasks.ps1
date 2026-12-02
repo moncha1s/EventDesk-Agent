@@ -6,7 +6,7 @@ EventDesk task runner (Windows PowerShell).
   .\tasks.ps1 web       Run the web app on :5173
   .\tasks.ps1 check     Lint + tests (backend) and build (web)
   .\tasks.ps1 demo      Run the original synthetic closeout demo
-  .\tasks.ps1 eval      Run the evaluation (added by WS5)
+  .\tasks.ps1 eval      Run the evaluation
 #>
 param([Parameter(Position = 0)][string]$Task = 'help')
 

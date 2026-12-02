@@ -1,1 +1,1 @@
-"""Hash-bound action proposals, approval, and delivery. Owner: WS1."""
+"""Hash-bound action proposals, approval, and delivery."""

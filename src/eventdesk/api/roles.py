@@ -1,6 +1,6 @@
 """Map a verified auth identity to an org profile and enforce roles.
 
-Linking rule (docs/CONTRACTS.md): profile by auth_user_id; else link the unclaimed profile with
+Linking rule: profile by auth_user_id; else link the unclaimed profile with
 the same (OTP-verified) email in this org; else create a new member profile.
 Role comes only from the DB.
 """

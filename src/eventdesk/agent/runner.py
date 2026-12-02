@@ -469,7 +469,7 @@ def run_task(task: str, deps: ToolDeps, config: AgentConfig | None = None,
              sleep: Callable[[float], None] = time.sleep) -> AgentRunResult:
     """Run one officer task. Never raises; see module docstring for the flow.
 
-    Extra keyword-only hooks: ``on_event`` receives the SSE events from docs/CONTRACTS.md,
+    Extra keyword-only hooks: ``on_event`` receives the SSE events streamed to the console,
     ``created_by`` is the officer profile id stored on agent_runs, ``tracer`` overrides Langfuse
     (tests), ``sleep`` overrides the retry backoff sleep (tests).
     """

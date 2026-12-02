@@ -1,4 +1,4 @@
-"""Integration interfaces (contract in docs/CONTRACTS.md). WS3 implements the real clients."""
+"""Integration interfaces implemented by the real clients and the fakes."""
 
 from dataclasses import dataclass
 from datetime import datetime

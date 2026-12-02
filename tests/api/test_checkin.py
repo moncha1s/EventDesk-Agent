@@ -1,4 +1,4 @@
-"""QR check-in API against the local Supabase stack (HANDOVER first-slice checks)."""
+"""QR check-in API against the local Supabase stack."""
 
 import uuid
 from concurrent.futures import ThreadPoolExecutor

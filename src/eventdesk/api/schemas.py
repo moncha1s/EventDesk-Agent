@@ -1,4 +1,4 @@
-"""Pydantic request/response models for the WS1 REST API (docs/CONTRACTS.md)."""
+"""Pydantic request/response models for the REST API."""
 
 from datetime import datetime
 from typing import Literal

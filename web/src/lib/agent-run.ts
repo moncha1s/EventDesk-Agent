@@ -1,6 +1,5 @@
 /**
  * Folds the agent SSE stream (or a persisted AgentRun) into one view model for the console.
- * Shapes follow docs/CONTRACTS.md, including the "As built by WS2" additions.
  */
 import type { AgentRun, AgentStreamEvent, PlanStep, ProposalStatus, RunStatus } from './types'
 

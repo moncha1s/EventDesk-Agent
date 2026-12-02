@@ -1,1 +1,1 @@
-"""Pure domain logic (no I/O): attendance, metrics. Owner: WS1."""
+"""Pure domain logic (no I/O): attendance, metrics."""

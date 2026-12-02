@@ -1,1 +1,1 @@
-"""Supabase/Postgres access. Owner: WS1."""
+"""Supabase/Postgres access."""

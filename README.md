@@ -89,7 +89,7 @@ src/eventdesk/
 evals/            cases (dev, frozen test), grading, runner, statistics, results
 supabase/         migrations, synthetic seed, local auth config
 web/              React + TypeScript dashboard (Vite, Tailwind, shadcn/ui)
-docs/             CONTRACTS.md (interfaces), IMPLEMENTATION_PLAN.md
+docs/             Slack app manifest, live Slack and Calendar evidence
 tests/            pytest suite (unit + live-DB)
 ```
 

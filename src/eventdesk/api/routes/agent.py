@@ -1,4 +1,4 @@
-"""/api/agent routes (WS2): start a run with an SSE stream, list runs, get one run."""
+"""/api/agent routes: start a run with an SSE stream, list runs, get one run."""
 
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ class AgentRunRequest(BaseModel):
 
 
 def _calendar_client() -> Any | None:
-    """Lazy import: WS3 owns integrations.google_calendar; missing/None means unavailable."""
+    """Lazy import of integrations.google_calendar; missing/None means unavailable."""
     try:
         from eventdesk.integrations.google_calendar import calendar_client_from_settings
 

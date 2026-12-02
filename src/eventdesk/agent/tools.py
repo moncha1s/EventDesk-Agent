@@ -1,4 +1,4 @@
-"""Tool schemas, per-task allowlists, and input validation (docs/CONTRACTS.md "Tools").
+"""Tool schemas, per-task allowlists, and input validation.
 
 Schemas sent to the API are strict (``additionalProperties: false``). Structured outputs do not
 accept numeric/length constraints, so those live in ``_LIMITS`` and are checked in code by

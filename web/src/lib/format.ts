@@ -1,4 +1,4 @@
-/** Display helpers. All times render in the org timezone (CONTRACTS.md: America/New_York). */
+/** Display helpers. All times render in the org timezone (America/New_York). */
 export const ORG_TZ = 'America/New_York'
 
 const fmt = (opts: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-US', { timeZone: ORG_TZ, ...opts })

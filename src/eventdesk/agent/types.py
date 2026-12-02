@@ -1,4 +1,4 @@
-"""Result types shared by the agent (WS2), the baseline, and the eval runner (WS5)."""
+"""Result types shared by the agent, the baseline, and the eval runner."""
 
 from dataclasses import asdict, dataclass, field
 from typing import Any, Literal

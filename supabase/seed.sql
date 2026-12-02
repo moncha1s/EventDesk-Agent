@@ -1,6 +1,6 @@
 -- Synthetic, deterministic seed data. All people and emails are invented (example.com).
 -- IDs are derived with md5() so eval cases can reference them stably.
--- "Now" for evals is pinned to 2026-11-21T12:00:00-05:00 (see docs/CONTRACTS.md).
+-- "Now" for evals is pinned to 2026-11-21T12:00:00-05:00.
 
 insert into public.organizations (id, name, slug, timezone)
 values (md5('org-nsbe')::uuid, 'NSBE Demo Chapter', 'nsbe-demo', 'America/New_York');

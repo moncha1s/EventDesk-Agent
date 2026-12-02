@@ -1,6 +1,5 @@
 /**
- * A scripted agent run that emits the SSE events from docs/CONTRACTS.md (including the
- * "As built by WS2" shapes), for mock mode. Tasks mentioning "fault", "timeout" or "calendar"
+ * A scripted agent run that emits the same SSE events as the real agent, for mock mode. Tasks mentioning "fault", "timeout" or "calendar"
  * simulate a Calendar timeout with retries and a replan.
  */
 import type { AgentStreamEvent, PlanStep, RunStatus, RunStepEntry } from '@/lib/types'

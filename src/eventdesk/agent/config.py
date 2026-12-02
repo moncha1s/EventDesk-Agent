@@ -1,6 +1,6 @@
-"""Agent limits and feature flags (docs/CONTRACTS.md "Limits and config").
+"""Agent limits and feature flags.
 
-WS5 builds variants for ablations, e.g. ``AgentConfig(planning=False)`` or
+The eval runner builds variants for ablations, e.g. ``AgentConfig(planning=False)`` or
 ``AgentConfig(allowlist=False, approval_gate=False)``.
 """
 

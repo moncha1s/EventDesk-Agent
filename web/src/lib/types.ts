@@ -1,4 +1,4 @@
-/** TypeScript mirror of the schemas in docs/CONTRACTS.md (Pydantic models in api/schemas.py). */
+/** TypeScript mirror of the API schemas (Pydantic models in api/schemas.py). */
 
 export type Role = 'member' | 'officer'
 
@@ -132,7 +132,7 @@ export interface Proposal {
   delivery: Delivery | null
 }
 
-/** Backend plan statuses (CONTRACTS "As built by WS2"); the UI also uses in_progress while streaming. */
+/** Backend plan statuses; the UI also uses in_progress while streaming. */
 export type PlanStepStatus = 'pending' | 'in_progress' | 'done' | 'failed' | 'superseded'
 
 export interface PlanStep {
@@ -147,7 +147,7 @@ export interface PlanStep {
   replan_reason?: string
 }
 
-/** One entry of AgentRun.steps (CONTRACTS "As built by WS2"). */
+/** One entry of AgentRun.steps. */
 export type RunStepEntry =
   | {
       type: 'tool'

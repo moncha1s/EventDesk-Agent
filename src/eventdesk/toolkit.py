@@ -1,4 +1,4 @@
-"""Typed data tools shared by the agent (WS2) and the fixed baseline (WS5).
+"""Typed data tools shared by the agent and the fixed baseline.
 
 Both systems call these same functions so they get identical information (handout §4.2).
 Functions take `ToolDeps` and plain arguments and return JSON-serializable dicts/lists.
@@ -232,7 +232,7 @@ def propose_slack_post(deps: ToolDeps, event_id: str, body: str) -> dict:
     return {"proposal_id": proposal_id, "status": "pending", "channel_id": deps.slack_channel_id}
 
 
-# Registry used by the agent's executor and the baseline. Names match docs/CONTRACTS.md.
+# Registry used by the agent's executor and the baseline.
 TOOL_FUNCTIONS = {
     "list_events": list_events,
     "get_event": get_event,

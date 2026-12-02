@@ -1,1 +1,1 @@
-"""HTTP layer. Owned by WS1 (routes) and WS2 (agent routes)."""
+"""HTTP layer: REST routes and agent routes."""

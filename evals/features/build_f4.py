@@ -3,7 +3,7 @@
     python -m evals.features.build_f4
 
 Five tool failures, five timeouts, five bad-data cases, each on a closeout or attendance task.
-Faults use the executor syntax kind:tool[:count] (docs/CONTRACTS.md, "As built by WS2"):
+Faults use the executor syntax kind:tool[:count]:
 - error   non-retryable failure; with count=1 a deliberate second call succeeds
 - timeout retryable; the executor retries 2x with backoff, so count=3 surfaces one failure
           to the model after retries are exhausted and the next call succeeds

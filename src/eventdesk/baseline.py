@@ -1,4 +1,4 @@
-"""Fixed, deterministic baseline for the EventDesk evaluation (WS5).
+"""Fixed, deterministic baseline for the EventDesk evaluation.
 
 What it is
 ----------

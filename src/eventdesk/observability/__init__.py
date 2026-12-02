@@ -1,1 +1,1 @@
-"""Langfuse tracing and redaction. Owner: WS2."""
+"""Langfuse tracing and redaction."""
