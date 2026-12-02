@@ -43,7 +43,7 @@ def client_for():
 @pytest.fixture
 def officer(live_db, org_id, make_auth_user):
     """A real auth user linked to a seeded officer profile (unlinked again on teardown)."""
-    for email in OFFICER_EMAILS:  # other workstreams may hold one of these at the same moment
+    for email in OFFICER_EMAILS:  # another test may hold one of these at the same moment
         try:
             user = make_auth_user(email)
             resolve_profile(live_db, org_id, user)
@@ -55,7 +55,7 @@ def officer(live_db, org_id, make_auth_user):
 
 @pytest.fixture
 def member(live_db, make_auth_user):
-    email = f"ws1-{uuid.uuid4().hex[:10]}@example.com"
+    email = f"test-{uuid.uuid4().hex[:10]}@example.com"
     yield make_auth_user(email)
     live_db.table("profiles").delete().eq("email", email).execute()
 
@@ -70,7 +70,7 @@ def cleanup_events(live_db):
 
 def _create(client, cleanup, **extra):
     start = datetime.now(clock.ORG_TZ).replace(microsecond=0)
-    payload = {"title": f"ws1-test-{uuid.uuid4().hex[:8]}", "starts_at": start.isoformat(),
+    payload = {"title": f"test-{uuid.uuid4().hex[:8]}", "starts_at": start.isoformat(),
                "ends_at": (start + timedelta(hours=1)).isoformat(), **extra}
     resp = client.post("/api/events", json=payload)
     if resp.status_code == 201:

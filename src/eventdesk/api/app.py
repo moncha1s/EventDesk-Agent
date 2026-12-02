@@ -36,7 +36,7 @@ def create_app() -> FastAPI:
     def whoami(user: AuthUser = Depends(require_user)) -> dict[str, str | None]:
         return {"auth_user_id": user.auth_user_id, "email": user.email}
 
-    # All routers are pre-registered; workstreams fill in their modules without editing this file.
+    # Register every router here so new route modules plug in without editing this file.
     for module in (events, checkin, members, calendar, proposals, dashboard, agent):
         app.include_router(module.router)
     return app

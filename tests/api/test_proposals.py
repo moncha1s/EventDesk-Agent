@@ -51,7 +51,7 @@ def client_for():
 
 @pytest.fixture
 def officer(live_db, org_id, make_auth_user, client_for):
-    for email in OFFICER_EMAILS:  # other workstreams may hold one of these at the same moment
+    for email in OFFICER_EMAILS:  # another test may hold one of these at the same moment
         try:
             user = make_auth_user(email)
             resolve_profile(live_db, org_id, user)
@@ -184,7 +184,7 @@ def test_reject_and_revise_rules(officer, make_proposal):
 
 
 def test_member_cannot_approve(client_for, make_auth_user, live_db, make_proposal, slack):
-    email = f"ws1-{uuid.uuid4().hex[:10]}@example.com"
+    email = f"test-{uuid.uuid4().hex[:10]}@example.com"
     member = client_for(make_auth_user(email))
     try:
         p = make_proposal()

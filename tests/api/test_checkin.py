@@ -41,7 +41,7 @@ def make_event(live_db, org_id):
     def _make(opens: timedelta = timedelta(hours=-1), closes: timedelta = timedelta(hours=1)):
         now = datetime.now(UTC)
         row = live_db.table("events").insert({
-            "organization_id": org_id, "title": f"ws1-test-{uuid.uuid4().hex[:8]}",
+            "organization_id": org_id, "title": f"test-{uuid.uuid4().hex[:8]}",
             "starts_at": now.isoformat(), "ends_at": (now + timedelta(hours=1)).isoformat(),
             "checkin_opens_at": (now + opens).isoformat(),
             "checkin_closes_at": (now + closes).isoformat(),
@@ -60,7 +60,7 @@ def new_member(live_db, make_auth_user):
     emails: list[str] = []
 
     def _make():
-        email = f"ws1-{uuid.uuid4().hex[:10]}@example.com"
+        email = f"test-{uuid.uuid4().hex[:10]}@example.com"
         emails.append(email)
         return make_auth_user(email)
 

@@ -9,7 +9,7 @@ Output: evals/results/<git short sha>[-dirty]/<system>-<split>/
     repeats/<id>-r<k>.json + repeats/summary.json   when --repeats N (N >= 2) is given;
                          without --cases, the cases flagged "repeat": true are used.
 
-The test split refuses to run without --allow-test (lead only, after the design freeze).
+The test split refuses to run without --allow-test (only after the design freeze).
 """
 
 from __future__ import annotations

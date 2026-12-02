@@ -1,6 +1,6 @@
 """Shared fixtures. Tests that need the local Supabase stack use `live_db` and skip if it is down.
 
-Rules for DB tests (all workstreams): never run `supabase db reset` from tests, never modify seeded
+Rules for DB tests: never run `supabase db reset` from tests, never modify seeded
 rows permanently. Create your own rows (unique titles/emails) and delete them in teardown.
 """
 
